@@ -1,0 +1,40 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Flask runtime files and uploads
+instance/*.db
+instance/*.sqlite*
+instance/uploads/*
+!instance/uploads/.gitkeep
+
+# Model artifacts and training data
+models_artifacts/*.joblib
+models_artifacts/*.pkl
+ml_training/data/*
+!ml_training/data/.gitkeep
+!ml_training/data/README.md
+!ml_training/data/synthetic_priority_v1.csv
+
+# Test and tooling output
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

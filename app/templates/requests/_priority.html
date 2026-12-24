@@ -1,0 +1,6 @@
+{% macro recommendation(report) -%}
+{% if report.recommended_priority %}
+<strong>{{ report.recommended_priority|title }}</strong>
+<small>({{ 'synthetic-data model' if report.priority_source == 'rf-synthetic-v1' else 'rule-based fallback' }})</small>
+{% else %}No recommendation recorded{% endif %}
+{%- endmacro %}

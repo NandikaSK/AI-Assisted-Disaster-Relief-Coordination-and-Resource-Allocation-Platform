@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}File too large{% endblock %}
+{% block content %}
+<div class="text-center py-5"><h1 class="display-5">File too large</h1><p class="lead">The selected file exceeds the permitted upload size.</p><a class="btn btn-primary" href="{{ url_for('main.home') }}">Return home</a></div>
+{% endblock %}

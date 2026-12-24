@@ -1,0 +1,8 @@
+{
+  "name": "Disaster Relief Coordination Platform",
+  "short_name": "ReliefCoord",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#0b4f6c"
+}

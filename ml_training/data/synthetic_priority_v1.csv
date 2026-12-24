@@ -1,0 +1,2361 @@
+disaster_type,reported_severity,accessibility,people_affected,trapped_count,children_count,elderly_count,other_vulnerable_count,has_medical_emergency,medical_required,rescue_required,shelter_required,food_required,water_required,priority,provenance
+Fire,Moderate,Accessible,2,0,0,1,0,0,1,1,0,0,0,high,synthetic
+Landslide,High,Unknown,20,0,6,3,2,0,0,1,0,0,1,high,synthetic
+Other,High,Unknown,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Low,Accessible,50,0,6,22,2,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Accessible,6,0,1,2,1,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Difficult,1,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Cut off,20,0,8,2,2,0,1,1,1,0,0,critical,synthetic
+Landslide,Critical,Cut off,8,0,4,0,4,0,1,0,0,0,0,critical,synthetic
+Landslide,Moderate,Cut off,6,6,0,2,2,0,0,0,1,0,0,critical,synthetic
+Fire,High,Accessible,20,0,9,1,8,0,0,0,1,0,0,high,synthetic
+Fire,Low,Unknown,5,0,0,0,0,0,0,1,0,0,1,high,synthetic
+Fire,Moderate,Difficult,20,0,9,3,5,0,0,1,0,0,0,high,synthetic
+Flood,Low,Unknown,4,0,2,0,0,0,1,0,0,0,1,medium,synthetic
+Fire,Critical,Cut off,50,0,18,15,3,0,0,0,0,1,0,critical,synthetic
+Storm,Low,Accessible,2,0,0,1,1,1,0,0,0,1,0,high,synthetic
+Other,Low,Unknown,20,0,1,0,7,1,0,0,0,1,0,high,synthetic
+Storm,Critical,Cut off,8,0,2,3,2,0,1,0,1,0,1,critical,synthetic
+Fire,Low,Unknown,12,0,4,4,0,0,0,0,1,0,0,medium,synthetic
+Flood,Critical,Difficult,50,0,1,19,6,0,0,0,1,0,0,critical,synthetic
+Other,Low,Unknown,2,0,0,1,1,1,0,1,0,0,0,high,synthetic
+Flood,High,Unknown,20,0,4,8,2,0,0,0,1,0,0,high,synthetic
+Storm,Critical,Difficult,6,0,1,2,0,1,0,0,1,0,0,critical,synthetic
+Landslide,Critical,Unknown,5,2,0,2,0,0,0,1,1,0,0,critical,synthetic
+Fire,Low,Difficult,1,0,0,0,1,0,0,0,0,1,0,medium,synthetic
+Fire,High,Cut off,3,0,1,0,2,0,0,0,1,0,0,high,synthetic
+Storm,High,Accessible,4,0,0,1,1,0,0,1,0,0,0,high,synthetic
+Flood,High,Accessible,20,0,5,0,8,1,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,2,1,1,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Cut off,5,0,2,1,2,1,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,5,0,1,2,2,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,3,0,0,1,0,0,0,0,1,0,0,high,synthetic
+Other,Moderate,Cut off,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Other,Critical,Unknown,4,0,0,2,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Accessible,12,0,4,4,3,0,0,0,0,0,1,critical,synthetic
+Flood,High,Accessible,4,0,1,1,1,0,1,1,0,1,0,high,synthetic
+Other,Critical,Cut off,8,7,3,1,3,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Accessible,1,0,0,0,1,0,1,0,0,0,1,critical,synthetic
+Other,Low,Cut off,12,0,1,4,0,1,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,12,0,2,2,1,0,0,1,0,0,1,high,synthetic
+Fire,Low,Accessible,1,0,0,0,1,0,0,0,0,0,1,low,synthetic
+Flood,Moderate,Difficult,50,2,23,11,9,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Unknown,4,0,0,2,1,0,1,0,1,0,0,medium,synthetic
+Fire,Critical,Accessible,8,0,2,3,2,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,6,0,1,0,4,0,0,1,0,0,0,critical,synthetic
+Other,High,Unknown,5,0,1,1,1,1,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,12,0,3,0,3,0,0,0,0,0,1,high,synthetic
+Landslide,High,Difficult,6,0,2,2,0,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,12,0,2,5,2,0,1,1,0,0,0,high,synthetic
+Landslide,Low,Unknown,20,0,4,2,7,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Accessible,2,0,1,0,1,1,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,20,0,6,7,0,0,0,0,0,0,1,high,synthetic
+Other,Low,Accessible,3,2,0,0,3,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,5,0,2,0,2,0,1,1,0,0,0,high,synthetic
+Landslide,High,Cut off,5,0,1,0,4,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Difficult,12,0,0,3,1,0,0,0,0,0,1,critical,synthetic
+Flood,High,Difficult,20,0,0,7,12,0,0,0,0,0,1,high,synthetic
+Other,Critical,Cut off,4,0,2,1,0,0,1,0,0,0,1,critical,synthetic
+Fire,High,Unknown,50,0,25,3,2,0,0,1,0,0,1,high,synthetic
+Landslide,Critical,Cut off,5,0,2,1,2,1,0,0,0,1,1,critical,synthetic
+Flood,High,Difficult,8,0,2,2,4,0,0,1,0,0,0,high,synthetic
+Storm,Moderate,Accessible,20,0,6,7,3,0,0,0,0,0,1,medium,synthetic
+Fire,High,Unknown,3,0,1,0,1,1,0,1,1,0,0,high,synthetic
+Storm,Critical,Unknown,2,0,1,0,1,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Cut off,4,0,2,1,0,0,0,0,1,0,0,high,synthetic
+Fire,Critical,Accessible,6,0,3,0,0,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Difficult,5,0,1,1,1,1,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,12,7,6,2,4,0,0,0,1,0,0,critical,synthetic
+Storm,Moderate,Difficult,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Flood,High,Accessible,1,1,0,0,1,0,1,1,0,0,0,critical,synthetic
+Landslide,High,Difficult,5,0,0,1,3,0,1,0,0,0,0,high,synthetic
+Landslide,Low,Difficult,20,0,5,1,7,0,0,0,0,0,1,medium,synthetic
+Other,High,Accessible,4,0,1,0,3,0,0,0,1,0,0,high,synthetic
+Fire,Moderate,Cut off,12,0,0,0,10,0,0,0,0,0,1,high,synthetic
+Storm,Low,Difficult,2,0,1,0,1,0,0,1,0,0,0,high,synthetic
+Storm,Moderate,Unknown,6,0,0,3,3,1,0,0,0,1,0,high,synthetic
+Other,Moderate,Accessible,3,0,0,0,1,0,1,0,1,0,1,medium,synthetic
+Flood,Low,Accessible,3,1,1,0,2,0,1,1,0,0,0,critical,synthetic
+Other,Low,Cut off,12,0,3,2,0,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,12,0,6,3,3,1,1,0,1,0,0,high,synthetic
+Other,High,Cut off,20,0,5,6,6,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Difficult,4,0,1,1,1,0,1,0,0,0,1,critical,synthetic
+Flood,Low,Cut off,12,12,0,0,5,0,0,0,0,0,1,critical,synthetic
+Storm,High,Difficult,6,5,3,0,1,1,0,0,0,0,1,critical,synthetic
+Landslide,Low,Difficult,5,3,2,0,2,0,0,0,1,0,1,critical,synthetic
+Landslide,Critical,Cut off,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,High,Cut off,50,0,1,21,15,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,50,0,15,16,19,1,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,2,0,0,1,0,0,0,0,1,0,1,medium,synthetic
+Storm,Critical,Cut off,1,0,0,0,1,0,0,0,1,0,0,critical,synthetic
+Flood,Moderate,Cut off,6,0,0,3,0,0,0,0,0,1,0,high,synthetic
+Storm,Moderate,Accessible,2,2,0,1,0,1,1,0,1,0,0,critical,synthetic
+Other,High,Difficult,12,0,6,3,0,0,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,12,2,3,0,9,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,50,0,20,6,14,1,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Difficult,4,0,2,1,1,0,0,0,1,0,0,medium,synthetic
+Storm,High,Accessible,6,0,0,3,1,0,0,0,0,1,0,high,synthetic
+Storm,Moderate,Unknown,2,0,1,0,1,0,1,0,0,0,0,medium,synthetic
+Fire,Low,Difficult,4,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,50,0,4,19,22,0,0,1,0,0,0,high,synthetic
+Landslide,Moderate,Accessible,4,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,8,0,4,2,0,0,1,0,0,0,0,medium,synthetic
+Flood,Moderate,Difficult,20,0,1,4,4,0,1,0,0,0,0,medium,synthetic
+Other,High,Accessible,8,0,0,3,0,0,1,0,0,0,0,high,synthetic
+Landslide,Moderate,Cut off,3,0,0,1,0,0,1,0,1,0,0,high,synthetic
+Fire,High,Unknown,8,7,0,2,5,0,0,1,0,0,1,critical,synthetic
+Fire,High,Cut off,20,12,9,1,3,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,20,0,8,6,0,0,0,0,1,0,0,high,synthetic
+Flood,High,Difficult,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,12,0,0,2,5,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,4,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,12,10,2,4,6,0,0,1,0,0,0,critical,synthetic
+Storm,Critical,Unknown,8,0,1,3,2,0,0,0,0,1,0,critical,synthetic
+Flood,Moderate,Cut off,8,2,2,1,1,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Difficult,6,0,2,1,2,0,1,0,0,0,0,medium,synthetic
+Landslide,Moderate,Difficult,5,0,1,2,1,0,1,1,1,0,0,high,synthetic
+Flood,High,Difficult,6,0,2,2,2,0,0,1,0,0,0,high,synthetic
+Flood,High,Difficult,3,0,0,1,2,1,0,1,0,0,0,high,synthetic
+Flood,Moderate,Difficult,8,0,3,2,3,0,0,1,0,0,0,high,synthetic
+Flood,Moderate,Difficult,3,0,1,0,1,0,0,0,0,0,1,medium,synthetic
+Fire,High,Unknown,4,0,2,1,0,0,0,1,0,0,0,high,synthetic
+Flood,Low,Difficult,50,0,1,0,49,0,0,1,0,0,0,high,synthetic
+Landslide,High,Cut off,5,1,1,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Difficult,6,0,3,0,0,0,0,1,0,0,0,high,synthetic
+Other,High,Accessible,4,0,0,1,3,0,0,0,0,1,0,high,synthetic
+Other,High,Unknown,12,8,1,1,9,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,5,0,2,1,2,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Unknown,50,0,21,9,10,0,0,1,0,0,1,high,synthetic
+Landslide,Critical,Accessible,1,0,0,0,0,0,0,1,0,0,0,critical,synthetic
+Landslide,Low,Difficult,6,0,3,1,0,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Unknown,12,0,2,5,1,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Cut off,50,0,22,1,4,0,0,0,0,0,1,high,synthetic
+Other,High,Cut off,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,5,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Storm,High,Unknown,12,0,2,4,4,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Difficult,5,0,2,0,1,0,0,0,0,1,0,critical,synthetic
+Flood,Moderate,Accessible,50,27,7,7,21,0,1,0,1,0,0,critical,synthetic
+Fire,High,Difficult,8,0,3,1,0,0,1,0,0,0,0,high,synthetic
+Flood,Critical,Cut off,3,0,1,0,2,0,0,0,1,0,1,critical,synthetic
+Other,Critical,Accessible,6,0,2,1,3,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Accessible,1,0,0,0,1,0,0,1,0,0,1,high,synthetic
+Storm,Critical,Accessible,6,0,1,0,2,0,0,0,1,0,0,critical,synthetic
+Storm,Moderate,Cut off,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Other,High,Cut off,12,0,1,3,7,0,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,2,0,1,0,0,0,1,0,0,1,0,medium,synthetic
+Other,Critical,Unknown,50,0,15,2,32,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Unknown,5,0,0,2,0,0,1,0,0,0,0,medium,synthetic
+Storm,Critical,Cut off,3,0,0,1,1,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Unknown,3,0,1,0,1,0,0,0,0,0,1,low,synthetic
+Flood,Low,Cut off,5,0,0,2,0,0,1,0,0,0,0,high,synthetic
+Landslide,Critical,Accessible,4,0,2,0,0,1,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,6,0,1,1,0,0,0,0,1,0,0,high,synthetic
+Landslide,Critical,Accessible,12,0,0,4,4,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Unknown,4,0,0,1,1,0,0,0,0,1,0,low,synthetic
+Other,Moderate,Cut off,2,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,High,Accessible,12,0,3,0,6,1,0,0,1,0,0,high,synthetic
+Fire,High,Accessible,8,0,2,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Accessible,12,0,3,1,7,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,2,1,0,0,0,0,0,1,0,0,0,critical,synthetic
+Other,Critical,Unknown,12,12,0,0,4,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Accessible,3,0,0,0,2,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Cut off,4,0,1,0,3,1,1,1,0,0,0,high,synthetic
+Flood,Moderate,Accessible,50,0,3,16,30,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Cut off,3,0,1,0,1,1,0,0,0,0,1,high,synthetic
+Flood,Low,Cut off,3,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,5,0,1,1,3,1,0,0,0,1,1,high,synthetic
+Storm,Low,Unknown,3,2,1,1,1,0,0,1,0,0,0,critical,synthetic
+Flood,High,Unknown,8,0,0,0,5,0,1,0,0,0,0,high,synthetic
+Landslide,Moderate,Accessible,4,0,2,0,1,0,1,0,0,0,1,medium,synthetic
+Landslide,Moderate,Cut off,5,3,0,2,0,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Cut off,50,0,4,9,25,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,8,0,2,3,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Accessible,5,0,2,0,1,0,1,0,0,0,0,critical,synthetic
+Other,Critical,Unknown,50,0,12,17,11,0,0,0,0,1,0,critical,synthetic
+Other,Low,Cut off,6,0,1,2,2,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Difficult,50,0,22,9,18,0,1,0,0,0,0,critical,synthetic
+Storm,High,Difficult,2,0,0,0,0,0,0,1,0,0,1,high,synthetic
+Storm,Low,Accessible,1,0,0,0,0,0,0,0,0,0,1,low,synthetic
+Landslide,Low,Accessible,3,0,0,1,1,0,0,0,0,0,1,low,synthetic
+Storm,Moderate,Cut off,2,2,0,1,1,0,0,0,0,0,1,critical,synthetic
+Fire,High,Unknown,5,0,2,0,0,0,0,0,0,1,0,high,synthetic
+Other,Moderate,Cut off,3,0,1,0,0,0,0,1,0,1,1,high,synthetic
+Landslide,Critical,Cut off,8,0,4,2,1,0,1,1,0,0,0,critical,synthetic
+Landslide,Critical,Unknown,20,0,4,2,4,0,0,0,0,1,0,critical,synthetic
+Flood,Moderate,Difficult,20,0,3,6,0,0,0,0,0,0,1,medium,synthetic
+Other,High,Cut off,4,0,0,2,0,0,0,0,0,0,1,high,synthetic
+Storm,High,Unknown,3,0,1,1,1,0,0,0,1,0,0,high,synthetic
+Landslide,Critical,Accessible,6,0,1,2,2,0,0,1,0,0,0,critical,synthetic
+Landslide,Critical,Difficult,5,0,2,1,2,1,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,8,0,1,3,2,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Unknown,1,0,0,0,0,0,1,0,0,0,1,medium,synthetic
+Flood,High,Difficult,5,2,0,1,0,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Accessible,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,2,0,0,1,1,1,0,0,1,0,1,high,synthetic
+Other,Moderate,Cut off,20,0,9,0,3,0,1,0,0,0,1,high,synthetic
+Other,Critical,Difficult,2,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Accessible,5,0,2,0,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,50,0,2,16,26,0,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,2,0,0,1,1,0,0,0,0,0,1,low,synthetic
+Fire,High,Unknown,20,0,8,4,8,0,0,1,0,0,0,high,synthetic
+Fire,Low,Accessible,2,2,1,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Difficult,3,0,0,0,1,0,0,0,1,0,0,high,synthetic
+Storm,Low,Cut off,8,0,2,0,2,1,0,1,1,0,0,high,synthetic
+Flood,Low,Accessible,2,2,0,0,1,0,1,0,1,0,0,critical,synthetic
+Fire,Critical,Difficult,8,0,1,2,0,0,1,0,1,0,0,critical,synthetic
+Landslide,High,Difficult,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Accessible,50,27,15,6,0,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,8,0,2,0,0,0,1,0,1,0,0,high,synthetic
+Flood,Low,Accessible,8,0,2,3,3,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Difficult,6,0,3,1,0,1,0,1,1,0,0,critical,synthetic
+Landslide,High,Cut off,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,6,0,1,0,5,0,0,1,0,0,0,high,synthetic
+Landslide,Low,Accessible,20,0,3,1,1,0,0,1,0,0,0,high,synthetic
+Flood,Low,Accessible,2,0,1,0,1,0,1,0,0,1,0,medium,synthetic
+Landslide,Critical,Unknown,1,0,0,0,1,1,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,50,0,19,7,15,1,0,1,0,0,0,critical,synthetic
+Storm,Critical,Cut off,20,0,0,6,9,0,0,1,0,0,0,critical,synthetic
+Other,High,Accessible,5,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Accessible,4,0,2,1,1,0,0,0,1,0,0,medium,synthetic
+Fire,Critical,Difficult,50,0,4,18,1,1,0,0,0,1,0,critical,synthetic
+Fire,High,Unknown,4,2,0,1,0,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Accessible,2,0,1,0,1,0,0,0,1,0,0,medium,synthetic
+Fire,Moderate,Cut off,50,0,25,5,9,1,0,0,0,0,1,high,synthetic
+Other,High,Accessible,50,0,1,5,6,0,1,0,0,0,1,high,synthetic
+Flood,High,Accessible,2,0,1,0,0,0,0,0,1,0,0,high,synthetic
+Landslide,High,Cut off,3,2,1,1,0,1,1,0,0,0,0,critical,synthetic
+Landslide,Moderate,Unknown,2,0,1,0,0,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Difficult,50,0,13,5,12,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Accessible,2,1,0,1,1,1,0,0,0,1,0,critical,synthetic
+Flood,High,Cut off,5,0,0,1,2,1,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,5,0,1,1,1,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Cut off,50,0,7,17,21,0,0,0,0,1,0,critical,synthetic
+Landslide,Moderate,Accessible,1,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Flood,Low,Cut off,50,0,8,10,20,0,0,0,1,0,0,high,synthetic
+Fire,Moderate,Unknown,8,0,0,3,4,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Accessible,12,0,4,4,1,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Difficult,1,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Storm,High,Cut off,5,0,2,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,1,0,0,0,0,1,0,0,1,1,1,critical,synthetic
+Storm,Critical,Cut off,6,0,1,1,0,0,0,0,0,0,1,critical,synthetic
+Fire,High,Unknown,20,0,5,5,6,1,0,0,0,0,1,high,synthetic
+Other,Low,Unknown,4,0,1,1,0,0,0,1,0,0,0,high,synthetic
+Storm,Critical,Difficult,5,0,1,1,2,0,0,0,1,0,0,critical,synthetic
+Flood,Critical,Unknown,6,0,2,1,2,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Difficult,3,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,50,0,6,10,10,0,0,0,1,1,0,critical,synthetic
+Flood,Moderate,Difficult,20,0,2,5,13,0,0,0,0,0,1,medium,synthetic
+Other,Low,Cut off,12,0,0,6,4,1,0,0,0,0,1,high,synthetic
+Other,Critical,Accessible,4,0,1,1,2,0,1,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,12,0,2,1,1,1,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,20,1,3,5,10,0,0,0,0,1,0,critical,synthetic
+Flood,High,Difficult,5,0,0,0,4,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Accessible,6,0,1,0,1,0,1,0,1,0,0,medium,synthetic
+Other,Low,Unknown,8,0,2,0,0,1,1,0,1,0,0,high,synthetic
+Storm,Critical,Unknown,4,0,2,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Accessible,5,0,0,0,4,0,0,0,1,0,0,medium,synthetic
+Flood,Low,Unknown,12,0,2,1,9,0,1,1,0,0,1,high,synthetic
+Landslide,High,Difficult,5,0,2,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,2,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Cut off,8,0,3,1,1,1,0,1,0,1,0,critical,synthetic
+Fire,Critical,Difficult,50,0,15,14,21,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,12,0,0,0,10,0,0,0,0,0,1,high,synthetic
+Other,Low,Cut off,20,0,8,5,3,0,0,0,1,0,0,high,synthetic
+Fire,Critical,Cut off,50,0,1,0,4,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Cut off,8,0,3,0,3,1,0,0,0,0,1,critical,synthetic
+Other,Low,Unknown,8,0,3,0,4,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Difficult,1,0,0,0,0,1,0,1,0,0,0,critical,synthetic
+Flood,Low,Accessible,20,0,8,2,6,1,0,0,0,0,1,high,synthetic
+Flood,Critical,Unknown,4,0,2,1,0,0,0,0,0,1,0,critical,synthetic
+Landslide,Critical,Accessible,20,0,0,8,2,0,1,0,0,0,0,critical,synthetic
+Fire,High,Cut off,8,0,3,2,2,0,1,0,0,0,0,high,synthetic
+Fire,Moderate,Difficult,20,0,5,3,10,1,0,0,1,0,0,high,synthetic
+Other,Critical,Difficult,2,0,1,0,1,0,0,1,1,0,0,critical,synthetic
+Fire,Low,Difficult,3,0,1,1,0,0,0,0,0,0,1,medium,synthetic
+Other,High,Unknown,20,0,6,3,6,0,0,0,0,1,0,high,synthetic
+Fire,High,Accessible,4,0,2,1,0,0,1,0,0,1,0,high,synthetic
+Storm,High,Accessible,8,0,0,3,2,1,0,0,1,0,0,high,synthetic
+Landslide,High,Unknown,50,0,21,4,10,0,0,0,0,1,0,high,synthetic
+Fire,Moderate,Difficult,8,0,0,2,2,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,1,0,0,0,1,0,0,1,0,0,1,high,synthetic
+Landslide,Low,Difficult,20,0,5,7,3,0,1,1,0,0,0,high,synthetic
+Landslide,Low,Accessible,2,0,0,0,2,0,0,0,0,1,0,low,synthetic
+Flood,Low,Unknown,1,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Low,Unknown,1,0,0,0,0,0,1,0,1,0,0,medium,synthetic
+Landslide,Critical,Unknown,2,0,1,0,0,1,0,0,0,0,1,critical,synthetic
+Flood,Low,Unknown,6,0,0,1,3,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Accessible,8,0,4,0,2,0,0,0,0,0,1,medium,synthetic
+Other,Low,Difficult,20,0,7,5,4,1,0,0,0,1,0,high,synthetic
+Fire,High,Cut off,2,0,1,0,1,0,1,0,0,0,1,high,synthetic
+Landslide,High,Difficult,6,0,1,0,5,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,50,0,2,8,40,1,1,1,0,1,0,high,synthetic
+Flood,High,Cut off,8,0,4,0,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,20,0,1,6,12,0,0,0,1,1,0,medium,synthetic
+Fire,Critical,Difficult,50,49,21,13,15,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Difficult,8,5,3,1,2,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,2,0,1,0,1,0,0,0,0,1,1,critical,synthetic
+Fire,Moderate,Accessible,2,0,1,0,0,0,0,0,1,0,0,medium,synthetic
+Landslide,Low,Accessible,50,37,5,20,18,1,0,1,0,1,0,critical,synthetic
+Storm,Low,Accessible,3,0,1,0,1,0,1,0,0,0,0,medium,synthetic
+Storm,Critical,Unknown,3,0,1,0,1,1,1,0,0,0,0,critical,synthetic
+Landslide,Low,Unknown,50,43,3,5,8,0,0,1,0,0,0,critical,synthetic
+Other,Critical,Accessible,8,0,2,0,3,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,2,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,50,0,16,3,20,0,1,0,0,0,0,high,synthetic
+Storm,Critical,Accessible,50,0,11,19,17,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Accessible,8,7,1,0,5,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Unknown,2,1,0,1,1,1,1,0,0,0,0,critical,synthetic
+Fire,Critical,Cut off,50,43,1,24,25,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Unknown,1,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Storm,High,Accessible,2,0,1,0,0,0,0,1,1,0,0,high,synthetic
+Flood,High,Difficult,20,0,4,5,6,0,0,0,0,0,1,high,synthetic
+Flood,High,Unknown,50,0,0,15,14,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Difficult,5,2,0,1,3,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,4,0,1,0,1,0,0,0,0,1,1,medium,synthetic
+Other,Low,Cut off,12,0,4,0,5,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,20,0,4,6,6,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Accessible,2,0,1,0,0,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Cut off,50,0,10,11,22,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Cut off,4,0,0,2,0,1,0,1,0,1,0,high,synthetic
+Storm,Critical,Difficult,20,0,8,5,0,0,0,1,0,0,0,critical,synthetic
+Storm,High,Difficult,12,0,5,2,2,0,0,0,0,0,1,high,synthetic
+Storm,High,Cut off,20,0,2,4,7,0,0,0,0,1,1,high,synthetic
+Flood,Low,Accessible,6,0,3,1,1,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,6,0,3,1,0,0,0,0,1,1,1,medium,synthetic
+Flood,Critical,Unknown,2,1,1,0,0,0,0,0,0,0,1,critical,synthetic
+Flood,High,Difficult,3,0,0,0,3,0,0,0,0,0,1,high,synthetic
+Other,High,Difficult,3,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,3,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,4,0,1,1,2,0,0,0,0,0,1,medium,synthetic
+Storm,High,Difficult,50,0,25,11,13,1,1,1,0,0,0,high,synthetic
+Flood,Moderate,Unknown,12,0,1,2,0,0,1,0,0,0,0,medium,synthetic
+Fire,High,Cut off,3,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Accessible,1,0,0,0,1,0,0,1,0,0,0,critical,synthetic
+Flood,Moderate,Cut off,12,0,1,5,0,0,0,0,0,0,1,high,synthetic
+Landslide,High,Accessible,1,0,0,0,0,0,0,1,0,0,1,high,synthetic
+Landslide,Moderate,Unknown,5,0,2,0,3,0,1,0,0,0,0,medium,synthetic
+Storm,Moderate,Unknown,6,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Fire,High,Unknown,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Unknown,12,0,2,4,3,0,0,0,1,0,0,medium,synthetic
+Other,Moderate,Difficult,3,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Unknown,5,0,1,1,0,1,0,1,1,1,0,high,synthetic
+Other,High,Unknown,1,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Storm,Low,Difficult,1,0,0,0,0,0,1,0,0,1,0,medium,synthetic
+Other,Moderate,Accessible,8,0,1,1,4,0,1,0,0,0,0,medium,synthetic
+Other,Critical,Difficult,2,0,0,0,2,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Accessible,6,0,3,1,2,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Difficult,5,2,2,0,1,0,1,0,0,0,0,critical,synthetic
+Fire,Low,Unknown,20,0,9,4,2,1,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,8,0,4,0,4,0,1,0,1,0,0,high,synthetic
+Landslide,Critical,Unknown,1,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Difficult,20,0,0,5,7,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,2,0,0,1,0,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Cut off,3,0,0,1,2,0,0,0,0,1,0,high,synthetic
+Landslide,Critical,Difficult,6,0,0,0,2,0,0,0,1,0,0,critical,synthetic
+Landslide,Low,Accessible,12,0,4,1,5,1,0,1,0,0,0,high,synthetic
+Storm,Low,Difficult,3,0,1,0,0,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Unknown,50,0,23,2,1,0,0,0,1,0,1,critical,synthetic
+Flood,Low,Difficult,8,0,2,2,3,0,0,0,1,0,0,medium,synthetic
+Fire,Critical,Unknown,20,17,1,2,9,0,0,1,0,0,0,critical,synthetic
+Flood,High,Cut off,4,0,2,1,0,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Cut off,8,0,4,2,0,0,0,0,0,1,0,high,synthetic
+Fire,High,Accessible,50,0,17,6,24,1,0,0,0,0,1,high,synthetic
+Fire,Low,Difficult,2,0,0,1,1,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,3,0,0,0,2,0,0,0,0,1,1,medium,synthetic
+Other,Critical,Difficult,12,0,1,4,6,0,1,0,1,0,1,critical,synthetic
+Fire,Moderate,Unknown,5,0,1,0,3,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Unknown,1,0,0,0,0,0,0,0,0,1,0,low,synthetic
+Landslide,Critical,Difficult,1,0,0,0,1,0,0,0,1,0,1,critical,synthetic
+Other,Low,Accessible,12,0,0,5,2,0,0,1,0,0,0,high,synthetic
+Storm,Moderate,Unknown,12,12,0,2,7,0,1,0,0,0,0,critical,synthetic
+Flood,Moderate,Difficult,3,0,1,1,0,1,1,0,1,0,0,high,synthetic
+Fire,Low,Accessible,12,0,2,5,0,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Cut off,12,0,1,1,1,0,1,0,0,0,0,critical,synthetic
+Fire,Low,Difficult,4,1,0,0,4,0,0,0,1,0,1,critical,synthetic
+Landslide,High,Unknown,5,3,2,0,2,0,0,1,0,0,0,critical,synthetic
+Storm,Critical,Accessible,3,0,0,1,2,1,0,0,0,1,0,critical,synthetic
+Storm,Critical,Difficult,50,0,25,11,9,0,0,1,0,0,0,critical,synthetic
+Other,Moderate,Difficult,12,0,6,1,0,1,0,0,0,0,1,high,synthetic
+Storm,High,Accessible,8,4,3,0,5,0,0,0,0,0,1,critical,synthetic
+Other,Low,Accessible,6,0,2,1,2,0,0,0,1,1,1,medium,synthetic
+Landslide,Critical,Unknown,12,0,6,2,2,0,0,0,1,0,0,critical,synthetic
+Storm,Low,Difficult,6,0,0,1,5,0,1,0,0,1,0,medium,synthetic
+Flood,High,Cut off,5,2,2,1,1,0,0,0,0,1,0,critical,synthetic
+Other,Low,Cut off,4,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,2,0,0,0,2,1,0,1,0,0,0,critical,synthetic
+Flood,High,Accessible,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Difficult,2,0,0,0,2,0,0,1,0,0,0,high,synthetic
+Landslide,Low,Unknown,1,0,0,0,0,0,1,0,0,0,0,medium,synthetic
+Storm,Moderate,Unknown,50,0,11,9,24,0,0,1,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,5,0,2,1,2,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Cut off,6,4,3,1,1,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,2,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Other,High,Accessible,50,0,13,13,21,1,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,20,4,1,7,10,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,3,0,0,0,3,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,8,0,2,0,6,0,0,0,1,0,0,high,synthetic
+Flood,Moderate,Cut off,6,0,0,2,3,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,3,0,0,1,2,1,1,0,1,0,0,critical,synthetic
+Landslide,Critical,Cut off,3,0,0,0,3,0,0,0,0,0,1,critical,synthetic
+Other,High,Cut off,50,0,15,7,18,0,0,0,0,1,0,high,synthetic
+Landslide,Low,Unknown,2,0,0,1,0,0,0,0,0,0,1,low,synthetic
+Other,Critical,Difficult,1,0,0,0,1,0,1,0,0,0,0,critical,synthetic
+Other,Low,Difficult,1,0,0,0,0,0,1,0,0,0,1,medium,synthetic
+Flood,Low,Accessible,5,0,1,1,1,0,0,1,0,0,0,high,synthetic
+Flood,Moderate,Accessible,20,0,0,5,13,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Accessible,6,0,0,2,3,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Unknown,12,0,2,1,7,0,0,0,0,1,0,critical,synthetic
+Storm,High,Difficult,6,0,3,1,1,0,0,0,0,0,1,high,synthetic
+Fire,High,Unknown,4,0,2,1,0,1,1,1,0,0,0,high,synthetic
+Other,Low,Unknown,4,0,0,0,1,0,0,0,1,0,1,low,synthetic
+Flood,Moderate,Difficult,50,0,25,2,21,0,0,0,0,0,1,medium,synthetic
+Flood,High,Unknown,6,0,2,0,2,0,0,0,1,1,0,high,synthetic
+Fire,Critical,Unknown,4,0,2,1,1,0,0,0,0,1,1,critical,synthetic
+Landslide,Low,Cut off,50,0,23,4,20,1,1,0,1,0,0,high,synthetic
+Landslide,Critical,Unknown,1,0,0,0,0,0,0,0,1,0,0,critical,synthetic
+Flood,Low,Difficult,6,0,2,1,2,1,0,0,0,1,1,high,synthetic
+Landslide,Low,Difficult,8,0,1,2,5,0,0,1,1,0,0,high,synthetic
+Storm,Critical,Cut off,8,0,0,4,0,1,1,0,1,1,0,critical,synthetic
+Other,Moderate,Accessible,20,0,7,5,0,0,0,1,0,0,0,high,synthetic
+Flood,High,Unknown,3,0,0,0,1,0,1,0,1,0,0,high,synthetic
+Storm,Critical,Difficult,2,0,0,1,0,0,0,0,1,1,1,critical,synthetic
+Fire,High,Accessible,5,0,0,1,4,1,1,0,0,0,1,high,synthetic
+Flood,Moderate,Unknown,12,0,0,0,9,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,5,0,2,1,0,0,0,0,1,0,0,medium,synthetic
+Fire,Moderate,Unknown,8,0,0,4,0,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Accessible,4,0,1,0,3,0,1,0,1,0,0,medium,synthetic
+Landslide,Low,Unknown,5,0,1,2,2,1,0,0,1,0,0,high,synthetic
+Landslide,Moderate,Difficult,50,0,18,10,3,0,1,0,0,0,0,medium,synthetic
+Flood,Critical,Accessible,12,0,4,3,4,0,0,1,0,0,0,critical,synthetic
+Flood,Low,Difficult,4,0,1,0,3,0,1,0,0,0,0,medium,synthetic
+Other,Moderate,Unknown,50,0,5,18,16,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,4,0,0,1,0,0,1,0,0,0,0,medium,synthetic
+Flood,Critical,Cut off,8,0,3,2,0,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Unknown,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Cut off,6,0,0,2,4,1,0,0,0,0,1,high,synthetic
+Other,Low,Cut off,3,0,1,0,2,0,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,20,0,10,3,7,0,0,1,0,0,0,high,synthetic
+Storm,Low,Accessible,5,0,1,2,1,1,0,1,0,1,1,high,synthetic
+Fire,Moderate,Unknown,2,0,0,1,0,0,0,0,1,0,1,medium,synthetic
+Landslide,High,Difficult,4,0,2,1,1,0,0,0,0,0,1,high,synthetic
+Fire,High,Difficult,6,0,2,0,1,0,1,0,0,1,0,high,synthetic
+Flood,Low,Difficult,3,0,0,0,3,0,0,0,1,0,0,medium,synthetic
+Other,High,Unknown,6,0,3,0,3,0,0,0,0,1,0,high,synthetic
+Storm,Critical,Difficult,20,0,8,2,9,0,0,0,0,0,1,critical,synthetic
+Other,Low,Difficult,12,10,0,1,3,0,1,1,0,0,0,critical,synthetic
+Flood,Critical,Unknown,5,0,0,0,3,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,3,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Cut off,8,0,3,1,4,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Cut off,50,0,24,6,8,0,0,0,0,1,0,high,synthetic
+Flood,High,Difficult,8,0,2,3,3,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Accessible,2,2,1,0,1,0,1,0,0,0,0,critical,synthetic
+Storm,Low,Difficult,12,0,5,0,0,1,0,0,0,1,0,high,synthetic
+Storm,Low,Accessible,6,0,0,2,1,0,0,1,0,0,0,high,synthetic
+Storm,Low,Difficult,5,0,1,2,0,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,4,0,0,2,0,1,1,1,0,0,1,high,synthetic
+Storm,Moderate,Difficult,12,2,4,4,1,1,0,0,0,0,1,critical,synthetic
+Flood,Critical,Cut off,8,2,0,0,0,0,0,1,1,0,1,critical,synthetic
+Other,Moderate,Accessible,1,0,0,0,1,1,1,0,0,0,0,high,synthetic
+Other,Low,Unknown,20,0,9,1,0,0,0,0,1,0,1,medium,synthetic
+Storm,Moderate,Cut off,2,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Cut off,6,0,0,3,2,0,1,0,1,0,0,high,synthetic
+Fire,Critical,Difficult,5,0,2,1,1,0,1,0,0,0,1,critical,synthetic
+Landslide,Critical,Unknown,12,7,5,0,6,0,0,0,0,1,0,critical,synthetic
+Other,Critical,Unknown,4,0,1,0,3,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Cut off,8,0,2,3,1,0,1,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,2,0,0,0,2,0,0,0,0,0,1,low,synthetic
+Fire,High,Cut off,12,0,6,3,2,0,0,0,1,0,0,high,synthetic
+Storm,Critical,Cut off,2,0,1,0,0,1,0,0,0,1,0,critical,synthetic
+Landslide,Low,Cut off,5,0,2,1,2,0,0,0,1,1,0,high,synthetic
+Storm,High,Difficult,50,38,12,19,1,1,0,0,0,0,1,critical,synthetic
+Storm,High,Cut off,8,0,0,3,5,0,0,0,1,0,0,high,synthetic
+Flood,High,Unknown,2,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,8,4,4,1,2,0,0,0,1,0,0,critical,synthetic
+Other,Moderate,Difficult,4,0,1,0,2,0,0,0,0,1,0,medium,synthetic
+Flood,Critical,Cut off,2,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Unknown,8,0,2,3,1,0,0,0,0,0,1,medium,synthetic
+Other,Low,Accessible,20,0,9,3,2,0,0,0,0,0,1,medium,synthetic
+Storm,High,Accessible,2,0,0,1,0,0,1,0,0,0,0,high,synthetic
+Flood,Moderate,Accessible,20,0,6,6,0,0,0,0,1,0,0,medium,synthetic
+Flood,Low,Difficult,12,0,6,0,6,1,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,3,0,0,0,0,0,1,0,0,0,0,medium,synthetic
+Fire,Low,Accessible,4,0,1,0,2,0,0,0,0,0,1,medium,synthetic
+Fire,High,Accessible,6,0,3,1,2,0,0,0,0,1,0,high,synthetic
+Other,Critical,Difficult,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Difficult,8,0,2,2,1,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Cut off,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Cut off,6,0,3,0,1,1,0,0,0,1,0,high,synthetic
+Landslide,Critical,Accessible,3,0,1,1,1,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Unknown,50,0,7,0,12,0,0,1,0,0,1,high,synthetic
+Flood,Low,Cut off,6,0,1,2,3,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Accessible,5,0,1,2,0,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Cut off,3,0,0,1,1,0,0,1,0,0,0,high,synthetic
+Landslide,High,Unknown,8,1,1,3,0,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Difficult,50,0,22,11,12,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Cut off,5,0,0,2,2,0,0,0,0,0,1,high,synthetic
+Landslide,High,Difficult,5,0,2,1,1,0,0,1,0,0,0,high,synthetic
+Landslide,Low,Accessible,20,0,10,5,1,0,0,1,0,1,0,high,synthetic
+Storm,Critical,Cut off,12,0,0,3,2,1,1,0,0,1,0,critical,synthetic
+Other,Low,Accessible,5,0,2,0,0,0,0,1,0,0,0,high,synthetic
+Other,Low,Difficult,2,0,1,0,0,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Accessible,6,0,0,3,2,0,1,1,0,0,0,high,synthetic
+Flood,Low,Accessible,3,0,0,1,1,0,0,0,1,0,0,low,synthetic
+Storm,Low,Difficult,5,0,2,0,3,0,0,0,0,1,0,medium,synthetic
+Landslide,Low,Unknown,6,0,1,1,3,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Cut off,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,1,0,0,0,1,0,0,0,1,0,0,high,synthetic
+Flood,Critical,Difficult,3,0,1,0,2,0,0,0,0,0,1,critical,synthetic
+Flood,High,Unknown,3,0,0,0,0,1,1,1,0,0,0,high,synthetic
+Storm,High,Cut off,50,0,23,7,2,1,1,1,1,0,0,high,synthetic
+Fire,Critical,Accessible,4,4,1,0,1,0,1,1,1,0,0,critical,synthetic
+Landslide,Moderate,Accessible,12,0,0,6,6,0,1,1,0,0,0,high,synthetic
+Flood,Critical,Cut off,12,0,5,2,4,0,0,0,0,0,1,critical,synthetic
+Other,Low,Difficult,1,0,0,0,1,0,1,0,0,0,0,medium,synthetic
+Landslide,High,Cut off,3,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,5,0,2,1,0,0,0,0,0,1,0,high,synthetic
+Landslide,Critical,Difficult,50,0,15,3,3,0,0,0,0,1,0,critical,synthetic
+Storm,Critical,Unknown,20,0,0,1,3,0,0,0,0,0,1,critical,synthetic
+Other,Low,Unknown,20,0,4,2,7,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Accessible,2,0,0,0,0,0,0,0,0,0,1,low,synthetic
+Flood,Moderate,Cut off,6,0,2,0,0,0,0,0,0,1,0,high,synthetic
+Fire,Critical,Accessible,8,0,2,1,3,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Unknown,1,0,0,0,1,0,1,1,0,0,0,high,synthetic
+Other,High,Cut off,50,0,1,20,21,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Accessible,20,0,9,1,9,0,0,0,0,0,1,critical,synthetic
+Flood,High,Cut off,4,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Other,High,Accessible,3,0,0,0,2,0,0,1,1,0,0,high,synthetic
+Flood,Critical,Difficult,6,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,High,Difficult,20,0,9,1,9,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Cut off,6,1,3,0,3,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Cut off,20,0,6,4,7,0,0,1,0,0,0,critical,synthetic
+Fire,Critical,Cut off,20,6,8,0,8,0,0,0,0,1,0,critical,synthetic
+Storm,High,Difficult,1,0,0,0,1,1,1,0,0,0,0,high,synthetic
+Landslide,Low,Unknown,5,0,0,0,0,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Cut off,12,0,6,1,1,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,8,0,2,0,5,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Cut off,2,0,0,0,0,1,0,1,1,0,0,high,synthetic
+Other,High,Cut off,50,0,14,2,31,0,1,0,0,0,0,high,synthetic
+Flood,Moderate,Difficult,5,0,0,0,2,0,1,0,0,1,0,medium,synthetic
+Storm,Critical,Unknown,3,0,0,0,3,0,0,0,0,1,0,critical,synthetic
+Landslide,Critical,Unknown,50,0,18,7,10,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,5,0,2,0,3,1,0,0,0,0,1,high,synthetic
+Other,Critical,Unknown,4,4,2,1,1,0,1,1,0,0,0,critical,synthetic
+Other,High,Unknown,8,0,2,1,4,0,0,0,1,1,0,high,synthetic
+Other,High,Difficult,5,0,1,0,3,0,0,0,0,0,1,high,synthetic
+Flood,Low,Accessible,3,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Difficult,1,0,0,0,0,1,0,0,1,0,0,critical,synthetic
+Other,High,Accessible,6,0,1,0,3,0,1,0,0,0,1,high,synthetic
+Other,Critical,Accessible,8,0,0,2,5,0,0,0,1,0,0,critical,synthetic
+Other,High,Accessible,3,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,8,0,0,2,4,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Cut off,8,0,4,1,0,0,0,0,0,0,1,high,synthetic
+Storm,High,Unknown,4,0,0,0,0,1,0,1,0,0,0,high,synthetic
+Fire,High,Unknown,4,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Landslide,High,Unknown,2,0,0,0,0,0,0,0,0,1,0,high,synthetic
+Landslide,Critical,Unknown,20,0,0,4,13,0,0,0,1,0,0,critical,synthetic
+Storm,Low,Cut off,50,0,19,3,18,0,1,0,1,0,0,high,synthetic
+Other,High,Difficult,50,0,4,20,23,0,0,1,1,1,0,high,synthetic
+Storm,Moderate,Accessible,20,0,10,2,5,0,0,0,0,1,0,medium,synthetic
+Storm,Moderate,Accessible,20,0,0,6,3,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Difficult,6,0,2,2,1,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,12,0,4,1,6,0,0,0,0,1,1,critical,synthetic
+Landslide,Moderate,Difficult,2,1,0,1,0,0,1,0,0,0,0,critical,synthetic
+Fire,High,Unknown,3,3,0,0,1,0,0,1,0,0,0,critical,synthetic
+Other,Critical,Unknown,6,2,1,2,1,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,1,1,0,0,0,0,0,0,0,1,0,critical,synthetic
+Other,Critical,Difficult,50,0,2,5,29,1,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Accessible,50,0,12,18,14,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Unknown,6,0,2,2,2,0,0,0,0,0,1,medium,synthetic
+Storm,High,Cut off,8,8,2,3,1,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Unknown,2,0,1,0,0,0,0,0,0,0,1,low,synthetic
+Other,High,Unknown,4,0,2,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,12,0,5,1,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Accessible,2,0,1,0,0,0,0,1,0,1,0,critical,synthetic
+Landslide,Critical,Cut off,6,0,2,0,4,0,0,0,1,1,0,critical,synthetic
+Fire,Critical,Unknown,6,0,3,1,0,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,20,0,2,0,2,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,6,0,0,1,0,1,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Difficult,4,0,1,1,2,0,0,0,0,0,1,medium,synthetic
+Other,High,Cut off,50,0,25,3,18,1,1,0,0,0,0,high,synthetic
+Fire,Critical,Accessible,5,0,1,2,2,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,1,0,0,0,0,0,0,0,1,0,0,high,synthetic
+Landslide,Moderate,Difficult,20,0,5,6,0,0,1,0,0,0,0,medium,synthetic
+Flood,High,Unknown,4,0,1,0,1,0,0,0,1,0,0,high,synthetic
+Storm,Moderate,Accessible,12,0,1,3,1,1,1,0,1,0,1,high,synthetic
+Storm,Moderate,Accessible,5,0,0,1,4,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Unknown,2,2,1,0,0,0,0,0,1,0,0,critical,synthetic
+Flood,Moderate,Unknown,6,0,1,2,1,0,1,0,0,0,0,medium,synthetic
+Landslide,Critical,Unknown,50,0,6,17,3,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Accessible,2,0,1,0,1,0,1,0,0,0,1,medium,synthetic
+Fire,High,Accessible,2,0,1,0,1,0,0,1,1,0,0,high,synthetic
+Fire,Low,Accessible,20,4,10,5,2,0,0,0,1,1,0,critical,synthetic
+Fire,Low,Accessible,4,0,0,1,3,0,0,0,0,0,1,medium,synthetic
+Fire,High,Difficult,8,0,2,0,4,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,8,8,4,1,0,0,1,0,0,1,1,critical,synthetic
+Other,Low,Cut off,20,0,3,3,4,1,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,4,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,3,3,1,0,2,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,12,0,2,5,0,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,6,0,3,1,0,0,0,0,0,1,0,critical,synthetic
+Fire,High,Accessible,3,0,1,1,0,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Difficult,2,0,0,1,1,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Difficult,50,0,24,12,14,0,0,1,1,0,1,high,synthetic
+Storm,Critical,Accessible,8,0,4,1,1,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,3,0,0,0,3,0,0,1,0,1,1,high,synthetic
+Storm,Low,Accessible,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,4,0,2,0,1,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,6,0,3,1,0,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Cut off,2,0,1,0,0,1,0,0,0,0,1,critical,synthetic
+Other,Critical,Cut off,6,0,3,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Accessible,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,3,0,1,0,2,0,1,0,1,0,0,medium,synthetic
+Storm,Critical,Unknown,8,0,2,1,4,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,50,0,2,20,25,0,0,0,0,1,1,critical,synthetic
+Flood,High,Accessible,2,0,1,0,1,0,1,1,0,0,0,high,synthetic
+Fire,Moderate,Unknown,6,0,2,2,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,3,0,1,0,2,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Accessible,8,0,0,2,0,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Difficult,8,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Accessible,4,0,2,0,1,0,1,1,0,0,0,high,synthetic
+Fire,Critical,Accessible,2,1,1,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Difficult,2,1,1,0,0,1,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Cut off,12,0,2,5,5,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Cut off,20,19,2,6,8,0,0,1,0,0,0,critical,synthetic
+Other,Critical,Difficult,3,0,0,0,1,0,0,1,0,0,1,critical,synthetic
+Other,Moderate,Cut off,2,0,1,0,0,0,1,0,0,0,0,high,synthetic
+Other,High,Accessible,3,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Cut off,4,3,2,1,1,0,0,0,1,0,0,critical,synthetic
+Storm,Moderate,Difficult,3,0,0,0,1,0,1,0,0,1,0,medium,synthetic
+Other,Low,Cut off,2,1,1,0,1,0,0,1,0,0,1,critical,synthetic
+Flood,Moderate,Difficult,4,0,1,0,3,1,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Difficult,1,0,0,0,1,0,1,1,0,1,1,high,synthetic
+Storm,Low,Difficult,8,0,4,2,0,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Difficult,5,0,1,1,0,0,0,0,1,1,0,medium,synthetic
+Flood,High,Cut off,2,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Unknown,20,0,1,6,11,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Accessible,20,0,10,4,6,0,0,1,0,0,0,critical,synthetic
+Fire,High,Unknown,8,0,3,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,1,0,0,0,1,1,1,0,0,1,0,high,synthetic
+Flood,Low,Cut off,3,0,1,1,0,0,0,0,0,1,0,high,synthetic
+Landslide,High,Difficult,5,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,8,0,0,2,1,0,0,0,1,0,0,medium,synthetic
+Landslide,Critical,Accessible,5,0,0,1,3,0,0,0,0,1,1,critical,synthetic
+Storm,Low,Accessible,1,1,0,0,1,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Accessible,4,0,2,0,0,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Accessible,2,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Other,High,Accessible,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,6,1,3,0,2,0,0,0,1,0,0,critical,synthetic
+Flood,Low,Unknown,6,0,2,1,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Unknown,5,0,0,2,0,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,2,0,0,1,0,1,0,0,0,0,1,critical,synthetic
+Landslide,Low,Cut off,20,14,5,5,8,0,0,1,0,0,1,critical,synthetic
+Landslide,Critical,Unknown,1,0,0,0,1,0,0,0,0,1,0,critical,synthetic
+Other,Critical,Difficult,50,0,22,0,7,0,0,1,0,0,0,critical,synthetic
+Storm,Low,Accessible,3,0,1,0,0,0,1,0,0,0,1,medium,synthetic
+Landslide,High,Difficult,20,0,4,2,10,0,0,0,0,1,0,high,synthetic
+Flood,Critical,Difficult,20,0,10,4,5,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,8,0,1,3,3,1,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Accessible,3,0,1,0,2,0,1,1,0,0,0,high,synthetic
+Other,Low,Cut off,2,0,0,0,0,0,0,0,1,0,1,high,synthetic
+Flood,High,Unknown,3,0,0,0,3,0,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,20,10,4,8,1,0,0,1,0,1,0,critical,synthetic
+Fire,Critical,Unknown,3,0,1,1,0,0,0,0,1,0,0,critical,synthetic
+Fire,Critical,Difficult,2,0,0,0,2,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,5,0,1,2,0,0,1,1,0,0,0,high,synthetic
+Storm,Moderate,Unknown,2,0,0,1,0,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Cut off,6,0,1,2,3,0,0,0,0,0,1,critical,synthetic
+Fire,High,Unknown,4,0,2,0,0,0,0,1,1,0,0,high,synthetic
+Fire,Critical,Accessible,3,0,1,1,0,1,1,0,0,0,1,critical,synthetic
+Flood,Low,Cut off,8,0,2,0,6,1,1,1,0,1,0,high,synthetic
+Landslide,Moderate,Difficult,8,0,1,1,5,0,0,0,0,1,0,medium,synthetic
+Flood,Critical,Cut off,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Accessible,3,0,1,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Accessible,12,6,3,2,6,0,1,1,0,0,1,critical,synthetic
+Flood,Low,Accessible,5,0,0,2,2,0,0,0,0,1,0,medium,synthetic
+Flood,High,Unknown,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,6,0,1,2,0,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Unknown,1,0,0,0,0,0,0,0,0,1,0,critical,synthetic
+Other,High,Cut off,20,0,8,5,5,0,0,0,1,0,0,high,synthetic
+Other,Low,Accessible,4,0,0,2,1,1,1,0,0,0,0,high,synthetic
+Landslide,High,Accessible,2,0,1,0,0,1,0,0,1,0,0,high,synthetic
+Fire,Low,Cut off,12,5,2,3,6,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Difficult,6,0,2,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Unknown,2,0,1,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,3,0,0,1,1,0,0,0,0,1,0,high,synthetic
+Fire,Moderate,Difficult,20,0,2,7,9,0,1,0,0,0,0,medium,synthetic
+Landslide,High,Difficult,4,0,0,2,0,1,0,1,0,0,0,high,synthetic
+Fire,Low,Unknown,4,0,2,1,1,0,0,1,0,0,0,high,synthetic
+Other,Critical,Unknown,3,0,1,1,0,1,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,6,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,3,0,1,0,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Cut off,20,0,5,1,8,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Unknown,5,0,2,0,3,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Cut off,1,0,0,0,0,0,0,1,0,0,0,high,synthetic
+Fire,High,Difficult,8,0,0,2,2,0,0,0,0,1,0,high,synthetic
+Fire,High,Difficult,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Cut off,50,0,13,4,33,1,0,0,1,1,0,high,synthetic
+Storm,Moderate,Unknown,8,7,2,1,0,0,0,1,0,0,1,critical,synthetic
+Landslide,High,Accessible,8,0,0,1,3,0,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,1,1,0,0,0,1,0,0,1,0,0,critical,synthetic
+Landslide,Low,Cut off,4,1,1,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,High,Difficult,1,0,0,0,0,1,0,0,0,1,1,high,synthetic
+Storm,Low,Accessible,20,5,2,3,7,1,0,1,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,20,0,10,2,6,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,2,0,1,0,1,0,0,0,1,0,0,critical,synthetic
+Flood,Critical,Accessible,6,0,2,2,2,0,0,0,0,0,1,critical,synthetic
+Fire,High,Cut off,8,0,0,0,5,0,0,0,1,0,1,high,synthetic
+Landslide,High,Accessible,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Storm,High,Accessible,2,0,1,0,1,0,0,0,1,1,0,high,synthetic
+Storm,Low,Unknown,8,0,1,0,4,1,0,1,0,0,0,high,synthetic
+Flood,Critical,Difficult,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Unknown,12,0,3,0,0,1,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,6,3,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,50,0,14,3,26,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Unknown,5,0,1,2,1,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Unknown,2,0,0,1,1,0,0,1,0,0,0,high,synthetic
+Landslide,Moderate,Unknown,6,0,2,2,0,0,0,0,0,0,1,medium,synthetic
+Fire,High,Unknown,2,0,1,0,0,0,0,0,0,1,0,high,synthetic
+Flood,Low,Difficult,12,0,2,2,2,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Cut off,8,0,3,0,2,0,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,4,1,0,0,2,0,0,0,0,1,0,critical,synthetic
+Fire,Moderate,Difficult,5,0,1,0,4,0,1,0,0,0,0,medium,synthetic
+Flood,Moderate,Accessible,4,0,0,1,3,1,1,0,0,1,0,high,synthetic
+Other,High,Cut off,2,0,0,0,1,0,0,1,1,0,0,high,synthetic
+Fire,Low,Unknown,4,0,2,0,2,0,0,0,0,0,1,medium,synthetic
+Storm,High,Difficult,12,0,0,6,6,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,1,0,0,0,0,0,0,0,0,1,0,medium,synthetic
+Other,Critical,Accessible,8,0,0,2,5,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,50,0,16,10,18,0,0,0,0,0,1,high,synthetic
+Other,High,Accessible,12,0,5,1,2,1,0,0,0,0,1,high,synthetic
+Landslide,High,Unknown,12,3,2,0,5,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Unknown,5,0,0,2,0,0,0,0,0,0,1,critical,synthetic
+Other,High,Accessible,2,0,1,0,1,0,1,0,0,0,0,high,synthetic
+Other,Critical,Accessible,5,0,0,1,3,1,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,6,5,3,1,0,0,0,0,0,0,1,critical,synthetic
+Other,High,Unknown,20,0,5,2,6,1,0,0,0,0,1,high,synthetic
+Flood,High,Unknown,2,0,0,1,1,0,0,1,0,0,0,high,synthetic
+Other,Critical,Accessible,4,0,2,0,2,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Unknown,50,0,22,3,3,0,0,1,1,0,0,high,synthetic
+Landslide,Moderate,Accessible,2,0,1,0,1,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Cut off,3,0,0,0,2,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Unknown,2,0,1,0,0,0,1,0,0,0,0,medium,synthetic
+Landslide,Critical,Difficult,1,1,0,0,1,0,0,0,0,0,1,critical,synthetic
+Other,High,Cut off,3,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,8,0,3,2,2,0,0,1,1,0,0,high,synthetic
+Storm,Moderate,Accessible,2,1,1,0,1,0,0,1,0,1,0,critical,synthetic
+Other,Low,Accessible,2,0,1,0,1,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Accessible,5,1,0,0,5,0,1,1,1,1,0,critical,synthetic
+Storm,Moderate,Cut off,50,0,17,2,13,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Unknown,2,0,1,0,1,1,0,1,0,1,0,high,synthetic
+Storm,Low,Accessible,5,0,1,1,0,0,0,0,0,0,1,low,synthetic
+Landslide,High,Unknown,20,14,1,9,4,0,0,1,0,0,0,critical,synthetic
+Flood,Low,Difficult,1,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Landslide,Moderate,Difficult,1,0,0,0,1,0,0,0,0,1,0,medium,synthetic
+Flood,Critical,Unknown,4,0,2,1,1,0,0,0,1,0,0,critical,synthetic
+Storm,Critical,Unknown,6,0,2,0,0,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Accessible,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Flood,Low,Difficult,12,0,5,0,3,0,0,0,0,0,1,medium,synthetic
+Fire,High,Difficult,6,0,2,2,2,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Unknown,3,0,0,1,0,1,0,0,0,0,1,high,synthetic
+Other,Critical,Difficult,1,0,0,0,0,1,0,0,1,0,0,critical,synthetic
+Fire,Critical,Unknown,4,0,0,1,0,0,0,1,0,0,0,critical,synthetic
+Flood,High,Cut off,5,0,2,0,0,0,0,0,0,0,1,high,synthetic
+Other,High,Accessible,20,0,7,3,7,0,0,1,1,0,0,high,synthetic
+Storm,Critical,Unknown,2,0,0,1,1,0,0,0,0,1,0,critical,synthetic
+Landslide,Critical,Unknown,6,0,2,0,3,1,0,0,0,0,1,critical,synthetic
+Flood,Critical,Accessible,2,0,1,0,1,0,0,0,1,0,0,critical,synthetic
+Flood,Moderate,Cut off,4,0,0,2,0,0,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,6,0,0,1,0,0,0,0,0,0,1,low,synthetic
+Flood,High,Difficult,8,0,2,1,3,0,0,0,0,1,0,high,synthetic
+Other,Critical,Unknown,2,0,0,0,2,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Difficult,50,0,9,7,20,0,1,0,0,0,0,medium,synthetic
+Landslide,Moderate,Cut off,6,0,0,2,1,0,0,1,0,0,0,high,synthetic
+Other,High,Difficult,50,0,21,2,3,1,0,0,0,0,1,high,synthetic
+Fire,Low,Cut off,3,0,1,0,2,0,0,1,0,0,1,high,synthetic
+Other,Critical,Cut off,3,0,0,0,3,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Difficult,50,0,19,3,13,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Difficult,50,0,16,2,29,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Difficult,5,0,1,1,2,0,0,1,0,0,0,critical,synthetic
+Other,High,Unknown,8,0,4,1,1,1,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,50,36,24,1,16,0,1,0,0,0,0,critical,synthetic
+Storm,Moderate,Difficult,1,0,0,0,1,0,0,0,0,1,0,medium,synthetic
+Landslide,High,Unknown,2,0,1,0,1,0,1,0,1,0,0,high,synthetic
+Storm,High,Cut off,6,0,1,2,0,0,0,0,0,0,1,high,synthetic
+Flood,Low,Accessible,6,0,1,2,3,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Accessible,12,2,2,1,7,0,0,1,0,0,0,critical,synthetic
+Storm,Critical,Accessible,50,0,7,20,7,0,0,0,0,0,1,critical,synthetic
+Flood,High,Cut off,5,0,0,0,2,0,0,1,0,0,0,high,synthetic
+Landslide,Critical,Accessible,8,5,1,3,4,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Difficult,8,0,3,1,2,0,0,0,1,0,0,critical,synthetic
+Other,High,Accessible,3,0,0,0,0,0,1,0,0,0,0,high,synthetic
+Other,Moderate,Difficult,20,0,1,0,5,0,0,0,0,1,0,medium,synthetic
+Flood,Low,Unknown,8,0,1,1,4,1,0,0,1,0,0,high,synthetic
+Flood,Critical,Cut off,4,0,0,1,2,0,1,0,0,0,1,critical,synthetic
+Flood,Critical,Accessible,20,0,9,1,4,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Unknown,50,0,15,12,13,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Cut off,12,0,5,3,0,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Accessible,2,2,0,0,2,0,0,0,0,1,0,critical,synthetic
+Fire,Low,Difficult,8,0,2,2,4,0,1,0,0,0,0,medium,synthetic
+Landslide,Critical,Unknown,6,0,1,1,3,0,0,0,1,0,1,critical,synthetic
+Flood,Critical,Cut off,12,0,6,0,6,0,1,0,0,1,1,critical,synthetic
+Other,High,Difficult,5,0,2,1,0,1,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,5,0,1,1,3,1,0,1,1,0,0,high,synthetic
+Flood,Critical,Difficult,4,4,0,2,2,1,0,0,0,0,1,critical,synthetic
+Other,High,Difficult,5,0,1,1,3,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,4,0,1,0,3,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Accessible,12,10,1,1,2,1,0,1,1,0,1,critical,synthetic
+Storm,High,Unknown,12,0,3,3,3,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Cut off,50,0,6,5,31,0,0,1,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,6,0,3,1,0,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Difficult,6,3,0,2,3,0,0,0,0,1,0,critical,synthetic
+Landslide,Moderate,Cut off,1,0,0,0,0,1,1,0,1,0,0,high,synthetic
+Fire,High,Unknown,6,0,2,2,1,0,0,1,0,0,1,high,synthetic
+Landslide,Low,Difficult,5,0,0,0,5,0,1,0,0,1,0,medium,synthetic
+Landslide,Low,Cut off,6,1,0,2,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,4,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Difficult,50,0,10,13,5,0,0,0,1,0,0,medium,synthetic
+Fire,Low,Cut off,20,0,7,6,3,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,20,0,8,6,3,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Difficult,6,0,2,2,2,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Accessible,3,0,1,1,1,0,0,0,0,0,1,critical,synthetic
+Other,High,Cut off,5,0,2,1,1,1,0,0,0,0,1,high,synthetic
+Other,Low,Accessible,8,0,2,3,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Accessible,3,0,1,0,1,0,0,0,0,1,0,high,synthetic
+Landslide,Low,Accessible,3,0,0,0,2,1,1,1,0,0,0,high,synthetic
+Landslide,Moderate,Unknown,12,0,5,3,2,0,1,0,0,0,0,medium,synthetic
+Other,Low,Difficult,8,0,4,1,0,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Accessible,50,0,19,12,1,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Accessible,8,0,3,0,5,0,1,0,0,0,0,critical,synthetic
+Storm,Moderate,Cut off,8,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Landslide,High,Difficult,2,1,1,0,1,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Cut off,50,19,8,6,2,1,0,0,0,0,1,critical,synthetic
+Other,High,Accessible,6,0,2,0,3,1,0,0,0,0,1,high,synthetic
+Flood,Low,Accessible,8,0,1,1,5,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Difficult,20,0,9,3,2,0,0,0,1,0,0,medium,synthetic
+Landslide,Low,Accessible,6,0,2,1,2,0,0,1,0,0,0,high,synthetic
+Other,Moderate,Unknown,50,0,8,9,30,0,0,0,0,0,1,medium,synthetic
+Storm,High,Unknown,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,2,2,0,0,2,0,0,0,0,0,1,critical,synthetic
+Storm,High,Difficult,20,0,0,5,4,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,1,0,0,0,1,0,0,0,0,1,0,high,synthetic
+Landslide,Critical,Unknown,50,0,11,18,9,0,0,0,0,1,0,critical,synthetic
+Fire,Moderate,Unknown,2,0,0,1,0,0,0,0,0,0,1,medium,synthetic
+Storm,High,Unknown,4,0,1,1,2,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,12,0,6,3,1,0,1,0,0,0,0,critical,synthetic
+Landslide,Critical,Accessible,2,0,1,0,0,1,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,6,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,3,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,50,0,14,7,26,0,0,1,0,0,1,critical,synthetic
+Landslide,Low,Cut off,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,1,0,0,0,1,0,1,1,0,0,0,high,synthetic
+Landslide,High,Accessible,2,0,0,1,1,0,1,0,1,0,0,high,synthetic
+Storm,Critical,Difficult,4,0,1,1,2,0,0,1,1,0,1,critical,synthetic
+Storm,High,Accessible,6,0,2,2,1,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,5,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Fire,High,Difficult,50,0,5,11,31,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Accessible,2,0,1,0,0,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Cut off,20,0,3,3,5,0,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,1,0,0,0,0,0,0,1,0,0,0,high,synthetic
+Fire,High,Unknown,4,0,2,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Unknown,2,0,0,1,0,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,2,0,1,0,1,0,0,1,0,0,0,critical,synthetic
+Fire,High,Difficult,5,0,1,2,2,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,20,0,7,3,10,0,0,0,0,0,1,medium,synthetic
+Storm,High,Difficult,2,0,0,0,1,1,0,0,0,1,1,high,synthetic
+Other,Moderate,Difficult,8,0,1,1,3,0,0,0,0,0,1,medium,synthetic
+Storm,High,Difficult,5,0,1,0,2,0,0,0,0,0,1,high,synthetic
+Landslide,High,Unknown,8,0,2,1,1,0,0,0,0,0,1,high,synthetic
+Other,Critical,Difficult,6,2,1,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Unknown,8,6,3,0,2,0,0,0,0,0,1,critical,synthetic
+Other,High,Accessible,8,0,1,1,3,0,0,0,0,0,1,high,synthetic
+Storm,High,Cut off,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Low,Cut off,5,0,2,0,3,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Difficult,12,0,4,1,2,0,1,0,0,0,0,critical,synthetic
+Other,High,Unknown,8,0,0,3,3,1,0,0,0,0,1,high,synthetic
+Other,High,Accessible,6,0,3,0,1,0,0,1,0,0,0,high,synthetic
+Storm,High,Accessible,20,0,5,1,3,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,3,0,1,0,2,0,1,0,0,0,0,high,synthetic
+Other,Low,Accessible,2,0,0,0,0,0,0,0,0,0,1,low,synthetic
+Storm,Low,Cut off,2,2,1,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Cut off,5,3,0,2,2,1,0,1,1,0,1,critical,synthetic
+Flood,Moderate,Difficult,12,0,6,0,3,0,0,1,0,1,0,high,synthetic
+Fire,Low,Cut off,3,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,12,0,0,5,2,1,1,0,1,0,1,critical,synthetic
+Other,Critical,Accessible,12,0,3,3,6,0,0,0,0,1,0,critical,synthetic
+Landslide,Moderate,Accessible,6,0,0,3,1,0,1,0,0,0,0,medium,synthetic
+Fire,High,Accessible,50,0,3,7,19,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Unknown,3,0,1,1,1,0,0,0,1,0,0,medium,synthetic
+Storm,Low,Cut off,4,0,0,1,2,0,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,5,0,2,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Unknown,6,0,2,0,1,1,0,0,1,0,1,critical,synthetic
+Landslide,Low,Accessible,6,0,2,1,1,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Accessible,3,0,0,1,0,0,0,0,0,0,1,medium,synthetic
+Fire,High,Unknown,20,0,9,3,6,0,0,0,0,0,1,high,synthetic
+Storm,High,Accessible,5,0,0,0,4,0,1,0,1,0,1,high,synthetic
+Landslide,Critical,Accessible,4,0,1,0,2,1,0,0,0,1,0,critical,synthetic
+Fire,High,Difficult,3,1,0,1,2,0,1,0,0,0,0,critical,synthetic
+Flood,High,Difficult,2,0,1,0,0,0,0,1,0,0,0,high,synthetic
+Fire,Low,Unknown,12,0,6,2,4,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,8,0,3,0,5,0,0,0,0,1,1,high,synthetic
+Landslide,Moderate,Cut off,12,0,1,4,1,0,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,8,4,0,4,2,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,12,0,6,3,3,0,1,0,1,0,1,high,synthetic
+Storm,High,Difficult,8,0,0,3,1,0,0,0,0,0,1,high,synthetic
+Landslide,High,Accessible,3,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Difficult,3,0,1,0,2,0,0,0,1,0,1,medium,synthetic
+Storm,Moderate,Difficult,2,0,0,1,1,1,0,0,0,0,1,high,synthetic
+Storm,Moderate,Cut off,50,0,18,2,7,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,4,0,0,1,0,0,0,0,0,0,1,medium,synthetic
+Storm,High,Difficult,3,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Difficult,4,2,2,0,2,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Unknown,1,0,0,0,0,1,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,2,0,1,0,1,0,0,1,0,0,0,high,synthetic
+Other,Critical,Accessible,5,0,1,0,4,0,1,0,0,0,1,critical,synthetic
+Fire,Moderate,Accessible,2,0,0,1,0,0,1,0,0,0,1,medium,synthetic
+Landslide,Critical,Cut off,8,0,4,2,0,0,0,0,1,0,0,critical,synthetic
+Landslide,Moderate,Accessible,2,0,0,1,0,0,0,0,1,0,0,medium,synthetic
+Fire,Low,Unknown,1,1,0,0,1,1,0,0,0,0,1,critical,synthetic
+Other,Moderate,Difficult,50,44,15,5,29,1,0,1,0,0,0,critical,synthetic
+Flood,Low,Unknown,20,0,2,7,4,0,1,0,0,1,1,medium,synthetic
+Other,High,Cut off,4,0,2,0,2,0,0,0,0,1,0,high,synthetic
+Fire,Critical,Unknown,3,0,0,1,1,0,0,0,0,1,0,critical,synthetic
+Storm,High,Accessible,6,0,3,0,1,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Difficult,6,0,3,1,2,1,0,0,1,0,0,critical,synthetic
+Storm,Low,Unknown,50,20,17,5,12,0,0,1,0,0,0,critical,synthetic
+Storm,Low,Accessible,20,6,2,8,3,0,1,0,0,0,1,critical,synthetic
+Storm,Low,Accessible,8,0,1,0,5,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Accessible,3,0,0,1,2,0,0,0,0,0,1,high,synthetic
+Other,Low,Cut off,4,4,1,1,0,0,0,0,1,0,0,critical,synthetic
+Storm,Critical,Difficult,3,0,1,0,1,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Cut off,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,50,0,11,14,16,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,6,0,2,0,0,0,1,0,1,0,0,critical,synthetic
+Landslide,Low,Accessible,12,0,0,6,2,0,1,0,1,0,0,medium,synthetic
+Fire,High,Difficult,20,4,0,9,10,0,0,0,0,0,1,critical,synthetic
+Other,Low,Unknown,4,0,2,0,1,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Cut off,12,0,4,2,1,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Cut off,8,0,2,1,1,1,0,0,0,0,1,high,synthetic
+Landslide,Critical,Cut off,6,0,1,1,3,0,0,0,0,1,0,critical,synthetic
+Fire,Moderate,Difficult,4,0,0,2,2,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Unknown,20,0,10,3,5,0,1,0,0,0,0,critical,synthetic
+Storm,Moderate,Cut off,4,0,1,0,1,1,0,0,0,0,1,high,synthetic
+Other,Low,Unknown,50,0,24,9,2,1,0,0,0,1,0,high,synthetic
+Fire,Moderate,Difficult,6,0,1,2,2,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Accessible,5,0,0,2,3,1,0,0,0,0,1,high,synthetic
+Flood,Low,Accessible,2,0,0,1,1,0,1,1,0,0,0,high,synthetic
+Landslide,Low,Cut off,50,0,18,5,18,0,0,1,0,1,0,high,synthetic
+Fire,High,Difficult,8,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,6,0,2,0,1,1,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,12,0,5,0,0,0,1,0,0,0,1,medium,synthetic
+Storm,High,Cut off,5,0,2,1,1,1,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,12,0,5,0,1,0,1,1,0,0,1,high,synthetic
+Storm,Low,Accessible,2,0,0,0,1,0,0,0,0,1,1,low,synthetic
+Flood,Low,Cut off,2,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,High,Unknown,12,0,4,1,0,1,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,2,0,0,0,2,0,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,6,0,1,2,0,1,0,0,1,0,0,high,synthetic
+Flood,High,Difficult,12,0,0,5,1,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Accessible,5,0,1,1,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,8,0,3,1,3,0,1,1,0,0,0,high,synthetic
+Landslide,Moderate,Accessible,8,0,2,0,1,0,1,0,0,0,0,medium,synthetic
+Fire,Moderate,Cut off,3,0,1,1,1,0,0,1,0,1,0,high,synthetic
+Other,High,Accessible,2,0,1,0,1,0,0,1,0,1,0,high,synthetic
+Other,Moderate,Difficult,50,0,13,3,23,0,0,0,0,1,0,medium,synthetic
+Storm,Moderate,Difficult,8,0,1,1,3,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Accessible,6,0,1,2,3,0,0,0,0,1,0,medium,synthetic
+Other,High,Unknown,20,0,7,3,3,0,0,1,0,1,0,high,synthetic
+Other,Critical,Accessible,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Accessible,50,0,19,3,16,0,0,0,0,1,0,medium,synthetic
+Flood,Critical,Unknown,3,0,1,0,0,0,0,1,0,0,0,critical,synthetic
+Other,Critical,Difficult,12,0,2,1,2,0,1,1,0,0,1,critical,synthetic
+Landslide,High,Cut off,8,0,4,0,4,0,1,0,0,0,0,high,synthetic
+Flood,Low,Accessible,1,0,0,0,0,0,0,0,0,0,1,low,synthetic
+Other,Low,Cut off,2,0,1,0,1,0,0,1,0,1,0,high,synthetic
+Flood,Low,Unknown,5,0,0,0,5,0,1,0,0,1,0,medium,synthetic
+Landslide,Critical,Unknown,20,0,5,5,4,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Difficult,4,0,0,2,2,0,0,0,0,1,1,medium,synthetic
+Other,High,Cut off,50,0,9,8,12,0,0,0,0,0,1,high,synthetic
+Other,Critical,Accessible,12,0,0,3,0,0,1,0,0,0,0,critical,synthetic
+Other,High,Difficult,5,0,2,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,3,0,1,0,1,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Unknown,4,0,0,2,0,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Difficult,1,1,0,0,0,0,1,1,1,0,0,critical,synthetic
+Flood,Critical,Accessible,4,1,0,2,2,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Unknown,12,0,0,5,6,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,1,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Difficult,1,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Landslide,Moderate,Cut off,3,0,1,1,1,0,1,0,0,0,0,high,synthetic
+Storm,Moderate,Difficult,8,0,0,4,3,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Accessible,3,0,1,0,1,1,0,1,0,1,1,high,synthetic
+Fire,High,Cut off,1,1,0,0,1,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Unknown,4,1,2,0,0,0,0,1,0,0,0,critical,synthetic
+Other,High,Difficult,6,0,3,0,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Unknown,12,0,0,3,8,1,0,0,0,1,0,critical,synthetic
+Landslide,Low,Difficult,6,0,1,2,3,0,0,1,1,0,0,high,synthetic
+Other,Moderate,Cut off,20,0,7,0,9,0,0,0,1,0,0,high,synthetic
+Storm,Moderate,Unknown,12,0,1,3,5,0,0,0,1,0,0,medium,synthetic
+Flood,High,Accessible,8,0,1,3,4,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,3,0,0,0,3,1,0,0,0,1,0,critical,synthetic
+Landslide,Low,Unknown,5,3,1,2,1,0,0,0,0,1,1,critical,synthetic
+Fire,Critical,Difficult,50,0,5,21,15,1,0,0,0,0,1,critical,synthetic
+Landslide,Low,Difficult,3,1,1,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,4,0,1,0,0,1,0,0,0,1,0,critical,synthetic
+Landslide,Low,Accessible,20,0,2,1,13,0,0,0,0,1,0,medium,synthetic
+Fire,High,Cut off,6,0,3,0,1,0,1,0,0,0,0,high,synthetic
+Landslide,Low,Cut off,3,0,0,1,1,1,1,0,1,0,0,high,synthetic
+Storm,High,Difficult,8,0,2,3,3,0,0,0,0,0,1,high,synthetic
+Landslide,High,Unknown,50,0,19,4,10,0,0,1,0,0,0,high,synthetic
+Storm,High,Accessible,50,0,16,7,11,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,4,0,2,0,2,0,0,0,1,0,0,medium,synthetic
+Storm,Moderate,Cut off,4,0,0,2,1,0,0,0,0,1,0,high,synthetic
+Other,Critical,Unknown,5,3,0,1,3,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,1,0,0,0,1,1,0,0,0,1,0,high,synthetic
+Other,High,Accessible,5,0,0,2,3,0,0,0,1,0,0,high,synthetic
+Fire,Moderate,Accessible,5,0,1,1,2,0,0,0,1,0,0,medium,synthetic
+Other,Low,Accessible,3,3,1,0,2,0,0,0,1,0,0,critical,synthetic
+Fire,Moderate,Difficult,12,4,4,1,4,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,8,5,3,1,1,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Difficult,50,0,12,14,2,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Cut off,8,0,2,1,3,0,0,0,0,1,0,high,synthetic
+Storm,Critical,Unknown,1,0,0,0,1,0,1,0,0,0,0,critical,synthetic
+Fire,Moderate,Unknown,12,0,1,1,5,1,0,0,1,0,0,high,synthetic
+Storm,Critical,Accessible,5,0,0,2,3,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,2,0,0,0,0,1,0,0,1,0,0,critical,synthetic
+Other,High,Accessible,3,0,0,1,0,0,1,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,20,0,0,6,13,1,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,3,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Other,High,Cut off,8,0,4,1,3,1,0,1,1,1,0,high,synthetic
+Landslide,Critical,Cut off,5,0,0,2,0,0,0,1,0,0,1,critical,synthetic
+Fire,High,Cut off,50,0,25,12,0,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Accessible,4,0,1,0,0,0,1,0,0,0,0,medium,synthetic
+Other,Critical,Unknown,50,0,9,11,27,0,1,0,0,0,1,critical,synthetic
+Flood,Low,Accessible,2,0,0,1,1,1,0,0,0,0,1,high,synthetic
+Landslide,Critical,Unknown,1,0,0,0,0,0,1,0,0,0,0,critical,synthetic
+Fire,Low,Cut off,5,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,3,0,1,1,0,0,0,1,0,0,0,high,synthetic
+Landslide,High,Difficult,12,0,0,0,4,0,0,0,0,0,1,high,synthetic
+Fire,Low,Cut off,3,0,1,0,1,0,0,0,0,1,0,high,synthetic
+Other,Moderate,Accessible,5,0,0,0,1,0,1,1,0,0,0,high,synthetic
+Storm,Low,Accessible,8,0,4,1,3,0,0,0,0,1,0,medium,synthetic
+Landslide,Low,Difficult,8,0,1,3,0,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Difficult,8,0,1,2,2,0,0,1,1,0,1,high,synthetic
+Fire,Low,Unknown,8,0,3,0,0,1,0,0,0,0,1,high,synthetic
+Fire,High,Difficult,50,38,2,1,5,0,0,0,0,1,0,critical,synthetic
+Other,High,Unknown,12,0,0,2,4,1,0,0,1,0,0,high,synthetic
+Storm,Low,Cut off,12,0,4,1,2,0,0,0,0,0,1,high,synthetic
+Storm,High,Accessible,8,0,3,0,1,0,1,1,0,1,0,high,synthetic
+Storm,High,Difficult,3,0,0,0,3,0,1,0,0,0,0,high,synthetic
+Storm,Moderate,Cut off,4,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,8,0,2,3,1,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Difficult,3,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Accessible,1,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Unknown,1,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Cut off,50,0,18,7,20,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Cut off,4,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Difficult,5,0,2,0,1,0,0,0,1,0,1,medium,synthetic
+Fire,Critical,Unknown,8,5,0,2,1,0,0,0,0,0,1,critical,synthetic
+Other,Low,Unknown,2,0,1,0,0,0,1,0,0,0,0,medium,synthetic
+Storm,Low,Cut off,3,0,0,1,1,0,0,1,0,0,0,high,synthetic
+Flood,Low,Unknown,4,0,2,1,1,1,0,0,0,0,1,high,synthetic
+Landslide,High,Difficult,12,0,4,3,0,1,0,0,1,0,0,high,synthetic
+Storm,Critical,Unknown,6,0,3,0,0,0,0,1,1,0,0,critical,synthetic
+Storm,Moderate,Difficult,6,0,0,0,3,0,0,1,0,0,1,high,synthetic
+Storm,High,Cut off,5,0,1,0,4,0,0,0,0,1,0,high,synthetic
+Other,Low,Difficult,3,2,0,0,2,0,1,0,0,1,1,critical,synthetic
+Other,High,Difficult,5,4,2,0,0,0,0,1,0,0,1,critical,synthetic
+Landslide,Low,Cut off,2,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Accessible,3,0,0,0,1,1,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Unknown,20,0,4,3,9,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Cut off,50,0,9,8,31,1,1,0,0,0,0,high,synthetic
+Fire,Moderate,Unknown,50,0,3,21,7,0,0,0,1,0,0,medium,synthetic
+Fire,Low,Unknown,50,0,0,20,10,0,1,0,0,0,0,medium,synthetic
+Other,High,Cut off,8,0,3,2,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,5,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Cut off,5,0,0,1,3,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Cut off,5,0,1,1,1,1,0,0,0,0,1,high,synthetic
+Storm,High,Unknown,3,0,0,1,2,0,0,0,1,0,1,high,synthetic
+Other,Moderate,Cut off,5,0,1,0,0,1,1,0,0,0,0,high,synthetic
+Flood,High,Cut off,12,0,1,1,4,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,8,6,3,2,2,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Unknown,2,0,0,0,1,0,0,1,0,0,0,critical,synthetic
+Fire,High,Unknown,4,1,2,0,2,0,0,0,0,0,1,critical,synthetic
+Flood,High,Accessible,4,3,2,0,2,1,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Difficult,8,6,2,0,2,0,0,1,0,0,0,critical,synthetic
+Fire,Moderate,Unknown,5,0,0,0,1,0,0,0,1,0,0,medium,synthetic
+Storm,High,Cut off,1,0,0,0,0,0,1,0,1,1,1,high,synthetic
+Fire,Moderate,Unknown,8,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Storm,Critical,Accessible,20,0,9,4,3,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,4,0,2,0,2,0,1,0,0,1,1,critical,synthetic
+Landslide,Critical,Accessible,20,6,1,8,8,0,0,0,1,0,0,critical,synthetic
+Storm,Low,Difficult,2,0,0,0,2,1,1,0,0,0,0,high,synthetic
+Other,Moderate,Cut off,4,1,2,0,2,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Difficult,1,0,0,0,0,1,0,0,1,0,0,high,synthetic
+Fire,High,Difficult,6,0,0,0,0,0,0,0,0,1,0,high,synthetic
+Landslide,Low,Accessible,3,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Cut off,1,0,0,0,1,1,0,0,1,0,1,high,synthetic
+Other,Moderate,Difficult,8,0,1,2,0,0,0,0,0,1,0,medium,synthetic
+Fire,Moderate,Cut off,12,0,0,3,9,0,0,0,1,0,0,high,synthetic
+Flood,Low,Difficult,20,0,2,2,3,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Cut off,5,0,2,1,0,0,0,0,0,1,0,critical,synthetic
+Landslide,High,Accessible,3,0,0,0,2,0,1,0,0,0,0,high,synthetic
+Flood,High,Difficult,20,2,6,3,6,0,0,0,0,0,1,critical,synthetic
+Fire,High,Difficult,1,0,0,0,0,0,0,0,1,1,0,high,synthetic
+Other,Low,Accessible,8,0,2,2,2,0,0,0,0,0,1,medium,synthetic
+Other,High,Unknown,4,0,2,1,0,0,0,1,0,0,0,high,synthetic
+Landslide,Low,Cut off,2,0,1,0,1,0,0,0,1,0,0,high,synthetic
+Storm,Critical,Unknown,1,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,50,0,3,23,19,0,1,1,0,1,1,high,synthetic
+Storm,Low,Difficult,20,0,10,4,3,0,0,1,1,0,0,high,synthetic
+Flood,Moderate,Cut off,3,0,0,0,2,0,1,0,0,0,0,high,synthetic
+Flood,High,Unknown,20,0,8,3,5,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Unknown,2,0,0,0,0,0,0,0,0,1,0,low,synthetic
+Landslide,Low,Difficult,1,0,0,0,0,1,1,0,0,0,0,high,synthetic
+Landslide,Low,Cut off,20,0,8,1,7,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Difficult,5,0,2,0,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Accessible,20,0,8,1,5,0,1,1,0,0,1,high,synthetic
+Storm,High,Accessible,1,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Landslide,High,Cut off,8,5,4,2,0,0,0,0,0,0,1,critical,synthetic
+Other,High,Accessible,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Other,Low,Cut off,8,0,3,2,0,0,0,0,1,0,0,high,synthetic
+Fire,High,Accessible,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,20,0,0,4,3,0,0,0,0,1,0,high,synthetic
+Other,Moderate,Cut off,3,0,1,1,0,0,0,0,0,1,0,high,synthetic
+Flood,Moderate,Accessible,1,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Other,High,Difficult,20,0,2,3,1,0,0,1,0,1,0,high,synthetic
+Landslide,Low,Unknown,20,13,6,6,8,0,1,0,0,0,0,critical,synthetic
+Landslide,Low,Difficult,1,1,0,0,1,1,0,1,0,0,0,critical,synthetic
+Fire,Low,Difficult,12,0,5,3,2,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Accessible,12,0,1,5,2,1,0,0,0,0,1,critical,synthetic
+Other,Low,Difficult,8,5,0,1,1,0,0,0,1,1,0,critical,synthetic
+Storm,Critical,Unknown,6,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Cut off,3,0,0,1,2,0,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,4,0,0,1,0,0,1,0,1,0,0,high,synthetic
+Fire,Low,Unknown,12,0,5,1,5,1,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,5,0,2,1,2,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Difficult,2,0,0,1,1,0,1,0,0,0,0,medium,synthetic
+Flood,Critical,Cut off,2,0,1,0,1,0,0,0,1,0,0,critical,synthetic
+Fire,Moderate,Difficult,3,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,12,0,0,5,2,1,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,1,0,0,0,0,0,1,0,1,0,0,high,synthetic
+Other,High,Accessible,20,0,6,4,9,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Unknown,12,0,5,3,1,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Unknown,3,0,0,1,0,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Accessible,50,0,18,13,4,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,20,9,0,6,14,1,0,0,0,0,1,critical,synthetic
+Flood,Low,Accessible,12,0,4,0,8,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,12,0,4,3,4,0,0,0,1,0,0,medium,synthetic
+Fire,Low,Difficult,5,0,1,0,2,1,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,12,0,1,2,9,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Difficult,20,16,1,8,8,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Difficult,5,0,1,0,0,0,0,0,1,0,0,medium,synthetic
+Flood,Moderate,Difficult,50,0,15,5,8,0,1,0,0,1,0,medium,synthetic
+Fire,Low,Accessible,2,0,1,0,1,0,0,0,0,0,1,low,synthetic
+Flood,Low,Difficult,8,0,3,1,1,0,0,1,0,0,1,high,synthetic
+Landslide,Low,Cut off,6,0,1,1,4,0,1,0,0,1,0,high,synthetic
+Storm,Critical,Accessible,20,0,8,6,2,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Difficult,50,0,16,13,5,1,0,0,0,0,1,critical,synthetic
+Storm,High,Accessible,6,0,3,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Difficult,3,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Flood,Moderate,Unknown,2,0,1,0,1,1,0,0,0,0,1,high,synthetic
+Other,Critical,Cut off,5,0,1,2,2,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Unknown,12,0,5,2,4,0,0,0,0,0,1,medium,synthetic
+Other,Low,Accessible,4,0,0,2,0,1,0,0,0,0,1,high,synthetic
+Flood,Moderate,Cut off,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,2,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Other,Low,Cut off,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,12,0,1,0,11,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Cut off,6,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Difficult,20,0,2,3,7,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,2,0,1,0,1,0,1,0,0,0,0,medium,synthetic
+Fire,Critical,Cut off,12,10,4,0,2,0,1,0,0,0,0,critical,synthetic
+Fire,Critical,Difficult,12,0,5,0,3,1,1,0,0,1,0,critical,synthetic
+Flood,Low,Difficult,1,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Storm,High,Accessible,6,0,1,2,3,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,1,0,0,0,1,1,1,0,1,0,0,critical,synthetic
+Other,Moderate,Difficult,2,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Unknown,4,0,0,2,2,0,0,1,0,0,0,critical,synthetic
+Flood,Critical,Cut off,2,0,0,0,2,1,1,0,0,1,0,critical,synthetic
+Flood,Low,Unknown,2,0,0,0,2,0,0,0,0,0,1,low,synthetic
+Other,Moderate,Cut off,4,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,2,0,0,1,1,0,1,0,1,0,0,medium,synthetic
+Fire,Low,Accessible,3,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Unknown,1,0,0,0,0,0,1,0,0,0,0,critical,synthetic
+Fire,Moderate,Unknown,6,0,3,1,0,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Difficult,6,5,1,1,4,1,0,0,0,0,1,critical,synthetic
+Storm,Low,Difficult,4,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Flood,High,Cut off,4,0,0,0,4,0,0,0,0,0,1,high,synthetic
+Storm,High,Cut off,12,0,4,2,1,0,0,1,0,0,1,high,synthetic
+Other,Low,Unknown,1,0,0,0,1,0,1,0,0,1,1,medium,synthetic
+Flood,Low,Difficult,20,0,0,8,2,0,0,1,0,1,1,high,synthetic
+Landslide,Low,Accessible,20,8,0,6,5,1,1,0,0,0,0,critical,synthetic
+Fire,Low,Accessible,5,5,0,1,3,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Unknown,5,0,1,0,1,0,1,0,0,0,0,medium,synthetic
+Flood,High,Unknown,8,0,3,0,1,0,0,1,0,0,0,high,synthetic
+Other,Low,Unknown,5,0,1,2,0,0,0,0,0,1,0,medium,synthetic
+Other,Low,Difficult,5,0,2,0,2,0,0,1,0,1,0,high,synthetic
+Storm,Critical,Cut off,20,0,0,9,8,0,0,0,0,0,1,critical,synthetic
+Other,High,Unknown,8,0,3,2,3,0,1,0,0,0,0,high,synthetic
+Storm,Critical,Accessible,4,0,0,0,4,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Accessible,1,1,0,0,0,0,0,0,1,1,1,critical,synthetic
+Landslide,Low,Difficult,3,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Accessible,3,0,0,0,3,0,0,0,0,1,1,high,synthetic
+Landslide,High,Cut off,20,0,0,6,13,0,0,0,1,0,1,high,synthetic
+Other,High,Accessible,2,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Difficult,12,0,5,0,1,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Difficult,20,0,10,1,8,0,0,0,1,0,0,critical,synthetic
+Flood,Critical,Difficult,8,0,1,2,3,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Accessible,5,0,0,0,0,0,1,0,0,0,0,medium,synthetic
+Flood,Moderate,Difficult,5,0,2,0,1,0,0,1,0,0,0,high,synthetic
+Other,Low,Cut off,20,3,7,4,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,6,0,1,0,5,0,1,0,0,0,0,medium,synthetic
+Storm,Low,Accessible,20,0,1,6,4,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Cut off,4,0,2,1,0,0,0,0,0,1,0,high,synthetic
+Other,Low,Cut off,5,0,2,0,1,1,1,0,0,0,0,high,synthetic
+Landslide,High,Cut off,6,0,1,1,4,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,5,0,2,1,2,0,0,0,1,0,0,high,synthetic
+Storm,Moderate,Cut off,3,0,0,1,0,0,1,1,0,1,0,high,synthetic
+Landslide,Moderate,Cut off,20,0,8,6,3,0,0,1,0,0,0,high,synthetic
+Flood,Low,Difficult,8,0,3,0,2,0,0,1,0,0,0,high,synthetic
+Landslide,Critical,Cut off,5,4,2,1,1,1,0,0,0,0,1,critical,synthetic
+Flood,Critical,Difficult,12,0,2,4,1,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,5,0,1,1,2,1,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,8,0,1,1,6,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Unknown,6,0,0,3,0,1,0,0,0,0,1,high,synthetic
+Other,Low,Unknown,8,0,0,0,8,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Difficult,50,0,19,11,13,0,0,0,0,1,1,medium,synthetic
+Other,High,Accessible,3,0,0,0,3,0,0,0,0,0,1,high,synthetic
+Fire,High,Difficult,12,0,4,2,1,0,1,0,0,0,0,high,synthetic
+Flood,Critical,Difficult,6,0,2,0,2,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Cut off,3,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Cut off,3,0,1,0,0,0,0,1,0,0,1,high,synthetic
+Storm,High,Accessible,8,4,1,0,5,0,0,1,0,0,0,critical,synthetic
+Flood,Low,Cut off,5,0,0,0,4,0,0,0,0,1,0,high,synthetic
+Landslide,Low,Accessible,6,0,2,1,2,0,0,0,0,0,1,medium,synthetic
+Other,Low,Accessible,6,0,1,2,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,20,0,2,9,2,0,1,0,0,0,0,high,synthetic
+Fire,High,Accessible,2,0,1,0,0,0,1,0,0,1,0,high,synthetic
+Landslide,Moderate,Accessible,20,0,7,0,8,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Accessible,1,0,0,0,0,1,0,0,0,1,1,high,synthetic
+Other,Critical,Cut off,50,0,21,13,2,0,0,0,1,1,0,critical,synthetic
+Fire,Low,Unknown,20,0,4,5,4,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Accessible,50,0,10,3,1,0,0,0,1,0,0,medium,synthetic
+Flood,High,Unknown,6,0,3,1,0,0,0,0,0,1,1,high,synthetic
+Flood,Low,Accessible,8,0,2,2,0,0,0,1,0,0,0,high,synthetic
+Other,Low,Difficult,50,0,15,1,12,0,0,0,1,0,0,medium,synthetic
+Landslide,Critical,Unknown,50,0,12,5,27,0,0,0,1,0,0,critical,synthetic
+Storm,Low,Difficult,12,0,6,0,3,0,0,1,0,0,0,high,synthetic
+Flood,Moderate,Cut off,4,0,0,0,2,0,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,5,0,0,2,3,0,0,0,1,0,0,high,synthetic
+Storm,Critical,Accessible,2,0,0,1,0,0,0,0,1,1,0,critical,synthetic
+Storm,Moderate,Accessible,8,0,1,3,3,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Unknown,5,0,2,1,1,0,0,0,1,0,0,medium,synthetic
+Storm,Critical,Unknown,1,0,0,0,0,0,1,0,0,0,0,critical,synthetic
+Fire,Moderate,Accessible,5,0,0,1,3,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Accessible,5,0,0,0,2,0,0,1,0,0,0,critical,synthetic
+Flood,Low,Difficult,6,0,0,3,0,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,2,0,0,1,0,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Cut off,4,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Other,High,Difficult,50,0,25,4,20,1,0,0,0,0,1,high,synthetic
+Other,High,Difficult,8,0,2,1,0,0,0,0,0,0,1,high,synthetic
+Other,Low,Accessible,12,0,1,2,1,1,0,1,0,0,0,high,synthetic
+Storm,Moderate,Difficult,3,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Cut off,5,0,2,1,2,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,5,0,0,1,1,0,0,1,0,0,0,critical,synthetic
+Other,High,Difficult,8,7,2,3,1,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,6,0,0,0,4,1,0,0,0,0,1,high,synthetic
+Flood,Moderate,Difficult,8,0,0,4,3,0,1,0,1,1,0,medium,synthetic
+Storm,Low,Accessible,6,0,1,1,0,0,0,0,0,0,1,low,synthetic
+Landslide,Low,Unknown,1,0,0,0,1,0,0,0,0,0,1,low,synthetic
+Other,High,Unknown,50,0,8,14,1,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,20,0,0,5,2,1,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,20,0,4,1,11,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,8,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,20,0,6,7,3,0,0,0,1,0,0,high,synthetic
+Storm,High,Accessible,4,4,2,1,1,0,0,0,0,1,1,critical,synthetic
+Landslide,Moderate,Cut off,6,0,0,0,1,0,0,1,0,0,1,high,synthetic
+Fire,High,Difficult,3,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Flood,Critical,Difficult,1,0,0,0,0,0,1,0,0,0,0,critical,synthetic
+Landslide,High,Cut off,1,0,0,0,0,1,0,0,0,1,1,high,synthetic
+Flood,Moderate,Cut off,4,0,1,0,1,1,0,0,1,0,1,high,synthetic
+Storm,Moderate,Accessible,12,0,0,0,8,1,0,0,1,0,0,high,synthetic
+Other,Low,Cut off,3,0,0,1,2,0,1,1,1,0,0,high,synthetic
+Other,Critical,Cut off,6,0,0,2,0,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Cut off,12,0,4,4,1,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,5,0,0,2,3,1,1,0,0,0,0,high,synthetic
+Fire,Low,Difficult,4,3,0,2,1,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Unknown,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Landslide,High,Accessible,3,0,0,1,0,0,0,1,0,1,1,high,synthetic
+Storm,Critical,Accessible,6,1,0,3,2,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Accessible,50,0,3,19,21,1,1,0,0,0,0,high,synthetic
+Landslide,Low,Accessible,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,2,0,1,0,0,0,0,1,1,0,0,high,synthetic
+Flood,Critical,Accessible,8,0,3,1,1,1,0,0,0,0,1,critical,synthetic
+Flood,Critical,Cut off,5,0,1,2,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Accessible,50,0,12,5,24,1,0,1,0,1,0,high,synthetic
+Other,High,Difficult,8,0,1,2,0,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Accessible,50,0,21,9,9,0,0,0,0,0,1,critical,synthetic
+Fire,High,Cut off,20,0,5,3,2,0,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,5,0,1,1,2,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,8,0,3,2,2,1,1,0,1,0,1,critical,synthetic
+Flood,High,Accessible,6,0,2,2,2,1,0,0,0,0,1,high,synthetic
+Landslide,High,Accessible,2,0,0,0,2,0,1,0,1,0,1,high,synthetic
+Fire,Moderate,Cut off,5,0,2,0,2,0,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,12,0,1,0,8,0,0,1,1,0,0,high,synthetic
+Fire,Moderate,Difficult,2,0,1,0,1,0,1,0,0,0,0,medium,synthetic
+Landslide,Moderate,Accessible,12,0,0,0,10,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Cut off,12,0,3,3,3,0,0,1,0,0,1,critical,synthetic
+Other,Low,Unknown,6,0,1,1,2,0,0,0,1,0,0,medium,synthetic
+Storm,Moderate,Difficult,3,0,0,0,1,1,1,0,0,0,1,high,synthetic
+Landslide,Moderate,Unknown,4,0,1,0,1,0,0,0,0,0,1,medium,synthetic
+Fire,High,Accessible,1,0,0,0,1,0,0,0,0,1,1,high,synthetic
+Other,Moderate,Accessible,12,6,1,5,6,0,0,0,0,0,1,critical,synthetic
+Flood,High,Unknown,4,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Unknown,2,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Cut off,20,0,10,4,6,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Accessible,4,0,1,1,0,0,0,1,1,0,1,high,synthetic
+Fire,High,Accessible,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Flood,Critical,Accessible,6,0,1,1,3,0,0,0,1,1,0,critical,synthetic
+Fire,Low,Cut off,12,0,2,0,3,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,2,0,0,1,1,0,0,0,0,0,1,critical,synthetic
+Storm,High,Difficult,5,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Storm,High,Cut off,50,0,24,10,2,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Unknown,3,0,0,1,1,0,0,1,0,0,1,high,synthetic
+Flood,Moderate,Accessible,2,0,0,1,1,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Cut off,20,0,7,1,7,0,0,0,0,0,1,high,synthetic
+Other,Critical,Cut off,1,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Unknown,2,0,1,0,1,0,1,1,1,1,0,high,synthetic
+Storm,High,Cut off,6,0,3,1,1,0,0,1,0,0,0,high,synthetic
+Landslide,Critical,Difficult,5,0,2,1,2,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Unknown,8,0,0,2,2,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Unknown,8,6,4,0,1,0,0,0,1,0,0,critical,synthetic
+Storm,Low,Accessible,1,0,0,0,1,0,0,0,0,0,1,low,synthetic
+Other,High,Cut off,20,0,9,4,4,0,0,0,0,0,1,high,synthetic
+Storm,High,Unknown,5,0,2,0,2,0,0,0,0,0,1,high,synthetic
+Landslide,High,Accessible,5,0,1,2,1,0,0,0,0,0,1,high,synthetic
+Other,High,Cut off,3,0,0,0,3,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,50,0,8,3,36,0,1,1,0,0,0,high,synthetic
+Fire,High,Cut off,5,0,2,1,1,0,1,0,1,1,0,high,synthetic
+Landslide,Low,Accessible,50,0,13,9,7,0,0,1,0,0,1,high,synthetic
+Storm,Critical,Difficult,2,0,0,1,1,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Unknown,8,0,0,4,2,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Difficult,20,0,8,2,3,0,1,0,1,0,0,medium,synthetic
+Storm,Critical,Accessible,12,0,2,1,0,0,0,0,0,0,1,critical,synthetic
+Flood,High,Accessible,8,0,4,0,2,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Difficult,12,0,3,2,0,0,0,1,0,0,0,critical,synthetic
+Other,High,Cut off,1,0,0,0,0,0,0,0,0,1,0,high,synthetic
+Fire,Low,Accessible,20,11,2,9,6,0,1,0,1,1,0,critical,synthetic
+Flood,Low,Cut off,8,0,3,1,2,0,1,0,1,0,0,high,synthetic
+Flood,Moderate,Difficult,6,0,1,2,1,1,0,1,0,0,0,high,synthetic
+Flood,Moderate,Difficult,12,0,1,1,2,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Accessible,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,12,0,5,0,6,1,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,6,0,1,2,2,0,0,1,0,1,0,high,synthetic
+Other,High,Difficult,6,0,3,1,2,0,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,2,0,0,0,0,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Unknown,50,0,1,21,15,0,1,0,0,1,1,critical,synthetic
+Storm,Moderate,Difficult,50,0,19,8,3,0,1,1,0,0,0,high,synthetic
+Fire,Moderate,Unknown,4,0,2,1,1,1,1,1,0,0,0,high,synthetic
+Flood,Moderate,Accessible,8,0,1,1,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Cut off,50,11,18,10,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Difficult,6,0,1,2,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,4,0,1,0,1,1,0,1,0,0,0,critical,synthetic
+Flood,High,Accessible,2,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Other,Critical,Accessible,50,0,10,10,14,0,0,0,1,0,0,critical,synthetic
+Landslide,Low,Difficult,3,0,0,1,2,0,0,0,1,0,1,medium,synthetic
+Storm,Moderate,Accessible,20,3,0,0,5,0,1,0,0,0,0,critical,synthetic
+Landslide,Critical,Cut off,2,0,1,0,1,0,1,0,0,0,0,critical,synthetic
+Fire,Low,Unknown,8,0,2,2,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Difficult,6,0,2,2,1,0,0,1,0,1,0,critical,synthetic
+Landslide,Moderate,Accessible,3,1,0,0,0,0,1,0,0,0,0,critical,synthetic
+Other,Low,Unknown,2,0,1,0,1,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Unknown,20,0,1,2,0,1,0,0,1,0,1,high,synthetic
+Storm,Moderate,Accessible,1,0,0,0,0,0,0,1,0,1,0,high,synthetic
+Fire,Low,Difficult,5,0,0,2,1,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Accessible,1,0,0,0,1,0,0,1,0,0,0,critical,synthetic
+Fire,Moderate,Cut off,20,0,9,3,1,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Accessible,8,0,1,3,2,0,1,0,0,0,0,medium,synthetic
+Other,Moderate,Unknown,4,0,0,2,2,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Cut off,20,0,7,2,1,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Unknown,20,0,8,0,7,0,0,1,0,0,0,high,synthetic
+Other,Moderate,Difficult,50,0,13,18,15,1,0,0,0,1,0,high,synthetic
+Fire,High,Unknown,6,0,3,1,1,0,0,0,0,1,0,high,synthetic
+Landslide,Low,Cut off,50,0,8,21,4,0,0,0,0,1,0,high,synthetic
+Flood,Critical,Cut off,8,0,4,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,50,0,18,9,6,0,0,0,1,0,0,high,synthetic
+Fire,Critical,Unknown,12,0,4,2,2,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Unknown,20,0,6,0,0,1,1,0,0,0,0,high,synthetic
+Storm,High,Difficult,1,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Cut off,12,0,2,5,5,0,0,0,0,1,0,high,synthetic
+Flood,Low,Unknown,12,0,6,2,2,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Unknown,4,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Accessible,1,0,0,0,0,1,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Unknown,5,0,1,1,2,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,5,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Accessible,3,0,0,0,2,0,1,0,0,0,0,medium,synthetic
+Fire,Critical,Difficult,6,0,2,2,0,0,0,0,1,1,0,critical,synthetic
+Fire,Low,Unknown,6,0,1,0,3,1,0,1,0,0,0,high,synthetic
+Landslide,Critical,Accessible,4,0,2,0,1,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,20,0,5,2,5,1,0,1,1,0,0,high,synthetic
+Flood,Low,Difficult,50,0,2,14,33,0,1,0,1,0,0,medium,synthetic
+Fire,High,Accessible,12,0,1,2,8,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Difficult,50,0,9,18,19,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Accessible,4,0,1,0,1,0,1,0,0,1,0,medium,synthetic
+Landslide,Critical,Accessible,2,2,1,0,0,0,1,0,0,0,0,critical,synthetic
+Landslide,Low,Unknown,4,0,1,0,0,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Unknown,12,0,3,3,1,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Unknown,8,6,2,2,3,0,1,0,0,0,0,critical,synthetic
+Other,High,Difficult,2,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Other,High,Cut off,50,0,23,7,11,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,20,19,1,9,7,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,5,0,2,0,2,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,5,0,0,1,0,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Cut off,20,0,1,1,2,0,0,0,0,1,0,high,synthetic
+Flood,Critical,Cut off,50,0,20,5,11,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,6,0,0,2,0,0,0,0,0,1,0,high,synthetic
+Flood,Moderate,Accessible,2,0,0,0,1,0,0,0,1,0,1,medium,synthetic
+Other,Low,Unknown,1,0,0,0,0,0,0,0,0,1,0,low,synthetic
+Landslide,Critical,Accessible,20,0,7,1,1,0,0,0,0,0,1,critical,synthetic
+Flood,High,Difficult,50,0,1,22,24,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Accessible,6,0,3,1,0,1,0,0,0,1,1,critical,synthetic
+Landslide,Moderate,Cut off,20,6,3,7,8,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,3,0,0,1,2,0,1,1,0,0,0,high,synthetic
+Landslide,High,Unknown,4,0,1,1,0,1,0,0,1,0,1,high,synthetic
+Fire,Critical,Accessible,3,0,1,1,0,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Unknown,6,0,1,0,3,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Difficult,12,0,1,3,0,0,0,0,0,1,1,critical,synthetic
+Fire,High,Accessible,8,0,2,0,6,0,1,0,0,0,0,high,synthetic
+Fire,Critical,Difficult,20,0,3,3,7,1,0,0,1,1,0,critical,synthetic
+Landslide,Low,Accessible,6,0,1,2,3,1,0,1,1,0,0,high,synthetic
+Other,Low,Difficult,3,0,0,0,1,1,0,1,1,0,0,high,synthetic
+Fire,Moderate,Difficult,5,0,0,2,1,0,0,1,0,0,1,high,synthetic
+Other,Critical,Unknown,3,0,0,1,2,0,1,0,0,0,0,critical,synthetic
+Flood,Critical,Difficult,3,0,0,1,0,0,0,0,0,0,1,critical,synthetic
+Fire,High,Cut off,2,0,0,0,0,0,0,0,1,0,0,high,synthetic
+Flood,Low,Difficult,3,0,0,0,1,0,0,0,1,0,0,medium,synthetic
+Flood,High,Cut off,20,0,9,0,5,1,1,0,0,0,0,high,synthetic
+Other,Critical,Unknown,1,0,0,0,0,0,1,1,0,0,0,critical,synthetic
+Landslide,Critical,Accessible,20,0,7,0,0,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Unknown,2,0,1,0,0,0,0,0,0,1,0,medium,synthetic
+Fire,High,Accessible,5,4,1,0,0,1,0,0,0,1,0,critical,synthetic
+Landslide,Critical,Accessible,1,0,0,0,0,0,0,0,0,1,0,critical,synthetic
+Landslide,High,Unknown,12,0,3,0,2,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,3,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Landslide,Critical,Cut off,20,0,6,4,7,0,1,1,0,0,0,critical,synthetic
+Other,Low,Unknown,20,0,3,7,7,0,0,1,0,1,0,high,synthetic
+Other,Moderate,Accessible,20,0,3,6,3,0,0,0,0,0,1,medium,synthetic
+Storm,High,Cut off,2,0,0,1,0,1,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,1,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Unknown,50,0,3,19,3,0,1,0,0,1,0,medium,synthetic
+Landslide,Moderate,Cut off,3,0,0,0,3,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,2,1,1,0,1,0,0,1,1,0,0,critical,synthetic
+Storm,Low,Difficult,2,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Flood,High,Accessible,5,0,2,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Cut off,5,0,2,1,0,1,0,0,0,1,1,critical,synthetic
+Fire,Moderate,Accessible,20,0,1,8,9,0,0,1,0,0,1,high,synthetic
+Storm,High,Accessible,6,0,0,3,2,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Unknown,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Flood,High,Cut off,6,1,2,2,0,0,1,1,0,1,1,critical,synthetic
+Fire,Critical,Unknown,20,6,3,8,3,0,1,0,0,0,0,critical,synthetic
+Other,High,Unknown,3,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,5,0,1,1,3,0,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Accessible,2,0,1,0,0,0,1,0,0,0,0,medium,synthetic
+Landslide,High,Cut off,20,0,6,6,2,0,1,0,0,0,0,high,synthetic
+Storm,High,Cut off,20,0,7,4,1,0,0,0,0,1,0,high,synthetic
+Storm,Moderate,Accessible,2,0,1,0,1,0,0,0,0,0,1,medium,synthetic
+Flood,High,Cut off,3,0,0,0,2,1,0,0,1,0,0,high,synthetic
+Flood,Low,Cut off,5,0,2,0,0,0,0,1,0,0,0,high,synthetic
+Other,Moderate,Unknown,50,0,25,4,8,0,0,1,0,0,0,high,synthetic
+Flood,Moderate,Unknown,6,0,0,0,2,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Unknown,2,0,1,0,0,0,1,0,0,0,0,critical,synthetic
+Fire,Low,Cut off,4,0,0,0,4,0,0,1,1,0,0,high,synthetic
+Flood,Moderate,Unknown,4,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Difficult,2,2,1,0,1,0,0,0,1,1,0,critical,synthetic
+Storm,Moderate,Unknown,12,3,2,1,8,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Unknown,50,0,24,0,3,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,3,0,0,1,2,0,0,0,0,0,1,critical,synthetic
+Other,Low,Difficult,1,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Fire,Moderate,Unknown,3,0,0,1,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Critical,Difficult,8,2,3,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Difficult,2,0,1,0,1,1,0,1,0,1,0,critical,synthetic
+Storm,Moderate,Unknown,20,0,4,2,13,0,1,0,0,1,1,medium,synthetic
+Landslide,Low,Unknown,5,0,0,2,1,1,1,0,0,0,0,high,synthetic
+Landslide,Moderate,Accessible,20,0,6,4,9,0,0,0,1,0,0,medium,synthetic
+Storm,Moderate,Cut off,5,0,1,1,3,0,1,0,0,0,0,high,synthetic
+Landslide,Critical,Difficult,2,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Accessible,8,0,0,4,0,1,0,0,0,0,1,high,synthetic
+Fire,Low,Difficult,8,2,3,1,0,0,1,0,1,0,0,critical,synthetic
+Landslide,Low,Accessible,12,6,4,1,4,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,5,5,2,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,3,0,1,0,0,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Cut off,4,0,1,0,1,0,1,0,0,0,0,critical,synthetic
+Storm,Critical,Accessible,1,0,0,0,1,0,0,0,0,1,0,critical,synthetic
+Landslide,Moderate,Cut off,50,0,24,2,10,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,6,0,3,1,1,0,1,0,0,0,0,critical,synthetic
+Fire,Critical,Accessible,20,0,4,2,11,0,0,0,1,1,0,critical,synthetic
+Flood,Low,Cut off,3,0,1,0,2,0,0,1,0,0,1,high,synthetic
+Other,High,Unknown,5,0,0,2,3,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,1,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,1,0,0,0,0,0,0,1,0,0,0,critical,synthetic
+Storm,Moderate,Accessible,6,0,0,0,6,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Cut off,12,0,1,4,0,0,0,1,0,0,0,critical,synthetic
+Flood,Moderate,Accessible,3,0,1,1,0,0,0,0,1,0,1,medium,synthetic
+Flood,High,Cut off,8,7,1,2,5,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Difficult,5,0,1,0,4,0,0,1,0,0,0,critical,synthetic
+Landslide,Low,Accessible,8,1,3,1,0,0,0,1,1,0,1,critical,synthetic
+Other,Low,Difficult,6,0,2,0,4,0,0,1,1,0,0,high,synthetic
+Fire,High,Unknown,3,2,0,0,2,0,0,1,0,0,0,critical,synthetic
+Landslide,High,Accessible,6,0,0,1,1,0,1,0,0,1,0,high,synthetic
+Other,Moderate,Unknown,1,0,0,0,1,0,1,0,1,0,0,medium,synthetic
+Flood,Low,Accessible,8,0,2,1,3,0,1,0,0,0,1,medium,synthetic
+Other,High,Unknown,1,0,0,0,1,0,0,1,1,0,1,high,synthetic
+Storm,Moderate,Cut off,4,0,0,1,3,0,0,0,0,0,1,high,synthetic
+Fire,Low,Cut off,5,0,1,0,1,1,0,1,0,0,0,high,synthetic
+Fire,Moderate,Unknown,3,3,1,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Unknown,50,0,20,3,14,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Difficult,5,0,0,0,5,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Cut off,5,0,2,1,1,0,0,0,0,1,0,high,synthetic
+Flood,High,Unknown,20,0,6,5,7,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Difficult,20,0,5,3,11,0,1,0,1,0,0,medium,synthetic
+Storm,Moderate,Difficult,3,0,0,1,0,0,0,0,1,0,1,medium,synthetic
+Landslide,Moderate,Difficult,2,0,0,1,1,0,0,0,0,1,0,medium,synthetic
+Flood,High,Accessible,3,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Low,Difficult,8,0,0,2,1,1,0,0,1,0,1,high,synthetic
+Storm,Moderate,Accessible,2,0,0,0,1,0,1,0,0,0,0,medium,synthetic
+Fire,Critical,Cut off,8,0,0,4,2,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Difficult,8,6,1,3,1,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,4,3,2,0,1,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Accessible,5,0,1,0,3,0,0,0,0,1,0,critical,synthetic
+Fire,Low,Difficult,4,0,1,1,0,0,0,1,0,1,1,high,synthetic
+Other,Moderate,Accessible,12,0,4,4,1,1,1,0,0,0,0,high,synthetic
+Storm,High,Cut off,12,0,1,1,3,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Accessible,5,0,2,1,2,1,0,1,0,0,0,critical,synthetic
+Fire,High,Difficult,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,20,0,4,4,6,1,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,8,0,3,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Cut off,50,0,1,1,10,0,1,0,0,1,0,critical,synthetic
+Storm,Moderate,Difficult,20,0,6,0,14,0,0,1,0,0,0,high,synthetic
+Fire,Low,Cut off,50,0,16,7,14,0,1,0,0,0,1,high,synthetic
+Landslide,Critical,Cut off,3,0,0,0,2,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,4,0,2,1,0,0,0,0,1,0,0,high,synthetic
+Flood,High,Difficult,20,0,7,3,10,0,0,1,1,0,0,high,synthetic
+Other,Critical,Cut off,20,13,6,1,3,0,1,1,0,0,0,critical,synthetic
+Other,Moderate,Unknown,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Cut off,4,0,1,0,2,0,1,0,1,0,0,high,synthetic
+Fire,Low,Accessible,20,0,10,5,2,0,0,0,1,0,0,medium,synthetic
+Landslide,Moderate,Unknown,8,0,3,0,4,0,1,0,0,1,0,medium,synthetic
+Fire,Low,Accessible,4,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Flood,High,Unknown,8,5,2,1,4,0,0,0,0,1,1,critical,synthetic
+Flood,Critical,Unknown,12,0,6,0,1,0,0,0,1,1,0,critical,synthetic
+Fire,Critical,Accessible,1,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,1,0,0,0,1,0,1,0,1,0,0,high,synthetic
+Fire,Critical,Cut off,50,0,12,3,0,0,0,0,0,1,1,critical,synthetic
+Storm,High,Difficult,3,0,1,0,2,0,0,0,0,0,1,high,synthetic
+Fire,Low,Difficult,12,0,0,0,10,1,1,0,0,0,0,high,synthetic
+Storm,Moderate,Unknown,3,0,0,1,1,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Cut off,12,0,0,1,11,0,0,0,0,0,1,high,synthetic
+Storm,High,Unknown,20,0,7,6,6,0,0,0,0,1,0,high,synthetic
+Fire,High,Difficult,50,0,14,15,12,0,0,0,0,1,0,high,synthetic
+Other,Critical,Difficult,12,0,4,4,1,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Cut off,3,0,0,0,3,0,1,0,0,0,0,high,synthetic
+Fire,Moderate,Difficult,50,0,18,13,18,0,0,0,1,0,0,medium,synthetic
+Storm,Critical,Cut off,20,0,3,3,7,0,0,0,0,0,1,critical,synthetic
+Flood,High,Accessible,4,2,1,0,1,0,0,1,1,1,1,critical,synthetic
+Flood,Critical,Cut off,2,0,1,0,0,0,0,0,0,1,0,critical,synthetic
+Storm,Low,Unknown,50,0,2,6,36,0,1,0,0,1,0,medium,synthetic
+Landslide,High,Accessible,20,0,6,5,2,0,1,0,0,1,0,high,synthetic
+Flood,Critical,Cut off,4,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,20,0,0,10,1,0,0,0,1,0,0,critical,synthetic
+Landslide,Moderate,Difficult,20,0,6,5,0,0,0,0,0,0,1,medium,synthetic
+Other,High,Cut off,2,1,0,1,1,0,0,1,0,0,1,critical,synthetic
+Fire,Low,Accessible,8,0,0,4,4,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Difficult,12,0,0,1,4,0,0,0,1,0,0,medium,synthetic
+Fire,Moderate,Difficult,12,0,5,3,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,6,0,0,2,3,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Unknown,8,0,0,3,4,0,0,1,0,0,1,high,synthetic
+Other,Moderate,Accessible,5,5,0,0,0,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Difficult,4,0,2,1,0,0,0,1,0,1,0,critical,synthetic
+Landslide,Moderate,Accessible,2,0,1,0,1,0,1,1,0,0,0,high,synthetic
+Landslide,Low,Cut off,1,0,0,0,0,0,1,0,1,0,1,high,synthetic
+Flood,Moderate,Accessible,5,0,0,0,3,1,0,0,0,1,1,high,synthetic
+Flood,Low,Cut off,8,8,1,1,6,0,0,1,0,0,0,critical,synthetic
+Storm,High,Difficult,1,0,0,0,0,0,0,0,1,0,0,high,synthetic
+Storm,Critical,Unknown,12,0,6,0,4,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,8,0,1,3,4,0,1,0,1,0,1,medium,synthetic
+Fire,High,Cut off,20,0,4,0,14,1,0,0,1,0,1,high,synthetic
+Landslide,Moderate,Cut off,4,0,0,1,2,1,0,0,1,0,0,high,synthetic
+Fire,Low,Unknown,1,0,0,0,0,0,0,1,0,1,0,high,synthetic
+Storm,Critical,Difficult,3,0,0,1,0,0,0,0,1,0,0,critical,synthetic
+Storm,Critical,Difficult,1,0,0,0,1,0,0,0,1,0,0,critical,synthetic
+Storm,Moderate,Unknown,50,0,9,9,1,0,1,0,0,0,0,medium,synthetic
+Landslide,Critical,Accessible,5,0,1,1,2,1,0,0,0,0,1,critical,synthetic
+Fire,High,Cut off,8,1,0,3,2,0,0,0,0,0,1,critical,synthetic
+Other,High,Unknown,6,2,0,2,0,1,0,0,0,0,1,critical,synthetic
+Storm,Critical,Unknown,6,0,3,0,1,0,1,0,0,0,0,critical,synthetic
+Fire,Low,Difficult,8,0,2,2,3,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Cut off,20,0,10,4,2,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,4,0,1,1,0,0,0,0,0,0,1,critical,synthetic
+Other,High,Accessible,12,0,6,0,6,0,0,1,0,0,0,high,synthetic
+Other,Critical,Accessible,4,0,0,2,0,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,3,0,1,0,2,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Accessible,4,0,2,1,0,1,1,0,1,0,0,high,synthetic
+Fire,Moderate,Difficult,3,0,1,1,0,0,0,0,1,0,0,medium,synthetic
+Storm,High,Accessible,6,0,0,2,0,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Difficult,4,0,0,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Accessible,3,0,1,1,0,0,0,0,1,0,0,critical,synthetic
+Landslide,Low,Accessible,12,0,0,6,0,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Difficult,3,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Accessible,20,0,2,6,0,0,0,1,0,0,0,critical,synthetic
+Landslide,High,Cut off,20,0,10,2,4,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,4,0,2,1,1,1,0,0,0,1,0,high,synthetic
+Landslide,High,Accessible,4,0,0,1,1,0,0,0,1,1,0,high,synthetic
+Flood,High,Difficult,20,0,10,0,5,0,1,0,0,0,0,high,synthetic
+Other,High,Cut off,3,0,0,0,1,0,0,0,0,1,0,high,synthetic
+Fire,Moderate,Cut off,20,0,8,1,8,0,1,0,0,0,0,high,synthetic
+Other,High,Cut off,6,0,3,1,2,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Cut off,2,2,0,0,0,1,0,0,0,0,1,critical,synthetic
+Other,Critical,Difficult,5,0,1,1,2,0,0,0,1,0,0,critical,synthetic
+Other,Critical,Difficult,1,0,0,0,1,0,0,0,1,1,0,critical,synthetic
+Fire,Moderate,Difficult,5,0,1,0,2,1,0,0,0,1,0,high,synthetic
+Landslide,Critical,Unknown,4,0,0,2,0,0,0,0,0,0,1,critical,synthetic
+Other,High,Difficult,8,0,1,0,3,0,0,1,0,0,1,high,synthetic
+Fire,Low,Difficult,50,0,23,8,6,0,0,0,0,1,0,medium,synthetic
+Fire,High,Difficult,50,0,15,15,17,0,0,0,0,1,0,high,synthetic
+Storm,Critical,Cut off,1,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,6,0,0,1,2,0,0,0,1,0,1,medium,synthetic
+Storm,High,Unknown,20,0,9,1,4,1,0,0,0,0,1,high,synthetic
+Other,High,Unknown,8,0,3,1,0,0,0,0,0,0,1,high,synthetic
+Other,Critical,Difficult,1,1,0,0,0,0,0,1,0,1,0,critical,synthetic
+Fire,Critical,Cut off,20,0,6,4,4,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Unknown,3,0,0,0,1,0,1,0,0,0,0,medium,synthetic
+Landslide,Moderate,Accessible,50,0,17,0,9,0,0,0,0,0,1,medium,synthetic
+Other,Low,Unknown,3,0,0,1,1,0,0,0,0,0,1,low,synthetic
+Landslide,High,Difficult,20,15,4,7,6,0,0,0,1,0,0,critical,synthetic
+Flood,Critical,Accessible,20,0,9,5,0,0,1,0,1,0,0,critical,synthetic
+Landslide,Moderate,Cut off,50,0,24,11,6,0,0,0,0,1,1,high,synthetic
+Flood,Moderate,Accessible,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Unknown,2,0,0,0,0,0,1,0,1,0,0,critical,synthetic
+Flood,Critical,Accessible,50,0,1,3,9,0,1,0,0,0,0,critical,synthetic
+Storm,Critical,Unknown,20,0,10,3,5,1,0,0,0,0,1,critical,synthetic
+Storm,Critical,Unknown,4,0,0,1,3,0,1,1,0,0,0,critical,synthetic
+Flood,High,Cut off,6,0,2,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Low,Difficult,20,0,4,4,8,0,1,1,1,0,0,high,synthetic
+Storm,Low,Accessible,2,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Other,High,Unknown,5,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,4,0,0,2,2,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Cut off,3,0,0,1,2,0,1,0,1,0,0,high,synthetic
+Fire,Moderate,Accessible,5,0,2,0,3,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Accessible,50,0,13,12,25,0,0,0,1,1,0,critical,synthetic
+Storm,Low,Cut off,50,0,11,17,19,1,1,1,1,1,1,high,synthetic
+Landslide,Low,Difficult,20,0,10,0,1,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Cut off,50,0,8,17,23,0,0,0,1,0,0,critical,synthetic
+Fire,Critical,Difficult,4,0,0,0,0,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Cut off,8,0,3,1,3,0,1,1,0,0,0,high,synthetic
+Fire,Moderate,Accessible,3,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Flood,Low,Cut off,12,0,2,4,4,1,1,0,0,1,0,high,synthetic
+Fire,High,Unknown,50,0,5,6,25,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Cut off,20,0,6,3,9,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Cut off,6,0,1,2,2,0,0,1,0,0,0,critical,synthetic
+Fire,High,Difficult,20,7,5,0,8,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,20,0,3,0,2,0,0,0,0,1,0,critical,synthetic
+Fire,High,Unknown,5,5,2,0,3,0,0,0,0,1,0,critical,synthetic
+Storm,High,Accessible,5,0,0,2,3,0,0,1,0,0,1,high,synthetic
+Flood,High,Accessible,2,0,1,0,1,1,1,0,0,0,0,high,synthetic
+Other,Critical,Unknown,1,1,0,0,1,0,1,0,0,0,0,critical,synthetic
+Other,Moderate,Accessible,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Difficult,4,0,0,0,2,0,1,0,0,1,0,critical,synthetic
+Fire,Moderate,Accessible,8,0,3,0,1,0,1,0,0,0,0,medium,synthetic
+Landslide,Moderate,Unknown,3,3,0,1,2,0,1,1,0,0,0,critical,synthetic
+Fire,Moderate,Accessible,4,0,2,0,2,0,0,0,1,0,0,medium,synthetic
+Fire,Moderate,Difficult,8,0,2,2,3,0,0,0,0,1,0,medium,synthetic
+Fire,High,Accessible,20,0,6,6,5,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Accessible,5,0,2,1,0,0,1,0,0,0,0,critical,synthetic
+Landslide,Moderate,Difficult,2,0,1,0,0,0,0,0,0,0,1,medium,synthetic
+Fire,High,Cut off,4,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,8,0,1,2,5,0,0,0,1,1,0,medium,synthetic
+Fire,Moderate,Difficult,3,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Accessible,2,0,1,0,0,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Unknown,20,0,10,1,7,0,0,0,0,1,0,medium,synthetic
+Other,Critical,Cut off,1,0,0,0,0,0,1,0,0,1,0,critical,synthetic
+Other,High,Cut off,5,0,1,0,2,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,5,0,1,1,2,1,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,2,2,0,1,1,0,1,0,0,0,0,critical,synthetic
+Landslide,Low,Accessible,2,0,0,0,2,1,0,0,0,0,1,high,synthetic
+Fire,High,Difficult,2,0,0,0,2,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,5,0,0,2,0,0,0,0,1,0,0,high,synthetic
+Storm,Low,Unknown,2,2,1,0,0,0,1,0,0,0,0,critical,synthetic
+Fire,High,Accessible,5,1,0,0,5,0,0,1,0,0,1,critical,synthetic
+Flood,High,Cut off,20,3,6,0,12,0,0,1,0,0,0,critical,synthetic
+Landslide,Low,Accessible,1,0,0,0,0,0,1,0,0,0,0,medium,synthetic
+Other,Moderate,Cut off,12,0,5,0,5,0,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,2,0,0,1,1,1,0,1,0,1,0,high,synthetic
+Storm,Low,Cut off,2,0,1,0,1,0,0,1,0,0,0,high,synthetic
+Landslide,High,Unknown,6,6,1,2,2,0,0,1,0,0,0,critical,synthetic
+Other,High,Cut off,50,0,8,16,9,0,0,0,0,1,1,high,synthetic
+Storm,Critical,Accessible,6,0,3,1,2,0,1,0,0,0,0,critical,synthetic
+Storm,Critical,Difficult,8,7,3,0,0,0,0,1,0,0,0,critical,synthetic
+Other,Critical,Accessible,4,0,0,1,3,0,1,1,0,0,0,critical,synthetic
+Storm,Low,Cut off,20,0,9,0,2,1,0,0,0,1,0,high,synthetic
+Fire,Moderate,Accessible,3,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Difficult,50,47,18,9,17,0,0,1,0,0,0,critical,synthetic
+Storm,Moderate,Difficult,4,0,1,0,3,0,1,0,0,0,1,medium,synthetic
+Storm,Critical,Unknown,8,0,2,0,3,0,1,0,1,1,0,critical,synthetic
+Fire,High,Unknown,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,8,4,3,1,0,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Accessible,4,0,1,0,3,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Difficult,6,0,2,1,0,0,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,8,0,4,2,2,0,0,1,1,1,0,high,synthetic
+Landslide,High,Difficult,12,0,1,1,0,1,0,0,1,0,0,high,synthetic
+Fire,High,Accessible,2,0,1,0,1,0,0,0,1,0,0,high,synthetic
+Landslide,Moderate,Difficult,5,0,1,1,0,0,0,0,1,0,0,medium,synthetic
+Storm,Low,Cut off,20,0,0,0,9,1,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,6,0,2,1,3,0,0,1,1,0,0,high,synthetic
+Fire,High,Difficult,4,0,0,2,0,0,0,0,0,0,1,high,synthetic
+Other,Critical,Cut off,5,0,0,0,5,0,1,1,0,0,0,critical,synthetic
+Flood,Critical,Cut off,3,0,0,1,0,0,0,0,1,0,0,critical,synthetic
+Landslide,Moderate,Accessible,12,0,6,0,6,1,0,0,0,0,1,high,synthetic
+Fire,Low,Cut off,6,5,0,1,0,1,0,0,0,0,1,critical,synthetic
+Flood,Low,Accessible,2,0,0,0,2,0,1,1,0,0,0,high,synthetic
+Flood,High,Difficult,5,0,2,1,1,1,0,0,0,1,1,high,synthetic
+Fire,Low,Cut off,6,0,1,0,3,0,0,0,0,0,1,high,synthetic
+Flood,Low,Difficult,5,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Unknown,8,0,3,2,3,0,0,1,1,0,0,high,synthetic
+Landslide,Low,Unknown,6,0,3,0,1,1,1,0,0,0,1,high,synthetic
+Fire,High,Accessible,12,0,5,3,1,0,1,0,1,0,0,high,synthetic
+Storm,Critical,Accessible,20,0,4,8,1,1,0,0,0,1,0,critical,synthetic
+Fire,Moderate,Accessible,4,0,1,1,0,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Unknown,50,0,6,4,35,0,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,4,0,2,0,2,0,0,0,1,0,0,medium,synthetic
+Storm,Low,Accessible,8,0,3,0,2,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Cut off,8,0,2,3,3,0,0,1,0,0,0,critical,synthetic
+Storm,Critical,Accessible,6,0,0,0,3,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,3,0,0,1,0,0,0,0,1,0,0,critical,synthetic
+Fire,Low,Accessible,5,0,2,1,1,0,0,0,1,1,0,medium,synthetic
+Flood,High,Difficult,12,0,3,4,5,0,0,1,1,0,0,high,synthetic
+Fire,Moderate,Accessible,1,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,5,0,1,0,3,1,0,0,0,0,1,critical,synthetic
+Flood,Low,Unknown,20,0,6,3,2,1,0,1,0,0,0,high,synthetic
+Storm,Moderate,Accessible,5,0,0,1,1,0,0,0,1,0,1,medium,synthetic
+Landslide,Low,Accessible,20,0,9,3,5,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Unknown,1,0,0,0,0,0,0,0,0,0,1,low,synthetic
+Storm,High,Cut off,1,1,0,0,0,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Difficult,1,1,0,0,0,0,0,0,1,0,0,critical,synthetic
+Flood,High,Accessible,20,0,10,5,3,0,0,0,0,1,0,high,synthetic
+Storm,Critical,Unknown,20,0,5,6,7,0,1,0,0,1,0,critical,synthetic
+Landslide,Low,Cut off,2,2,1,0,1,0,0,0,1,0,0,critical,synthetic
+Other,Moderate,Accessible,8,0,3,1,0,0,1,0,1,0,0,medium,synthetic
+Storm,Low,Difficult,6,0,1,1,3,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Difficult,50,0,24,12,6,0,1,0,0,0,1,medium,synthetic
+Landslide,Critical,Accessible,6,2,2,1,0,1,0,0,0,0,1,critical,synthetic
+Other,Moderate,Difficult,8,0,3,2,2,0,0,1,1,0,0,high,synthetic
+Flood,Critical,Accessible,8,0,0,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,4,0,2,0,2,0,1,0,0,1,1,critical,synthetic
+Fire,Low,Unknown,12,2,5,3,1,1,0,0,0,0,1,critical,synthetic
+Flood,High,Cut off,12,0,1,5,5,0,0,1,0,0,0,high,synthetic
+Other,Critical,Unknown,8,0,0,4,4,0,0,0,0,0,1,critical,synthetic
+Fire,High,Difficult,8,6,4,0,1,1,0,0,1,0,0,critical,synthetic
+Other,Moderate,Accessible,6,0,1,1,0,0,0,0,0,1,1,medium,synthetic
+Fire,Critical,Unknown,5,0,1,2,1,0,0,1,0,0,0,critical,synthetic
+Landslide,Moderate,Cut off,2,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,50,0,14,17,16,0,0,0,0,1,0,medium,synthetic
+Storm,Critical,Accessible,12,0,4,0,8,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,1,0,0,0,0,0,1,0,0,0,0,high,synthetic
+Storm,Low,Unknown,3,0,1,0,2,0,0,1,0,0,1,high,synthetic
+Flood,Low,Difficult,8,0,0,2,6,1,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Cut off,4,0,0,1,1,0,1,1,0,0,0,high,synthetic
+Flood,Critical,Unknown,50,0,18,7,25,0,0,0,1,0,0,critical,synthetic
+Flood,High,Accessible,4,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Unknown,2,0,0,1,0,1,1,0,0,0,0,high,synthetic
+Storm,Critical,Unknown,50,0,9,14,22,0,0,0,1,0,0,critical,synthetic
+Flood,Critical,Cut off,4,0,2,0,2,0,0,0,1,0,1,critical,synthetic
+Landslide,Moderate,Cut off,5,0,0,2,2,0,0,1,0,0,0,high,synthetic
+Landslide,Moderate,Accessible,2,0,1,0,0,0,0,0,0,1,0,medium,synthetic
+Fire,Moderate,Accessible,3,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Accessible,8,0,0,3,5,0,0,0,0,0,1,medium,synthetic
+Fire,High,Difficult,4,0,1,0,3,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,4,1,2,1,1,1,0,0,0,0,1,critical,synthetic
+Fire,High,Cut off,4,0,2,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Difficult,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,4,0,2,0,2,0,0,1,0,0,0,high,synthetic
+Other,Low,Cut off,12,0,2,1,9,0,0,1,0,0,0,high,synthetic
+Fire,Low,Unknown,2,0,0,1,1,0,1,1,0,1,0,high,synthetic
+Other,Critical,Difficult,8,0,1,2,5,0,0,0,0,0,1,critical,synthetic
+Other,High,Cut off,5,0,1,1,3,0,0,0,0,0,1,high,synthetic
+Storm,High,Unknown,5,0,1,0,3,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,5,0,2,0,3,0,0,0,0,0,1,medium,synthetic
+Fire,Low,Cut off,20,0,5,3,8,0,0,0,0,1,0,high,synthetic
+Fire,High,Difficult,8,0,4,2,2,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,5,0,1,0,3,0,0,1,0,0,0,high,synthetic
+Other,Low,Cut off,50,0,24,3,23,0,1,0,0,0,0,high,synthetic
+Flood,Critical,Accessible,1,0,0,0,1,1,1,1,0,1,0,critical,synthetic
+Storm,Moderate,Difficult,1,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,4,2,1,1,2,0,1,0,1,0,0,critical,synthetic
+Landslide,Critical,Accessible,5,0,0,2,2,1,1,0,0,0,0,critical,synthetic
+Storm,Low,Difficult,6,0,2,1,3,0,0,0,0,0,1,medium,synthetic
+Storm,High,Difficult,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Cut off,2,0,1,0,0,0,1,1,0,0,0,high,synthetic
+Flood,Moderate,Cut off,3,2,1,1,0,0,0,0,1,0,0,critical,synthetic
+Flood,Critical,Accessible,8,4,4,0,4,0,0,0,0,1,0,critical,synthetic
+Landslide,Critical,Accessible,6,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,20,0,8,0,10,1,1,0,0,0,1,high,synthetic
+Flood,Moderate,Difficult,3,0,0,0,2,0,0,0,0,1,0,medium,synthetic
+Storm,High,Accessible,5,0,2,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Unknown,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Unknown,6,0,0,3,1,0,1,1,0,0,0,high,synthetic
+Landslide,Low,Difficult,3,0,0,0,3,0,0,0,0,0,1,medium,synthetic
+Storm,High,Unknown,12,0,0,3,3,1,0,1,0,1,1,high,synthetic
+Other,Critical,Unknown,8,0,4,0,2,0,0,1,0,0,0,critical,synthetic
+Storm,Low,Accessible,1,0,0,0,1,0,0,1,0,1,0,high,synthetic
+Flood,Low,Accessible,20,0,8,0,10,1,1,1,0,1,0,high,synthetic
+Other,High,Accessible,8,0,0,0,1,0,0,1,0,1,0,high,synthetic
+Landslide,Low,Cut off,4,0,2,0,0,0,0,0,1,0,0,high,synthetic
+Other,Low,Cut off,4,0,2,1,1,0,0,0,1,0,1,high,synthetic
+Flood,Critical,Unknown,2,0,0,1,1,0,0,1,0,0,0,critical,synthetic
+Landslide,Low,Difficult,2,1,0,0,2,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Difficult,50,0,15,4,7,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Unknown,6,0,2,1,3,0,0,1,0,0,0,critical,synthetic
+Flood,High,Difficult,5,0,2,1,1,1,0,0,1,0,1,high,synthetic
+Storm,Moderate,Unknown,12,0,3,0,4,0,1,0,0,0,0,medium,synthetic
+Flood,High,Cut off,8,0,2,3,3,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Cut off,4,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,3,0,0,0,1,0,1,0,0,0,1,high,synthetic
+Fire,Moderate,Accessible,2,0,0,1,0,0,1,0,0,0,0,medium,synthetic
+Storm,Critical,Difficult,8,0,0,3,3,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Difficult,3,0,0,1,1,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Accessible,2,0,0,1,1,0,0,0,0,1,0,critical,synthetic
+Fire,Critical,Unknown,6,0,2,1,2,0,0,0,0,1,0,critical,synthetic
+Landslide,Moderate,Unknown,4,2,2,0,2,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,3,0,0,1,0,1,0,0,0,1,0,high,synthetic
+Fire,Critical,Accessible,5,0,2,0,2,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,4,0,2,0,0,0,1,0,0,0,1,critical,synthetic
+Fire,High,Unknown,5,0,0,2,2,0,0,0,0,1,0,high,synthetic
+Flood,Low,Cut off,3,0,0,1,2,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,2,2,1,0,1,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Accessible,5,0,1,2,2,1,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Unknown,4,2,1,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Accessible,12,0,5,1,5,1,1,0,0,0,0,high,synthetic
+Fire,Moderate,Accessible,4,0,0,1,2,0,1,0,0,0,0,medium,synthetic
+Fire,Low,Accessible,5,0,2,1,0,0,0,1,0,0,0,high,synthetic
+Flood,High,Cut off,2,0,0,1,0,0,0,1,0,0,0,high,synthetic
+Flood,High,Difficult,2,0,0,1,0,0,0,1,0,1,0,high,synthetic
+Flood,Low,Accessible,3,0,1,0,1,0,0,0,0,1,0,low,synthetic
+Landslide,Critical,Cut off,4,0,1,1,0,0,0,0,1,0,0,critical,synthetic
+Other,Moderate,Difficult,20,0,3,0,4,0,0,0,0,0,1,medium,synthetic
+Fire,High,Accessible,4,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Accessible,8,0,2,2,1,0,0,1,0,1,0,high,synthetic
+Fire,High,Difficult,6,0,0,2,3,0,0,0,0,0,1,high,synthetic
+Fire,High,Unknown,8,0,2,2,3,0,1,0,0,0,1,high,synthetic
+Storm,High,Accessible,50,0,25,9,14,0,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,20,4,6,6,7,0,0,1,0,0,0,critical,synthetic
+Landslide,Critical,Difficult,8,6,3,1,0,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,5,0,2,0,2,0,0,0,0,1,0,high,synthetic
+Storm,Critical,Cut off,5,0,1,0,4,0,0,0,1,0,0,critical,synthetic
+Landslide,Low,Cut off,5,0,0,2,1,0,0,1,0,0,0,high,synthetic
+Landslide,Critical,Accessible,4,0,2,1,1,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,50,0,7,13,16,0,1,0,1,1,0,high,synthetic
+Landslide,High,Unknown,12,0,4,4,4,0,1,0,0,0,1,high,synthetic
+Other,Critical,Cut off,12,4,3,2,6,0,1,0,0,0,0,critical,synthetic
+Other,High,Cut off,5,0,0,2,3,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,4,0,1,1,2,0,0,0,1,0,0,high,synthetic
+Landslide,Moderate,Cut off,6,0,3,1,1,0,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,20,0,9,3,5,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,3,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,5,0,0,0,2,0,0,0,1,0,0,critical,synthetic
+Other,Low,Unknown,4,0,0,2,0,0,0,1,0,0,0,high,synthetic
+Storm,High,Accessible,3,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Low,Unknown,3,0,1,1,0,0,0,1,1,0,0,high,synthetic
+Flood,Critical,Difficult,6,0,3,0,0,0,0,0,0,0,1,critical,synthetic
+Flood,High,Difficult,5,0,1,1,3,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Accessible,12,0,5,3,0,0,0,0,0,0,1,critical,synthetic
+Flood,High,Accessible,20,0,10,4,5,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Cut off,1,0,0,0,0,1,1,1,0,0,0,high,synthetic
+Landslide,Moderate,Accessible,5,0,1,1,0,0,0,0,1,0,0,medium,synthetic
+Storm,High,Difficult,3,3,0,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Difficult,20,0,10,5,3,0,1,1,0,0,0,critical,synthetic
+Storm,High,Accessible,4,0,0,0,3,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Difficult,20,0,5,2,9,0,1,0,0,0,0,critical,synthetic
+Storm,High,Unknown,2,0,0,1,1,0,1,0,0,1,0,high,synthetic
+Other,Low,Unknown,20,0,9,0,8,1,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,3,0,1,0,0,0,0,0,0,1,1,high,synthetic
+Fire,High,Unknown,6,0,1,1,2,0,1,0,0,0,0,high,synthetic
+Fire,Low,Accessible,1,1,0,0,1,1,0,1,0,0,0,critical,synthetic
+Storm,High,Cut off,8,0,2,2,3,0,0,0,0,1,0,high,synthetic
+Landslide,High,Difficult,3,0,0,0,3,0,1,0,0,1,0,high,synthetic
+Other,Low,Unknown,2,1,1,0,0,0,1,0,0,1,0,critical,synthetic
+Landslide,High,Cut off,3,0,0,0,3,0,0,0,1,0,0,high,synthetic
+Flood,Low,Difficult,12,0,4,0,2,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Accessible,3,3,1,0,2,0,0,0,0,0,1,critical,synthetic
+Flood,Moderate,Difficult,4,3,2,1,0,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Unknown,1,0,0,0,0,1,0,0,1,0,0,critical,synthetic
+Landslide,High,Unknown,12,0,2,3,0,0,1,0,0,0,0,high,synthetic
+Flood,Critical,Difficult,5,0,0,0,2,0,1,0,0,0,0,critical,synthetic
+Other,Moderate,Unknown,8,0,2,3,0,0,1,0,0,1,1,medium,synthetic
+Flood,High,Cut off,2,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,50,0,23,0,17,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Cut off,50,36,10,7,16,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Difficult,6,0,3,0,1,0,1,0,0,0,0,medium,synthetic
+Fire,High,Accessible,2,2,0,0,1,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Difficult,20,0,0,9,3,0,0,0,0,0,1,high,synthetic
+Fire,Low,Cut off,2,0,0,1,1,0,0,0,1,0,0,high,synthetic
+Storm,Low,Unknown,5,0,2,1,1,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Difficult,2,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Other,Critical,Accessible,50,0,12,14,0,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Difficult,2,0,1,0,0,1,0,1,0,0,0,high,synthetic
+Landslide,Critical,Cut off,5,0,2,0,2,0,0,0,0,0,1,critical,synthetic
+Fire,High,Unknown,5,3,0,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,High,Cut off,2,0,1,0,1,0,1,0,0,0,0,high,synthetic
+Fire,Low,Difficult,8,0,1,3,3,0,0,0,0,1,0,medium,synthetic
+Landslide,Moderate,Difficult,20,0,5,6,2,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Cut off,4,0,2,0,1,0,1,1,0,0,0,critical,synthetic
+Other,High,Difficult,6,0,3,1,0,0,0,0,0,0,1,high,synthetic
+Flood,Low,Cut off,50,0,22,9,11,1,0,0,0,0,1,high,synthetic
+Landslide,High,Cut off,5,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Other,Critical,Cut off,5,4,0,1,4,1,1,1,0,0,0,critical,synthetic
+Fire,High,Unknown,1,0,0,0,1,0,0,0,0,1,0,high,synthetic
+Fire,High,Difficult,5,0,1,1,0,0,0,0,0,1,0,high,synthetic
+Landslide,High,Unknown,12,0,4,2,2,0,0,0,1,0,0,high,synthetic
+Other,High,Accessible,6,0,3,0,1,0,0,0,1,0,0,high,synthetic
+Landslide,High,Unknown,6,0,3,1,1,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,4,0,1,0,2,1,1,0,0,0,0,high,synthetic
+Other,Critical,Accessible,2,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Unknown,5,0,1,2,0,0,0,1,0,0,1,high,synthetic
+Flood,High,Accessible,2,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Other,Critical,Unknown,6,0,2,2,1,1,0,0,0,0,1,critical,synthetic
+Other,Low,Unknown,6,0,0,1,0,0,0,0,0,0,1,low,synthetic
+Fire,High,Cut off,8,0,3,2,3,0,0,1,0,0,1,high,synthetic
+Fire,High,Cut off,1,0,0,0,0,0,1,1,0,0,0,high,synthetic
+Other,High,Unknown,8,0,1,3,4,0,0,0,0,1,1,high,synthetic
+Flood,High,Accessible,3,0,0,0,1,0,1,1,0,0,0,high,synthetic
+Landslide,High,Cut off,3,0,1,1,1,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,2,0,0,0,1,0,0,0,1,0,0,high,synthetic
+Fire,Critical,Cut off,20,0,1,9,1,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Accessible,3,0,0,0,2,0,0,1,0,0,0,high,synthetic
+Other,Critical,Cut off,1,0,0,0,1,0,1,0,0,0,0,critical,synthetic
+Landslide,Moderate,Difficult,2,2,0,1,1,0,1,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,20,0,8,6,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Cut off,5,0,2,1,0,0,1,1,0,0,0,high,synthetic
+Other,Low,Cut off,1,0,0,0,0,0,0,0,1,0,0,high,synthetic
+Storm,Low,Accessible,1,0,0,0,0,0,0,1,0,1,0,high,synthetic
+Fire,Critical,Accessible,4,0,0,2,1,0,0,1,1,0,0,critical,synthetic
+Flood,Critical,Difficult,50,0,20,2,28,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Difficult,6,1,0,0,1,0,0,1,0,0,0,critical,synthetic
+Flood,Moderate,Difficult,12,0,4,4,4,0,0,0,0,0,1,medium,synthetic
+Flood,High,Unknown,6,0,3,1,2,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Cut off,20,0,9,2,4,1,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,1,0,0,0,1,0,0,0,1,0,0,medium,synthetic
+Fire,High,Cut off,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,1,0,0,0,1,0,0,1,1,0,1,high,synthetic
+Landslide,Low,Cut off,6,0,2,0,4,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,2,0,0,0,1,0,0,0,0,1,0,critical,synthetic
+Landslide,Moderate,Difficult,12,0,1,1,4,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Cut off,8,0,4,1,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,8,0,4,1,3,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Accessible,3,0,1,0,1,1,0,1,0,0,0,critical,synthetic
+Fire,Low,Cut off,3,0,1,0,2,0,0,1,0,0,0,high,synthetic
+Storm,High,Cut off,3,2,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,1,0,0,0,1,0,1,0,1,0,0,medium,synthetic
+Storm,High,Difficult,1,0,0,0,1,0,0,1,0,0,0,high,synthetic
+Fire,High,Difficult,20,0,0,4,4,0,1,0,0,0,0,high,synthetic
+Flood,Critical,Cut off,3,0,1,1,1,0,1,0,0,0,1,critical,synthetic
+Landslide,Low,Unknown,2,0,0,0,2,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Accessible,3,0,1,1,0,0,1,0,0,0,0,critical,synthetic
+Storm,High,Unknown,2,0,1,0,0,0,0,0,1,1,0,high,synthetic
+Storm,High,Unknown,1,0,0,0,0,1,1,0,0,1,0,high,synthetic
+Storm,Low,Cut off,6,0,2,1,3,0,0,0,1,0,0,high,synthetic
+Flood,Low,Difficult,3,0,1,1,1,0,1,1,0,0,0,high,synthetic
+Other,Moderate,Accessible,6,3,2,2,2,0,1,0,0,0,0,critical,synthetic
+Flood,High,Difficult,1,0,0,0,0,0,0,1,0,0,0,high,synthetic
+Flood,High,Unknown,2,0,1,0,1,0,0,0,0,1,1,high,synthetic
+Flood,Moderate,Difficult,2,0,0,0,0,0,0,0,1,0,0,medium,synthetic
+Other,Moderate,Unknown,4,0,1,1,2,0,0,0,1,0,0,medium,synthetic
+Other,Moderate,Unknown,12,0,0,2,7,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Accessible,3,0,1,1,1,0,0,0,0,1,0,critical,synthetic
+Fire,Critical,Cut off,12,0,5,3,2,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,12,0,4,3,2,0,0,0,0,0,1,critical,synthetic
+Fire,High,Unknown,1,0,0,0,0,0,0,0,1,1,1,high,synthetic
+Flood,Critical,Difficult,5,0,0,2,3,0,0,1,0,0,0,critical,synthetic
+Storm,Moderate,Unknown,3,0,0,1,2,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Accessible,1,1,0,0,1,0,0,0,1,0,0,critical,synthetic
+Flood,Low,Difficult,8,0,4,0,4,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Difficult,5,0,0,0,5,0,0,0,0,1,0,medium,synthetic
+Fire,Moderate,Cut off,50,0,0,25,5,0,0,0,0,1,0,high,synthetic
+Flood,Critical,Difficult,3,0,0,0,3,1,0,0,1,0,0,critical,synthetic
+Flood,High,Accessible,6,0,2,1,0,0,0,1,0,1,0,high,synthetic
+Fire,Moderate,Difficult,6,0,2,2,2,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Accessible,3,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Unknown,4,0,1,1,0,0,1,1,0,0,0,high,synthetic
+Fire,Critical,Accessible,50,15,17,11,11,1,0,0,1,0,0,critical,synthetic
+Storm,High,Difficult,1,0,0,0,1,1,0,0,0,0,1,high,synthetic
+Landslide,High,Unknown,3,3,1,1,0,0,0,1,0,0,0,critical,synthetic
+Other,Low,Accessible,12,0,6,0,5,0,0,1,0,0,0,high,synthetic
+Other,Critical,Unknown,50,0,8,2,31,0,0,0,1,0,0,critical,synthetic
+Fire,High,Cut off,4,0,0,2,1,1,0,0,1,0,0,high,synthetic
+Storm,Moderate,Unknown,6,0,3,0,0,0,0,0,0,1,0,medium,synthetic
+Landslide,Critical,Cut off,8,0,4,1,2,0,0,0,1,0,1,critical,synthetic
+Flood,Low,Difficult,50,0,1,3,26,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Unknown,20,0,8,0,6,0,0,0,0,0,1,medium,synthetic
+Other,High,Cut off,20,0,5,1,0,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Unknown,20,5,2,6,11,0,0,0,0,1,0,critical,synthetic
+Fire,Critical,Accessible,5,0,1,0,2,1,0,0,0,1,0,critical,synthetic
+Landslide,Critical,Cut off,5,0,2,0,0,0,0,0,1,0,0,critical,synthetic
+Landslide,Moderate,Difficult,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Unknown,8,0,3,2,1,0,1,0,0,1,0,critical,synthetic
+Fire,High,Difficult,3,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Accessible,1,0,0,0,1,1,0,0,1,0,0,critical,synthetic
+Flood,Low,Unknown,4,0,2,0,1,0,1,0,0,0,0,medium,synthetic
+Other,Critical,Difficult,5,0,0,1,3,0,1,0,0,0,0,critical,synthetic
+Storm,Moderate,Cut off,8,0,1,1,5,0,1,1,1,0,0,high,synthetic
+Landslide,Critical,Unknown,1,0,0,0,0,0,0,0,0,1,0,critical,synthetic
+Flood,Critical,Cut off,3,0,0,1,2,0,1,1,0,0,0,critical,synthetic
+Other,Low,Cut off,5,0,1,2,1,1,1,0,0,0,0,high,synthetic
+Fire,Low,Accessible,5,0,1,1,2,0,1,0,0,0,1,medium,synthetic
+Flood,High,Difficult,12,2,1,3,1,0,1,1,0,0,0,critical,synthetic
+Landslide,Moderate,Difficult,2,0,0,1,1,0,0,0,1,1,0,medium,synthetic
+Flood,Low,Unknown,5,0,0,0,4,0,0,0,0,1,0,medium,synthetic
+Landslide,Low,Difficult,3,0,1,0,0,0,0,0,0,1,0,medium,synthetic
+Storm,Critical,Accessible,8,4,3,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Unknown,3,0,1,1,1,1,0,0,0,0,1,high,synthetic
+Flood,Moderate,Accessible,50,0,16,14,7,0,0,0,1,0,0,medium,synthetic
+Landslide,Low,Accessible,5,0,0,0,3,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Unknown,8,0,1,0,6,0,0,0,1,0,1,medium,synthetic
+Storm,Critical,Difficult,5,0,0,0,3,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Cut off,50,42,8,16,7,0,1,0,0,0,0,critical,synthetic
+Fire,Critical,Difficult,2,0,1,0,1,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,2,0,1,0,1,0,1,1,0,1,0,critical,synthetic
+Landslide,Critical,Difficult,6,0,2,2,0,0,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,6,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Difficult,5,0,2,0,3,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Accessible,12,0,1,4,7,0,1,0,0,0,0,critical,synthetic
+Fire,Moderate,Cut off,20,0,6,5,6,0,0,0,1,0,0,high,synthetic
+Landslide,Critical,Cut off,50,0,6,3,27,1,0,0,0,0,1,critical,synthetic
+Flood,Critical,Accessible,50,0,4,3,25,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,5,3,1,0,2,0,1,0,0,0,0,critical,synthetic
+Other,Critical,Cut off,12,0,5,0,2,0,1,0,0,0,0,critical,synthetic
+Flood,Low,Unknown,3,0,1,0,0,0,0,1,0,1,1,high,synthetic
+Other,High,Difficult,50,0,14,6,23,0,0,1,1,0,1,high,synthetic
+Fire,High,Cut off,20,0,8,1,9,1,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,12,0,1,1,4,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Accessible,8,0,2,2,0,0,0,1,1,0,0,high,synthetic
+Flood,Critical,Cut off,20,8,6,4,0,1,0,0,0,0,1,critical,synthetic
+Other,Low,Cut off,20,0,3,5,6,0,0,1,0,0,0,high,synthetic
+Storm,Moderate,Accessible,4,0,2,0,2,0,0,0,1,0,0,medium,synthetic
+Other,High,Accessible,50,0,8,19,10,0,0,0,0,0,1,high,synthetic
+Other,Critical,Unknown,4,0,2,1,0,1,0,0,1,0,0,critical,synthetic
+Other,Critical,Cut off,20,11,0,5,10,0,0,0,0,0,1,critical,synthetic
+Other,Low,Accessible,3,0,1,1,0,0,1,0,0,0,0,medium,synthetic
+Landslide,Critical,Unknown,2,0,1,0,0,0,0,0,1,0,0,critical,synthetic
+Landslide,Moderate,Cut off,50,0,18,15,6,0,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,3,3,1,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Unknown,6,0,3,1,2,0,0,0,1,1,1,medium,synthetic
+Other,Moderate,Accessible,8,0,1,0,2,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Cut off,12,0,5,1,3,0,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,1,0,0,0,1,0,1,0,1,0,0,high,synthetic
+Storm,Low,Accessible,4,0,2,1,1,0,1,0,1,0,1,medium,synthetic
+Storm,High,Accessible,20,0,1,9,2,0,1,0,1,0,1,high,synthetic
+Other,Moderate,Unknown,6,0,0,1,1,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Unknown,4,0,2,0,0,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Accessible,8,0,4,1,0,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Difficult,5,0,2,1,2,0,1,0,0,0,0,medium,synthetic
+Other,Low,Accessible,50,0,13,5,7,0,0,1,0,0,0,high,synthetic
+Flood,High,Accessible,8,0,0,1,5,1,0,1,0,0,0,high,synthetic
+Landslide,High,Accessible,6,0,1,1,2,0,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,6,3,1,2,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Accessible,20,15,8,1,4,0,1,0,0,0,0,critical,synthetic
+Other,Critical,Unknown,20,0,8,0,6,1,0,0,0,1,0,critical,synthetic
+Storm,High,Accessible,4,3,1,1,2,0,0,0,0,0,1,critical,synthetic
+Flood,High,Difficult,4,0,1,0,1,0,0,0,0,1,0,high,synthetic
+Other,Critical,Unknown,20,0,9,2,1,0,0,0,0,0,1,critical,synthetic
+Flood,Low,Accessible,20,0,9,3,6,0,1,0,0,0,0,medium,synthetic
+Landslide,High,Cut off,4,0,0,2,2,1,0,0,0,0,1,high,synthetic
+Flood,High,Cut off,50,0,4,14,14,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,3,0,1,1,1,0,0,0,0,1,1,medium,synthetic
+Other,High,Difficult,4,0,1,1,2,0,0,0,0,1,0,high,synthetic
+Fire,Critical,Accessible,12,0,3,4,2,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,8,0,0,2,4,0,0,0,0,1,0,high,synthetic
+Other,High,Cut off,50,0,13,11,7,0,0,0,0,0,1,high,synthetic
+Storm,Low,Cut off,20,0,4,3,11,0,0,0,1,0,0,high,synthetic
+Storm,Low,Unknown,8,0,0,1,3,0,1,0,0,0,0,medium,synthetic
+Other,High,Accessible,4,0,0,1,2,0,1,0,1,0,1,high,synthetic
+Fire,Critical,Accessible,8,0,2,1,5,0,0,0,0,0,1,critical,synthetic
+Fire,High,Cut off,4,0,0,0,2,0,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,6,0,3,0,3,0,0,0,0,0,1,medium,synthetic
+Flood,Moderate,Unknown,5,0,1,1,1,0,0,0,1,0,0,medium,synthetic
+Flood,Critical,Cut off,1,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Accessible,8,0,2,2,2,0,0,0,0,1,0,high,synthetic
+Landslide,Low,Cut off,4,0,2,1,1,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Unknown,50,0,1,8,15,0,0,0,0,1,0,medium,synthetic
+Fire,Moderate,Unknown,50,0,0,5,23,0,0,0,0,0,1,medium,synthetic
+Flood,High,Unknown,12,0,0,5,0,0,0,0,0,0,1,high,synthetic
+Fire,Low,Accessible,3,0,0,1,2,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Difficult,8,0,4,0,3,1,1,0,0,0,1,high,synthetic
+Landslide,Moderate,Accessible,3,0,0,0,0,0,0,1,0,0,0,high,synthetic
+Landslide,High,Difficult,5,0,1,2,1,0,1,0,0,0,0,high,synthetic
+Storm,High,Accessible,5,0,1,0,1,0,0,0,0,0,1,high,synthetic
+Other,High,Cut off,12,0,0,6,3,0,0,0,1,0,0,high,synthetic
+Other,High,Accessible,50,0,14,4,3,0,1,0,1,0,0,high,synthetic
+Landslide,Low,Unknown,8,0,2,0,6,0,0,0,1,0,0,medium,synthetic
+Fire,Low,Cut off,20,0,8,0,7,0,0,0,1,0,0,high,synthetic
+Fire,High,Accessible,2,0,0,1,1,1,0,1,0,1,0,high,synthetic
+Other,Critical,Unknown,5,0,2,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Unknown,6,0,1,0,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Difficult,12,0,4,3,5,1,0,1,0,0,1,high,synthetic
+Flood,Critical,Difficult,12,3,0,6,0,0,1,0,0,1,0,critical,synthetic
+Flood,Low,Unknown,4,0,2,0,0,0,0,0,0,0,1,low,synthetic
+Fire,Critical,Difficult,12,0,5,2,5,0,0,0,0,0,1,critical,synthetic
+Storm,Moderate,Unknown,50,0,24,11,12,0,0,0,0,1,0,medium,synthetic
+Fire,Critical,Accessible,6,0,0,1,3,0,0,0,0,0,1,critical,synthetic
+Other,High,Difficult,2,0,1,0,0,0,0,0,1,0,0,high,synthetic
+Flood,High,Difficult,8,0,4,2,0,0,0,0,0,0,1,high,synthetic
+Storm,High,Difficult,1,1,0,0,0,0,0,0,1,0,0,critical,synthetic
+Flood,High,Unknown,2,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,4,2,0,0,0,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,1,0,0,0,1,0,1,0,0,0,1,critical,synthetic
+Other,Low,Accessible,50,0,16,15,9,0,0,0,0,0,1,medium,synthetic
+Fire,Critical,Unknown,5,0,0,2,2,0,0,0,1,0,0,critical,synthetic
+Flood,High,Difficult,12,0,2,4,4,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Cut off,20,0,10,4,2,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Difficult,2,0,0,0,1,0,0,0,1,0,0,medium,synthetic
+Flood,Moderate,Difficult,8,0,1,0,4,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Accessible,2,0,1,0,0,0,1,0,0,0,0,critical,synthetic
+Storm,Moderate,Unknown,5,0,2,0,1,0,0,0,0,1,0,medium,synthetic
+Other,Critical,Accessible,3,0,1,0,1,0,0,0,1,0,1,critical,synthetic
+Landslide,Moderate,Cut off,2,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,6,0,3,1,1,1,0,1,0,0,1,high,synthetic
+Other,Critical,Cut off,3,0,0,0,2,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Difficult,3,0,0,1,0,1,0,0,0,0,1,high,synthetic
+Fire,Moderate,Accessible,12,0,0,6,1,0,0,0,0,1,0,medium,synthetic
+Fire,Critical,Difficult,12,0,4,3,1,0,0,0,0,1,0,critical,synthetic
+Fire,High,Cut off,12,0,3,4,5,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,6,0,3,0,1,0,0,0,0,0,1,critical,synthetic
+Other,High,Cut off,6,0,1,1,1,0,0,0,0,1,0,high,synthetic
+Fire,High,Unknown,12,0,0,2,2,0,0,0,0,0,1,high,synthetic
+Landslide,Low,Difficult,4,4,2,1,1,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,5,0,1,2,1,0,1,0,0,0,0,high,synthetic
+Fire,Moderate,Accessible,8,0,3,2,0,0,1,0,0,0,0,medium,synthetic
+Landslide,Moderate,Accessible,12,0,0,0,4,0,0,0,0,0,1,medium,synthetic
+Flood,High,Accessible,1,1,0,0,0,0,0,0,1,1,0,critical,synthetic
+Landslide,Moderate,Accessible,20,0,7,0,6,0,1,0,0,0,1,medium,synthetic
+Landslide,High,Cut off,12,0,0,2,5,0,0,0,0,0,1,high,synthetic
+Flood,High,Difficult,6,0,2,1,1,0,0,0,0,0,1,high,synthetic
+Other,Moderate,Difficult,6,0,2,0,2,1,0,0,1,0,0,high,synthetic
+Fire,Low,Cut off,20,0,10,4,0,0,0,0,1,0,0,high,synthetic
+Storm,Moderate,Unknown,5,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Difficult,4,0,0,2,0,0,0,0,1,0,0,medium,synthetic
+Fire,Moderate,Cut off,5,0,1,0,0,0,1,0,1,0,1,high,synthetic
+Other,High,Unknown,3,0,1,1,1,0,0,0,1,0,0,high,synthetic
+Landslide,Low,Unknown,3,0,1,1,0,0,0,0,0,0,1,low,synthetic
+Landslide,Low,Accessible,5,0,2,1,2,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Accessible,4,2,1,0,0,0,0,0,0,1,0,critical,synthetic
+Fire,Low,Unknown,5,0,2,0,3,0,0,0,0,1,0,medium,synthetic
+Fire,Low,Accessible,50,0,1,16,25,0,0,0,1,0,0,medium,synthetic
+Flood,High,Unknown,8,0,3,1,0,1,0,0,0,1,1,high,synthetic
+Flood,High,Unknown,20,7,7,2,2,1,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,1,0,0,0,1,0,0,1,0,0,1,critical,synthetic
+Flood,Critical,Unknown,2,0,1,0,1,0,0,1,0,0,0,critical,synthetic
+Flood,Moderate,Cut off,1,0,0,0,0,1,0,0,1,0,0,high,synthetic
+Other,Moderate,Accessible,50,0,12,12,7,0,0,1,1,0,0,high,synthetic
+Flood,High,Unknown,1,0,0,0,0,0,0,0,1,0,0,high,synthetic
+Storm,Moderate,Accessible,20,0,7,2,5,0,1,0,0,0,0,medium,synthetic
+Other,High,Difficult,20,0,2,5,13,1,0,1,0,0,1,high,synthetic
+Fire,Critical,Cut off,4,0,1,0,1,0,0,0,0,0,1,critical,synthetic
+Flood,High,Accessible,4,0,2,0,1,0,0,0,0,0,1,high,synthetic
+Fire,Critical,Unknown,5,0,0,1,3,0,0,0,1,0,0,critical,synthetic
+Other,High,Unknown,2,0,1,0,0,0,0,0,0,1,1,high,synthetic
+Landslide,Low,Unknown,5,0,2,0,3,1,0,0,0,0,1,high,synthetic
+Landslide,Low,Difficult,20,0,9,1,10,0,0,0,1,0,0,medium,synthetic
+Fire,Critical,Cut off,8,5,4,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Low,Unknown,50,0,11,13,0,0,1,0,0,1,0,medium,synthetic
+Other,Critical,Difficult,3,0,0,1,2,1,0,0,0,0,1,critical,synthetic
+Storm,Low,Difficult,20,0,3,8,7,1,0,0,1,0,0,high,synthetic
+Other,Low,Unknown,8,0,2,0,6,0,0,0,0,1,0,medium,synthetic
+Other,High,Accessible,20,0,10,2,7,0,1,0,1,0,0,high,synthetic
+Storm,Moderate,Difficult,50,0,10,3,24,0,0,1,1,0,0,high,synthetic
+Landslide,High,Accessible,6,0,3,0,0,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Difficult,12,0,1,2,5,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,3,0,1,1,0,1,0,0,0,1,0,critical,synthetic
+Storm,Critical,Cut off,50,0,9,20,7,1,0,0,0,0,1,critical,synthetic
+Fire,High,Difficult,2,0,1,0,0,0,0,0,0,0,1,high,synthetic
+Flood,Moderate,Unknown,12,0,4,4,3,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Unknown,6,0,1,2,2,1,0,1,0,1,0,critical,synthetic
+Landslide,High,Difficult,2,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Accessible,5,0,0,2,2,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Unknown,12,0,3,0,5,0,0,1,1,0,0,critical,synthetic
+Landslide,Critical,Unknown,1,0,0,0,1,0,1,0,0,0,0,critical,synthetic
+Landslide,Low,Cut off,4,0,2,1,0,0,0,1,1,0,0,high,synthetic
+Flood,Critical,Unknown,50,0,7,5,32,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,5,0,2,1,1,0,0,0,0,0,1,high,synthetic
+Storm,Low,Accessible,12,0,3,2,7,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,4,0,1,1,0,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Accessible,5,0,1,0,4,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Cut off,1,0,0,0,0,0,0,0,0,1,0,high,synthetic
+Other,Low,Unknown,20,0,3,7,5,0,0,0,0,0,1,medium,synthetic
+Landslide,Moderate,Accessible,4,0,0,1,1,1,0,0,1,0,0,high,synthetic
+Landslide,Moderate,Accessible,12,0,1,1,9,0,1,0,0,0,0,medium,synthetic
+Fire,Moderate,Difficult,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Storm,Critical,Unknown,2,0,0,1,1,0,0,1,0,0,0,critical,synthetic
+Landslide,Critical,Unknown,6,0,0,3,3,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,6,0,3,0,2,0,1,0,0,0,0,high,synthetic
+Storm,Moderate,Difficult,8,0,4,2,0,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,50,0,14,16,0,0,1,0,0,0,0,medium,synthetic
+Flood,Moderate,Difficult,6,4,2,0,3,0,0,0,0,0,1,critical,synthetic
+Landslide,Critical,Cut off,12,5,1,2,9,0,0,0,0,0,1,critical,synthetic
+Fire,High,Accessible,1,0,0,0,1,1,1,0,0,0,0,high,synthetic
+Landslide,Moderate,Difficult,5,0,0,2,2,1,0,0,0,0,1,high,synthetic
+Landslide,Low,Cut off,6,0,1,0,0,1,0,1,1,0,0,high,synthetic
+Fire,Moderate,Difficult,4,0,1,1,2,0,0,0,0,0,1,medium,synthetic
+Other,Moderate,Unknown,20,0,7,2,6,1,1,1,0,0,0,high,synthetic
+Fire,Moderate,Cut off,8,0,0,3,3,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,50,0,11,8,1,0,0,0,0,0,1,critical,synthetic
+Storm,High,Cut off,6,0,0,0,5,0,0,0,0,0,1,high,synthetic
+Other,Low,Difficult,4,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Accessible,5,0,2,1,1,0,0,1,0,0,0,high,synthetic
+Fire,High,Unknown,20,0,0,6,0,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,3,0,1,0,1,0,1,1,0,0,0,high,synthetic
+Flood,Low,Unknown,4,0,2,1,1,0,0,0,0,0,1,medium,synthetic
+Landslide,High,Cut off,12,0,3,2,1,0,0,0,0,1,0,high,synthetic
+Storm,High,Cut off,4,0,2,1,0,0,0,1,0,0,0,high,synthetic
+Fire,High,Accessible,50,0,7,6,26,0,0,1,0,0,0,high,synthetic
+Other,High,Cut off,1,0,0,0,0,1,0,1,0,0,0,high,synthetic
+Flood,High,Unknown,12,0,0,4,1,0,0,0,1,0,0,high,synthetic
+Storm,Low,Unknown,6,0,0,2,4,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Difficult,12,0,0,3,2,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Unknown,6,0,0,3,1,0,1,0,0,0,0,critical,synthetic
+Landslide,Critical,Unknown,5,2,2,0,3,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Cut off,50,0,11,2,10,1,0,1,0,0,0,high,synthetic
+Fire,Low,Accessible,3,0,0,0,3,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Unknown,6,0,3,0,3,0,1,0,1,1,1,critical,synthetic
+Flood,Low,Cut off,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Landslide,Moderate,Cut off,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Fire,High,Unknown,1,0,0,0,0,0,0,0,0,0,1,high,synthetic
+Other,High,Cut off,6,0,1,2,3,0,0,0,0,1,0,high,synthetic
+Other,Critical,Unknown,5,0,1,0,2,0,0,0,0,1,0,critical,synthetic
+Landslide,Low,Unknown,8,0,1,3,3,1,0,0,1,0,0,high,synthetic
+Other,Critical,Cut off,3,0,1,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Accessible,3,1,0,1,1,1,1,0,1,0,0,critical,synthetic
+Other,High,Cut off,1,0,0,0,1,1,0,0,0,1,0,high,synthetic
+Flood,Moderate,Unknown,4,0,1,0,2,0,1,0,0,0,0,medium,synthetic
+Flood,Low,Unknown,4,0,0,0,4,0,0,0,0,0,1,medium,synthetic
+Flood,Low,Cut off,5,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Accessible,2,0,0,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,4,0,2,1,1,0,0,0,0,0,1,critical,synthetic
+Fire,High,Difficult,4,0,2,1,0,1,0,0,1,0,0,high,synthetic
+Flood,High,Unknown,20,0,2,8,4,0,0,0,0,0,1,high,synthetic
+Landslide,Critical,Cut off,5,0,1,1,0,0,0,0,0,0,1,critical,synthetic
+Fire,Low,Cut off,12,0,0,5,1,0,0,0,0,0,1,high,synthetic
+Fire,Low,Unknown,6,0,1,1,2,0,0,0,0,0,1,medium,synthetic
+Flood,High,Difficult,2,0,0,1,1,0,0,0,0,0,1,high,synthetic
+Flood,High,Accessible,50,0,15,3,15,0,0,0,1,0,0,high,synthetic
+Flood,Moderate,Difficult,1,0,0,0,1,0,0,0,0,0,1,medium,synthetic
+Other,Low,Cut off,8,0,0,4,0,0,0,0,1,0,0,high,synthetic
+Fire,Critical,Cut off,12,0,4,2,1,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Difficult,2,0,0,0,0,0,0,0,0,1,0,medium,synthetic
+Other,Critical,Difficult,20,0,3,6,11,0,0,0,0,0,1,critical,synthetic
+Flood,Critical,Cut off,6,0,3,0,1,1,0,0,1,0,0,critical,synthetic
+Other,Moderate,Cut off,20,0,2,1,17,1,0,0,0,0,1,high,synthetic
+Fire,Low,Difficult,4,0,2,0,1,0,0,0,1,0,0,medium,synthetic
+Storm,High,Accessible,8,4,3,0,2,0,0,0,0,0,1,critical,synthetic
+Other,High,Cut off,20,0,1,1,4,0,0,1,0,0,0,high,synthetic
+Storm,Moderate,Cut off,2,0,1,0,0,1,0,0,0,0,1,high,synthetic
+Storm,High,Accessible,20,8,10,5,3,0,0,1,0,0,0,critical,synthetic
+Fire,Critical,Cut off,8,0,2,3,3,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Difficult,5,0,0,1,4,1,0,0,0,0,1,high,synthetic
+Other,Low,Cut off,3,0,0,0,0,0,1,1,1,0,0,high,synthetic
+Storm,Moderate,Accessible,20,0,0,4,8,0,1,1,0,0,1,high,synthetic
+Landslide,High,Cut off,20,0,6,1,0,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,12,0,1,4,6,0,0,0,0,0,1,critical,synthetic
+Landslide,Moderate,Cut off,1,0,0,0,0,1,0,0,0,0,1,high,synthetic
+Storm,High,Cut off,6,0,3,0,1,0,0,1,1,0,0,high,synthetic
+Fire,Moderate,Cut off,2,2,1,0,1,0,0,0,0,0,1,critical,synthetic
+Storm,Critical,Unknown,4,0,1,1,0,1,0,0,0,0,1,critical,synthetic
+Storm,Critical,Cut off,50,0,12,8,8,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,4,0,1,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Moderate,Difficult,5,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Accessible,12,0,4,0,8,0,0,0,0,1,0,medium,synthetic
+Storm,Low,Cut off,8,0,2,0,1,1,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,3,0,1,0,0,0,0,0,0,0,1,low,synthetic
+Storm,Critical,Difficult,5,0,1,1,3,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Difficult,4,0,2,1,0,0,0,0,0,1,1,medium,synthetic
+Flood,Critical,Unknown,3,0,1,1,1,1,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Unknown,12,0,1,4,4,0,0,0,0,0,1,medium,synthetic
+Storm,Low,Difficult,20,0,9,1,10,0,0,0,0,0,1,medium,synthetic
+Landslide,Low,Cut off,12,12,2,3,1,0,0,0,0,0,1,critical,synthetic
+Fire,Critical,Cut off,50,0,3,4,38,0,0,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,4,0,1,1,2,0,0,0,1,1,0,critical,synthetic
+Flood,Critical,Difficult,8,1,2,0,3,0,0,0,0,0,1,critical,synthetic
+Storm,High,Cut off,4,0,0,0,2,0,0,1,0,0,1,high,synthetic
+Fire,Low,Cut off,3,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Other,High,Difficult,12,0,5,2,0,0,0,0,0,0,1,high,synthetic
+Storm,Critical,Unknown,3,0,0,1,1,1,0,0,1,0,0,critical,synthetic
+Landslide,Moderate,Accessible,1,1,0,0,0,0,0,0,0,0,1,critical,synthetic
+Storm,High,Unknown,50,0,20,3,21,0,0,1,1,0,0,high,synthetic
+Storm,Low,Unknown,4,0,0,2,0,1,0,1,1,0,0,high,synthetic
+Storm,Low,Unknown,20,0,2,0,1,0,0,0,0,0,1,medium,synthetic
+Other,Critical,Accessible,12,0,6,3,1,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Accessible,2,0,0,1,1,0,0,0,1,0,0,medium,synthetic
+Other,Low,Difficult,6,0,3,1,2,1,1,0,0,0,0,high,synthetic
+Storm,Critical,Cut off,50,22,10,9,0,0,0,0,0,0,1,critical,synthetic
+Storm,High,Cut off,6,0,0,1,0,0,0,0,0,0,1,high,synthetic
+Storm,Low,Unknown,6,0,1,1,1,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Difficult,12,0,3,2,1,1,0,1,0,0,0,high,synthetic
+Other,Low,Unknown,12,0,4,3,5,0,0,0,0,0,1,medium,synthetic
+Flood,Critical,Cut off,8,0,3,1,4,0,0,0,1,0,0,critical,synthetic
+Landslide,Critical,Cut off,6,0,0,1,5,0,0,1,1,0,1,critical,synthetic
+Storm,High,Difficult,1,0,0,0,1,0,0,0,0,0,1,high,synthetic
+Fire,High,Cut off,2,0,1,0,1,0,1,0,0,0,0,high,synthetic
+Other,Critical,Unknown,50,0,2,0,5,0,0,0,0,0,1,critical,synthetic
+Fire,Moderate,Cut off,50,0,14,18,1,0,0,0,0,0,1,high,synthetic
+Other,High,Unknown,20,0,9,4,0,0,0,0,0,1,0,high,synthetic
+Fire,Critical,Difficult,4,2,0,0,1,0,0,0,0,1,0,critical,synthetic
+Other,Moderate,Unknown,4,0,2,1,0,0,0,0,0,0,1,medium,synthetic
+Fire,High,Accessible,12,0,3,3,4,0,0,1,0,0,0,high,synthetic
+Fire,Critical,Difficult,5,0,1,1,0,0,0,0,0,1,0,critical,synthetic
+Landslide,High,Unknown,8,0,3,0,4,0,0,0,0,1,0,high,synthetic
+Storm,High,Cut off,12,0,5,0,3,0,0,0,0,0,1,high,synthetic
+Fire,Moderate,Difficult,8,3,3,1,3,0,0,1,0,0,0,critical,synthetic
+Landslide,Low,Unknown,50,0,12,12,17,0,1,0,1,0,0,medium,synthetic
+Other,Critical,Accessible,3,0,1,1,0,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Difficult,2,0,0,1,0,1,0,0,0,0,1,high,synthetic
+Storm,Critical,Cut off,6,0,3,1,0,1,0,1,0,0,0,critical,synthetic
+Storm,High,Difficult,12,0,5,3,3,0,1,1,0,0,0,high,synthetic
+Fire,Low,Unknown,4,0,1,1,0,0,0,0,0,1,0,low,synthetic
+Flood,Low,Difficult,1,0,0,0,0,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Accessible,6,0,0,0,5,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Accessible,12,0,5,0,1,1,1,0,0,0,1,high,synthetic
+Storm,Moderate,Accessible,12,0,0,0,8,0,0,0,0,0,1,medium,synthetic
+Storm,Moderate,Cut off,8,3,2,0,2,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Cut off,20,0,3,0,11,1,1,1,0,1,0,high,synthetic
+Other,Critical,Difficult,3,0,0,1,0,0,1,0,0,0,1,critical,synthetic
+Fire,Critical,Difficult,4,0,0,2,0,1,0,0,0,1,0,critical,synthetic
+Storm,Low,Cut off,2,0,1,0,1,0,0,1,0,1,1,high,synthetic
+Flood,Moderate,Cut off,4,0,1,1,0,1,0,0,0,0,1,high,synthetic
+Flood,Critical,Unknown,8,0,4,1,0,0,0,1,0,0,0,critical,synthetic
+Fire,High,Accessible,50,0,6,5,14,0,0,1,0,0,0,high,synthetic
+Flood,Critical,Difficult,50,0,22,5,1,0,0,0,0,0,1,critical,synthetic
+Landslide,High,Cut off,3,0,1,0,1,0,0,0,0,1,1,high,synthetic
+Storm,Low,Difficult,2,1,0,1,0,0,0,0,0,0,1,critical,synthetic
+Storm,High,Accessible,1,0,0,0,0,1,0,0,1,0,0,high,synthetic
+Fire,Low,Cut off,12,12,3,0,4,0,1,0,0,0,1,critical,synthetic
+Other,Critical,Unknown,4,0,0,2,2,0,0,0,0,0,1,critical,synthetic
+Other,Moderate,Unknown,2,0,1,0,0,0,0,0,0,0,1,medium,synthetic
+Fire,Moderate,Unknown,50,0,24,8,6,0,0,0,1,0,0,medium,synthetic
+Storm,High,Difficult,5,0,0,1,2,0,0,0,1,0,0,high,synthetic
+Other,High,Cut off,8,0,2,0,0,0,0,0,1,0,0,high,synthetic
+Flood,Moderate,Cut off,2,0,0,1,0,1,0,0,1,1,0,high,synthetic
+Other,Low,Difficult,4,0,1,0,0,0,1,0,1,0,1,medium,synthetic
+Storm,Critical,Cut off,8,0,1,0,7,0,1,0,0,0,0,critical,synthetic
+Landslide,Critical,Difficult,2,0,0,1,1,0,0,0,0,0,1,critical,synthetic
+Storm,Low,Unknown,5,0,2,0,0,0,0,0,0,0,1,low,synthetic
+Flood,Critical,Cut off,6,0,0,1,3,0,0,0,0,0,1,critical,synthetic
+Storm,High,Accessible,50,0,21,10,11,0,0,0,1,0,0,high,synthetic
+Landslide,High,Cut off,2,0,0,0,0,1,0,1,1,0,0,high,synthetic
+Fire,Low,Accessible,4,0,0,1,1,0,0,0,0,0,1,low,synthetic
+Fire,High,Difficult,12,0,2,1,2,1,0,0,0,0,1,high,synthetic
+Other,Moderate,Cut off,2,0,0,0,2,0,0,0,0,0,1,high,synthetic
+Flood,Critical,Cut off,3,0,0,0,2,0,1,0,0,0,0,critical,synthetic
+Flood,High,Difficult,12,0,2,5,5,0,0,0,0,0,1,high,synthetic
+Storm,High,Accessible,3,0,1,0,2,0,1,0,0,1,0,high,synthetic
+Other,High,Unknown,12,0,1,0,3,0,0,0,0,0,1,high,synthetic

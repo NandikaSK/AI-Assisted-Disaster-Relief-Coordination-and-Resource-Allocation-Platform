@@ -1,0 +1,81 @@
+{
+  "model_id": "rf-synthetic-v1",
+  "provenance": "synthetic",
+  "seed": 42,
+  "sklearn_version": "1.10.0",
+  "train_rows": 1770,
+  "test_rows": 590,
+  "dataset_sha256": "0e5fe6e971d7feb9231c11204b82fe068492d20ec8efce321e5e32b1bf6e3d13",
+  "accuracy": 0.9983050847457627,
+  "classification": {
+    "critical": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 203.0
+    },
+    "high": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 262.0
+    },
+    "medium": {
+      "precision": 0.9913793103448276,
+      "recall": 1.0,
+      "f1-score": 0.9956709956709957,
+      "support": 115.0
+    },
+    "low": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1-score": 0.9473684210526315,
+      "support": 10.0
+    },
+    "accuracy": 0.9983050847457627,
+    "macro avg": {
+      "precision": 0.9978448275862069,
+      "recall": 0.975,
+      "f1-score": 0.9857598541809068,
+      "support": 590.0
+    },
+    "weighted avg": {
+      "precision": 0.9983196960841613,
+      "recall": 0.9983050847457627,
+      "f1-score": 0.998264150360493,
+      "support": 590.0
+    }
+  },
+  "matrix_order": [
+    "critical",
+    "high",
+    "medium",
+    "low"
+  ],
+  "confusion_matrix": [
+    [
+      203,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      262,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      115,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      9
+    ]
+  ]
+}

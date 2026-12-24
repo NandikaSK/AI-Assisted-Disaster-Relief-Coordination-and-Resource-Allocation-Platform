@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Emergency requests | ReliefCoord{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <h1>{{ 'Emergency review queue' if current_user.role in ('authority','admin') else 'My emergency requests' }}</h1>
+  <a class="btn btn-primary" href="{{ url_for('requests.new') }}">Report an emergency</a>
+</div>
+{% if page.items %}
+<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Request ID</th><th>District</th><th>Disaster</th><th>Status</th><th>Received (UTC)</th></tr></thead>
+  <tbody>{% for report in page.items %}
+  <tr><td><a href="{{ url_for('requests.detail', code=report.request_code) }}">{{ report.request_code }}</a></td>
+    <td>{{ report.district }}</td><td>{{ report.disaster_type }}</td>
+    <td>{{ report.status|replace('_',' ')|title }}</td><td>{{ report.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+<nav aria-label="Requests pages">
+{% if page.has_prev %}<a href="{{ url_for('requests.index', page=page.prev_num) }}">Previous</a>{% endif %}
+Page {{ page.page }} of {{ page.pages }}
+{% if page.has_next %}<a href="{{ url_for('requests.index', page=page.next_num) }}">Next</a>{% endif %}
+</nav>
+{% else %}<p>No emergency requests to display.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Disaster Relief Coordination Platform{% endblock %}
+
+{% block content %}
+<section class="p-4 p-md-5 mb-4 bg-white border rounded-3 shadow-sm">
+  <p class="text-uppercase text-primary fw-semibold mb-2">System foundation</p>
+  <h1 class="display-6 fw-bold">Disaster Relief Coordination Platform</h1>
+  <p class="lead mb-0">
+    A secure platform foundation for coordinated disaster response. Emergency coordination features are introduced phase by phase.
+  </p>
+  <div class="mt-4 d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create an account</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Sign in</a>
+  </div>
+</section>
+
+<section class="row g-3" aria-label="Platform capabilities under development">
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Emergency reporting</h2><p class="mb-0">Validated requests and lifecycle tracking.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Human-led AI support</h2><p class="mb-0">Recommendations remain subject to authority approval.</p></div></div></div>
+  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Coordinated response</h2><p class="mb-0">Volunteer, resource, and location support will follow.</p></div></div></div>
+</section>
+{% endblock %}

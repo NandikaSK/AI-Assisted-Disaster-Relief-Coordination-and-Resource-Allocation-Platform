@@ -1,0 +1,15 @@
+:root {
+  --relief-primary: #0b4f6c;
+}
+
+.bg-primary {
+  background-color: var(--relief-primary) !important;
+}
+
+.text-primary {
+  color: var(--relief-primary) !important;
+}
+
+.card {
+  border-radius: 0.75rem;
+}
