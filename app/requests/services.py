@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from app.extensions import db
 from app.ml.priority_service import recommend
+from app.ml.duplicate_service import flag_new_submission
 from app.models import EmergencyRequest, RequestStatusHistory, Role
 from .forms import NEEDS
 from .images import save_photo
@@ -41,6 +42,7 @@ def submit(form, user):
     try:
         report.image_filename = path.name if path else None
         db.session.add(report)
+        flag_new_submission(report)
         db.session.commit()
     except Exception:
         db.session.rollback()

@@ -26,3 +26,10 @@
 - Train offline on reproducible synthetic cases. Persist source identifiers for the development forest and fallback policy.
 - Capture location accessibility directly at intake, defaulting to Unknown. Existing reports receive no retrospective prediction.
 - Keep the recommendation immutable during review. Only authorities and admins set the final priority. Record every approval and correction independently of request lifecycle history.
+
+## Phase 5
+
+- Reuse the existing duplicate_flags table. Store one pending record per qualifying pair with a combined score, detector version, cosine similarity, elapsed hours, distance if known, and contact and landmark match indicators. Each pair accepts one authority decision. A conditional update prevents a stale review from overwriting that decision.
+- Compare new submissions with active reports from the preceding 72 hours. Normalize Unicode, case and punctuation, then compute cosine similarity with character TF-IDF n-grams of lengths 3–5. This preserves Malayalam vowel marks and tolerates small spelling edits. The vectorizer fits the current comparison set, so scores across submissions can differ.
+- Require text similarity of at least 0.40 and combined score of at least 0.61. The score weights text 65%, proximity 20%, recency 10%, and matching contact 5%. Distance and time contributions decrease linearly to zero at 3 km and 72 hours. When coordinates are missing, an exact normalized landmark in the same district supplies the proximity contribution. A matching contact can also allow comparison without a known distance. The thresholds are prototype assumptions pending labelled evaluation.
+- Keep intake and flags in one transaction. SQLite serializes writers. The PostgreSQL path serializes concurrent intake scans with a transaction-scoped advisory lock under default READ COMMITTED isolation. Live PostgreSQL verification is pending. If the NLP dependency cannot be imported, intake continues and a screening error is logged.

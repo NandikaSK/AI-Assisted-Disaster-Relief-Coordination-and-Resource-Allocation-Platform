@@ -7,6 +7,7 @@ from PIL import Image
 
 from app.extensions import db
 from app.models import EmergencyRequest, User
+from app.models import DuplicateFlag
 
 
 @pytest.fixture
@@ -164,3 +165,64 @@ def test_priority_fallback_preserves_submission(mode, client, app, sign_in, tmp_
         report = db.session.scalar(db.select(EmergencyRequest))
         assert report.priority_source == "rules-v1" and report.recommended_priority == "critical"
         assert report.final_priority is None and report.accessibility == "Unknown"
+
+
+@pytest.mark.parametrize(("role", "decision"), [("authority", "confirmed"), ("admin", "dismissed")])
+def test_duplicate_review_round_trip(client, app, sign_in, role, decision):
+    queue = "/authority/duplicates/"
+    assert client.get(queue).status_code == 302
+    sign_in("affected_person")
+    first = client.post("/requests/new", data=payload(description="Water entering homes by east school")).location
+    sign_in("volunteer", 2)
+    second = client.post("/requests/new", data=payload(description="Water entering homes by east school!",
+                         affected_person_name="Another household", contact_number="9123456789")).location
+    unrelated = client.post("/requests/new", data=payload(description="Bridge collapse blocks trucks")).location
+    with app.app_context():
+        [flag] = db.session.scalars(db.select(DuplicateFlag)).all()
+        assert flag.status == "pending"
+        assert flag.request.request_code in second and flag.possible_duplicate.request_code in first
+        action = queue + f"{flag.id}/review"
+    assert client.get(queue).status_code == 403
+    assert client.post(action, data={"decision": decision}).status_code == 403
+    assert client.get(first).status_code == 404
+    sign_in(role, 3)
+    assert b"Review possible duplicates" in client.get("/dashboard/authority").data
+    pending = client.get(queue)
+    assert first.encode() in pending.data and second.encode() in pending.data
+    assert unrelated.encode() not in pending.data and b"Text similarity" in pending.data
+    assert pending.cache_control.no_store
+    assert client.post(action, data={"decision": "completed"}).status_code == 400
+    app.config["WTF_CSRF_ENABLED"] = True
+    assert client.post(action, data={"decision": decision}).status_code == 400
+    app.config["WTF_CSRF_ENABLED"] = False
+    reviewed = client.post(action, data={"decision": decision, "note": "Compared household details"},
+                           follow_redirects=True)
+    assert reviewed.status_code == 200 and b"Compared household details" in reviewed.data
+    assert b"No pending matches" in client.get(queue).data
+    assert client.post(action, data={"decision": "dismissed"}).status_code == 409
+    with app.app_context():
+        [flag] = db.session.scalars(db.select(DuplicateFlag)).all()
+        assert flag.status == decision and flag.reviewed_at and flag.reviewed_by.role == role
+        reports = db.session.scalars(db.select(EmergencyRequest)).all()
+        assert len(reports) == 3
+        assert all(r.status == "submitted" and len(r.status_history) == 1 for r in reports)
+        assert all(r.recommended_priority and r.final_priority is None for r in reports)
+
+
+def test_closed_or_old_requests_excluded_at_intake(client, app, sign_in):
+    from datetime import timedelta
+
+    sign_in("affected_person")
+    for exclusion in ("completed", "rejected", "old"):
+        url = client.post("/requests/new", data=payload()).location
+        with app.app_context():
+            report = db.session.scalar(db.select(EmergencyRequest).where(
+                EmergencyRequest.request_code == url.rsplit("/", 1)[1]))
+            if exclusion == "old":
+                report.submitted_at -= timedelta(days=4)
+            else:
+                report.status = exclusion
+            db.session.commit()
+    assert client.post("/requests/new", data=payload()).status_code == 302
+    with app.app_context():
+        assert db.session.scalar(db.select(DuplicateFlag)) is None

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Duplicate review | ReliefCoord{% endblock %}
+{% block content %}
+<h1>Review possible duplicates</h1>
+<p>Confirm only if both reports describe the same assistance need. Nearby households may need help independently.</p>
+<nav class="nav nav-pills mb-3" aria-label="Review status">
+{% for tab in states %}
+  <a class="nav-link {{ 'active' if state == tab }}" href="{{ url_for('duplicates.queue', status=tab) }}">{{ tab|title }}</a>
+{% endfor %}
+</nav>
+{% for flag in page.items %}
+<article class="card p-3 mb-3">
+  <h2 class="h5">Match score {{ '%.2f'|format(flag.similarity_score) }} / 1</h2>
+  {% set evidence = flag.similarity_reasons %}
+  {% if evidence is mapping and evidence.version == 1 %}
+  <p>Text similarity {{ '%.2f'|format(evidence.text_similarity) }} ·
+    {% if evidence.distance_km is not none %}{{ evidence.distance_km }} km apart{% else %}Distance unknown{% endif %} ·
+    {{ evidence.hours_apart }} hours apart · Contact {{ 'matches' if evidence.same_contact else 'differs' }} ·
+    District and landmark {{ 'match' if evidence.same_landmark else 'differ' }}</p>
+  {% endif %}
+  <div class="row">
+  {% for report in (flag.request, flag.possible_duplicate) %}
+    <section class="col-md-6 text-break">
+      <h3 class="h6">{{ 'New report' if loop.first else 'Earlier report' }}</h3>
+      <a href="{{ url_for('requests.detail', code=report.request_code) }}">{{ report.request_code }}</a>
+      <p>{{ report.affected_person_name }} · {{ report.district }} · {{ report.location_description }}<br>
+         {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+      <p>{{ report.description }}</p><p>Assistance: {{ report.required_assistance }}</p>
+    </section>
+  {% endfor %}
+  </div>
+  {% if state == 'pending' %}
+  <form method="post" action="{{ url_for('duplicates.review', flag_id=flag.id) }}">
+    {{ form.hidden_tag() }}
+    <label class="form-label" for="note-{{ flag.id }}">Review note (optional)</label>
+    {{ form.note(id='note-' ~ flag.id, class_='form-control mb-2', rows=2) }}
+    <button name="decision" value="confirmed" class="btn btn-primary">Confirm duplicate</button>
+    <button name="decision" value="dismissed" class="btn btn-outline-secondary">Dismiss match</button>
+  </form>
+  {% else %}
+    <p>{{ state|title }} by {{ flag.reviewed_by.full_name }} · {{ flag.reviewed_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+    {% if flag.review_note %}<p>{{ flag.review_note }}</p>{% endif %}
+  {% endif %}
+</article>
+{% else %}<p>No {{ state }} matches.</p>{% endfor %}
+{% if page.has_prev %}<a href="{{ url_for('duplicates.queue', status=state, page=page.prev_num) }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="{{ url_for('duplicates.queue', status=state, page=page.next_num) }}">Next</a>{% endif %}
+{% endblock %}

@@ -84,6 +84,14 @@ The [model card](ml_training/README.md) covers the dataset search, feature schem
 
 ## Checks
 
+### Reviewing possible duplicates
+
+Each new emergency request is compared with active reports submitted within 72 hours. An authority or administrator can open **Authority Dashboard → Review possible duplicates** to see flagged pairs. Compare the descriptions, people, locations and assistance needs, then **Confirm duplicate** or **Dismiss match**. Both request IDs remain independently trackable after either decision. Confirmed and dismissed tabs retain the reviewer, time and optional note.
+
+The match score combines TF-IDF text similarity with location, time and contact evidence. Where both reports have coordinates, the prototype considers pairs within 3 km. Where distance is unknown, it requires a matching contact or a matching landmark within the same district. The score is a heuristic for review. Independently reported needs can have similar wording, and paraphrases or translations can be missed. See the Phase 5 entry in [the decision log](docs/decision-log.md).
+
+### Verification commands
+
 ```powershell
 python -m compileall app run.py wsgi.py
 python -m pytest
@@ -92,6 +100,6 @@ python -m pytest
 ## Planned phases
 
 - Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phase 5 onward: duplicate detection, volunteer matching, resources, mapping, analytics, notifications, offline synchronization, and deployment verification.
+- Phase 6 onward: volunteer matching, resources, mapping, analytics, notifications, offline synchronization, and deployment verification.
 
 See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.

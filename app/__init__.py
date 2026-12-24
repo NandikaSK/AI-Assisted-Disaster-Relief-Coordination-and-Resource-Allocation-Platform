@@ -51,11 +51,13 @@ def _register_blueprints(app: Flask) -> None:
     from app.dashboard.routes import dashboard_bp
     from app.routes.main import main_bp
     from app.requests.routes import bp as requests_bp
+    from app.requests.duplicates import bp as duplicates_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(requests_bp)
+    app.register_blueprint(duplicates_bp)
 
     from app.cli import register_commands
 

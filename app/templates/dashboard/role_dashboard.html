@@ -15,6 +15,7 @@
   {% endif %}
 </section>
 {% if recent is defined %}
+<a class="btn btn-outline-primary mt-3" href="{{ url_for('duplicates.queue') }}">Review possible duplicates</a>
 {% from "requests/_priority.html" import recommendation %}
 <section class="mt-4"><h2 class="h4">Recent requests</h2>
 {% if recent %}<div class="table-responsive"><table class="table">
