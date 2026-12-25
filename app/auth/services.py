@@ -5,7 +5,7 @@ from __future__ import annotations
 from sqlalchemy import select
 
 from app.extensions import db
-from app.models.user import User
+from app.models import Role, User, Volunteer
 
 
 def normalize_email(email: str) -> str:
@@ -39,6 +39,8 @@ def register_user(*, full_name: str, email: str, phone: str, password: str, role
         role=role,
     )
     user.set_password(password)
+    if role == Role.VOLUNTEER:
+        user.volunteer_profile = Volunteer()
     db.session.add(user)
     db.session.commit()
     return user

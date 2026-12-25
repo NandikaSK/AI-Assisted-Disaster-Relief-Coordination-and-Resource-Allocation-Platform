@@ -5,14 +5,17 @@ from uuid import uuid4
 from app.extensions import db
 from app.ml.priority_service import recommend
 from app.ml.duplicate_service import flag_new_submission
-from app.models import EmergencyRequest, RequestStatusHistory, Role
+from app.models import EmergencyRequest, RequestStatusHistory, Role, Volunteer, VolunteerAssignment
+from app.volunteers.matching import ACTIVE
+from app.volunteers.services import dispatch_waiting, lock_dispatch, set_request_state
 from .forms import NEEDS
 from .images import save_photo
+from .voice import save_voice
 
 REVIEWERS = (Role.AUTHORITY, Role.ADMIN)
 PARTICIPANTS = (Role.AFFECTED_PERSON, Role.VOLUNTEER, *REVIEWERS)
 NEXT_STATUS = {"submitted": "under_verification", "under_verification": "verified",
-               "verified": "in_progress", "in_progress": "completed"}
+               "verified": "in_progress", "assigned": "in_progress", "in_progress": "completed"}
 INTAKE_FIELDS = ("affected_person_name", "contact_number", "disaster_type", "description",
                  "district", "location_description", "accessibility", "latitude", "longitude", "people_affected",
                  "trapped_count", "children_count", "elderly_count", "other_vulnerable_count",
@@ -22,8 +25,12 @@ INTAKE_FIELDS = ("affected_person_name", "contact_number", "disaster_type", "des
 def visible_requests(user):
     query = db.select(EmergencyRequest)
     if not user.has_role(*REVIEWERS):
-        query = query.where(db.or_(EmergencyRequest.submitted_by_id == user.id,
-                                   EmergencyRequest.affected_user_id == user.id))
+        permitted = [EmergencyRequest.submitted_by_id == user.id, EmergencyRequest.affected_user_id == user.id]
+        if user.has_role(Role.VOLUNTEER):
+            permitted.append(db.select(VolunteerAssignment.id).join(Volunteer).where(
+                VolunteerAssignment.request_id == EmergencyRequest.id, Volunteer.user_id == user.id,
+                VolunteerAssignment.status.in_(ACTIVE)).exists())
+        query = query.where(db.or_(*permitted))
     return query
 
 
@@ -39,15 +46,22 @@ def submit(form, user):
     report.status_history.append(RequestStatusHistory(new_status="submitted", changed_by_id=user.id))
     report.recommended_priority, report.priority_source = recommend(report)
     path = save_photo(form.image.data)
+    voice = None
     try:
+        voice = save_voice(form.voice.data)
+        report.voice_filename = voice.name if voice else None
         report.image_filename = path.name if path else None
+        lock_dispatch()
         db.session.add(report)
         flag_new_submission(report)
+        dispatch_waiting(report)
         db.session.commit()
     except Exception:
         db.session.rollback()
         if path:
             path.unlink(missing_ok=True)
+        if voice:
+            voice.unlink(missing_ok=True)
         raise
     return report
 
@@ -55,14 +69,26 @@ def submit(form, user):
 def advance(report, target, note, actor):
     """Compare and update the current status so concurrent reviews cannot both win."""
     previous = report.status
+    lock_dispatch()
     if NEXT_STATUS.get(previous) != target:
         return False
-    updated = db.session.execute(db.update(EmergencyRequest).where(
-        EmergencyRequest.id == report.id, EmergencyRequest.status == previous).values(status=target))
+    statement = db.update(EmergencyRequest).where(EmergencyRequest.id == report.id,
+                                                  EmergencyRequest.status == previous,
+                                                  EmergencyRequest.duplicate_of_id.is_(None))
+    if target == "completed":
+        statement = statement.where(~db.select(VolunteerAssignment.id).where(
+            VolunteerAssignment.request_id == report.id, VolunteerAssignment.status.in_(ACTIVE)).exists())
+    updated = db.session.execute(statement.values(status=target))
     if updated.rowcount != 1:
         db.session.rollback()
         return False
     db.session.add(RequestStatusHistory(request_id=report.id, previous_status=previous,
                                         new_status=target, note=note, changed_by_id=actor.id))
+    if target == "verified":
+        assignments = {item.status for item in report.volunteer_assignments}
+        if assignments & {"in_progress", "completed"}:
+            set_request_state(report, "in_progress", actor, "Volunteer work already started")
+        elif assignments.intersection(ACTIVE):
+            set_request_state(report, "assigned", actor, "Volunteer already dispatched")
     db.session.commit()
     return True

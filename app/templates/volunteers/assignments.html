@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "volunteers/_events.html" import history %}
+{% block title %}My assignments | ReliefCoord{% endblock %}
+{% block content %}
+<h1>My assignments</h1>
+{% for item in page.items %}
+<article class="card p-3 mb-3"><h2 class="h5">{{ item.request.disaster_type }} · {{ item.request.district }}</h2>
+<p>Request {{ item.request.request_code }} · {{ 'Automatically assigned' if item.status == 'approved' and not item.approved_by_id else item.status|replace('_',' ')|title }}</p>
+{% if item.status in active %}
+<p><a href="{{ url_for('requests.detail', code=item.request.request_code) }}">View request and contact details</a></p>
+{% endif %}
+{{ history(item) }}
+{% if item.status in actions %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="note-{{ item.id }}">Progress or response note</label>
+  <textarea class="form-control mb-2" id="note-{{ item.id }}" name="note" maxlength="1000" rows="2"></textarea>
+  {% for action in actions[item.status] %}
+  <button class="btn btn-outline-primary" formaction="{{ url_for('volunteers.update', assignment_id=item.id, action=action) }}">{{ {'update':'Save progress note','finish':'Complete assignment'}.get(action, action|title) }}</button>
+  {% endfor %}
+</form>{% endif %}
+</article>{% else %}<p>You have no assignments yet.</p>
+{% if not ready %}<p><a href="{{ url_for('volunteers.profile') }}">Review your volunteer profile</a>.
+Mark yourself available and choose an assistance category that matches one of your skills.</p>
+{% else %}<p>Matching requests appear here automatically when you have a free slot.</p>{% endif %}
+{% endfor %}
+{% if page.has_prev %}<a href="{{ url_for('volunteers.assignments',page=page.prev_num) }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="{{ url_for('volunteers.assignments',page=page.next_num) }}">Next</a>{% endif %}
+{% endblock %}

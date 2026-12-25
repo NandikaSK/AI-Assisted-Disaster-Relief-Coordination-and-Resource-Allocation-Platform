@@ -23,6 +23,8 @@ class EmergencyRequest(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     request_code = db.Column(db.String(32), nullable=False, unique=True, index=True)
     client_request_id = db.Column(db.String(64), unique=True, index=True)
+    voice_filename = db.Column(db.String(48))
+    duplicate_of_id = db.Column(db.ForeignKey("emergency_requests.id"), index=True)
     submitted_by_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
     affected_user_id = db.Column(db.Integer, db.ForeignKey("users.id"), index=True)
     affected_person_name = db.Column(db.String(120), nullable=False)

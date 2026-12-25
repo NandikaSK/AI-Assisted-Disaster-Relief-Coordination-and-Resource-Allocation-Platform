@@ -10,7 +10,10 @@ from wtforms import SelectField, TextAreaField
 from wtforms.validators import Length
 
 from app.extensions import db
-from app.models import DuplicateFlag
+from app.models import DuplicateFlag, EmergencyRequest
+from app.models.assignment import AssignmentEvent
+from app.volunteers.matching import ACTIVE
+from app.volunteers.services import dispatch_waiting, lock_dispatch
 from app.models.emergency_request import DUPLICATE_FLAG_STATUSES
 from app.services.permissions import roles_required
 from .services import REVIEWERS
@@ -45,7 +48,8 @@ def review(flag_id):
     form = DecisionForm()
     if not form.validate_on_submit():
         abort(400, "Choose a review decision and limit the note to 1000 characters.")
-    db.get_or_404(DuplicateFlag, flag_id)
+    lock_dispatch()
+    flag = db.get_or_404(DuplicateFlag, flag_id)
     result = db.session.execute(db.update(DuplicateFlag).where(
         DuplicateFlag.id == flag_id, DuplicateFlag.status == "pending"
     ).values(status=form.decision.data, reviewed_by_id=current_user.id,
@@ -53,6 +57,25 @@ def review(flag_id):
     if result.rowcount != 1:
         db.session.rollback()
         abort(409, "This pair has already been reviewed.")
+    if form.decision.data == "confirmed":
+        newer, earlier = flag.request, flag.possible_duplicate
+        if newer.duplicate_of_id or earlier.duplicate_of_id:
+            abort(409, "This pair contains an archived request.")
+        newer.duplicate_of_id = earlier.id
+        # Flatten existing links when an earlier survivor is itself confirmed as a duplicate.
+        db.session.execute(db.update(EmergencyRequest).where(EmergencyRequest.duplicate_of_id == newer.id)
+                           .values(duplicate_of_id=earlier.id))
+        for item in newer.volunteer_assignments:
+            if item.status in ACTIVE:
+                item.status = "cancelled"
+                item.events.append(AssignmentEvent(actor_id=current_user.id, status="cancelled",
+                                                   note="Request archived after duplicate review"))
+        db.session.execute(db.update(DuplicateFlag).where(DuplicateFlag.status == "pending",
+            db.or_(DuplicateFlag.request_id == newer.id, DuplicateFlag.possible_duplicate_id == newer.id))
+            .values(status="dismissed", reviewed_by_id=current_user.id, reviewed_at=datetime.now(timezone.utc),
+                    review_note="Closed because a report in this pair was archived."))
+        dispatch_waiting(earlier)
+        dispatch_waiting()
     db.session.commit()
-    flash("Duplicate review saved. Both requests keep their current status.", "success")
+    flash("Newer report archived." if form.decision.data == "confirmed" else "Match dismissed.", "success")
     return redirect(url_for("duplicates.queue", status=form.decision.data))

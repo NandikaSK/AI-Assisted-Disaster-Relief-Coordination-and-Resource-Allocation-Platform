@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import secrets
+import math
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -52,6 +53,11 @@ class BaseConfig:
     UPLOAD_FOLDER = _resolve_path(os.getenv("UPLOAD_FOLDER", "instance/uploads"))
     MODEL_PATH = _resolve_path(os.getenv("MODEL_PATH", "models_artifacts/priority_model.joblib"))
     PRIORITY_MODEL_ENABLED = os.getenv("PRIORITY_MODEL_ENABLED", "false").lower() == "true"
+    MATCH_WEIGHTS = {key: float(os.getenv(f"MATCH_WEIGHT_{key.upper()}", default))
+                     for key, default in dict(distance=30, skills=30, availability=20,
+                                              equipment=10, workload=10).items()}
+    if min(MATCH_WEIGHTS.values()) < 0 or not math.isclose(sum(MATCH_WEIGHTS.values()), 100):
+        raise ValueError("Volunteer matching weights must be nonnegative and total 100.")
 
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"

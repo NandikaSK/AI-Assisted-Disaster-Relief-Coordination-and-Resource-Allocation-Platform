@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Review possible duplicates</h1>
 <p>Confirm only if both reports describe the same assistance need. Nearby households may need help independently.</p>
+<p>Confirming keeps the earlier report in the queue, archives the newer report and cancels its active assignments.</p>
 <nav class="nav nav-pills mb-3" aria-label="Review status">
 {% for tab in states %}
   <a class="nav-link {{ 'active' if state == tab }}" href="{{ url_for('duplicates.queue', status=tab) }}">{{ tab|title }}</a>

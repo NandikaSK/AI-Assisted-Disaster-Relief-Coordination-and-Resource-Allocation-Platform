@@ -38,7 +38,7 @@ class RequestForm(FlaskForm):
     contact_number = StringField("Contact number", validators=[
         DataRequired(), Regexp(r"^\+?[0-9]{7,15}\Z", message="Use 7–15 digits, optionally starting with +.")])
     disaster_type = SelectField("Disaster type", choices=["Flood", "Landslide", "Storm", "Fire", "Other"])
-    description = short_text("Describe the emergency", 4000, TextAreaField)
+    description = TextAreaField("Describe the emergency (or record a message)", validators=[Length(max=4000)])
     district = SelectField("District", choices=["", *DISTRICTS], validators=[DataRequired()])
     location_description = short_text("Place and nearest landmark", 255)
     accessibility = SelectField("Access to this location", choices=list(ACCESS), default="Unknown")
@@ -52,17 +52,22 @@ class RequestForm(FlaskForm):
     has_medical_emergency = BooleanField("Medical emergency")
     reported_severity = SelectField("Reported severity", choices=["", "Low", "Moderate", "High", "Critical"],
                                     validators=[DataRequired()])
-    required_assistance = short_text("Assistance details", 2000, TextAreaField)
+    required_assistance = TextAreaField("Assistance details (or include in your recording)", validators=[Length(max=2000)])
     food = count(NEEDS["food"])
     water = count(NEEDS["water"])
     medical = count(NEEDS["medical"])
     shelter = count(NEEDS["shelter"])
     rescue = count(NEEDS["rescue"])
     image = FileField("Optional photo (JPEG or PNG)")
+    voice = FileField("Voice message (PCM WAV, up to 60 seconds)", render_kw={"accept": ".wav,audio/wav"})
 
     def validate(self, extra_validators=None):
         if not super().validate(extra_validators):
             return False
+        for field in (self.description, self.required_assistance):
+            field.data = (field.data or "").strip()
+            if not field.data and not self.voice.data:
+                field.errors.append("Enter details here or attach a voice message.")
         if (self.latitude.data is None) != (self.longitude.data is None):
             self.latitude.errors.append("Supply both coordinates or leave both blank.")
         if self.trapped_count.data > self.people_affected.data:

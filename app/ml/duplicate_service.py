@@ -1,7 +1,6 @@
 """Score pairs for human review. Scores express similarity, not probability."""
 
 from datetime import timedelta, timezone
-from math import asin, cos, radians, sin, sqrt
 import unicodedata
 
 from sqlalchemy import text
@@ -9,6 +8,7 @@ from flask import current_app
 
 from app.extensions import db
 from app.models import DuplicateFlag, EmergencyRequest
+from app.services.geo import distance_km
 
 WINDOW_HOURS = 72
 RADIUS_KM = 3
@@ -21,15 +21,6 @@ def clean(value):
     normalized = unicodedata.normalize("NFKC", value or "").casefold()
     parts = (c if unicodedata.category(c)[0] in "LMN" else " " for c in normalized)
     return " ".join("".join(parts).split())
-
-
-def distance_km(left, right):
-    coords = (left.latitude, left.longitude, right.latitude, right.longitude)
-    if any(coord is None for coord in coords):
-        return None
-    lat1, lon1, lat2, lon2 = (radians(float(coord)) for coord in coords)
-    h = sin((lat2 - lat1) / 2)**2 + cos(lat1) * cos(lat2) * sin((lon2 - lon1) / 2)**2
-    return 6371.0 * 2 * asin(sqrt(min(1.0, h)))
 
 
 def utc(stamp):
@@ -91,6 +82,7 @@ def flag_new_submission(report):
     cutoff = report.submitted_at - timedelta(hours=WINDOW_HOURS)
     candidates = db.session.scalars(db.select(EmergencyRequest).where(
         EmergencyRequest.id != report.id,
+        EmergencyRequest.duplicate_of_id.is_(None),
         EmergencyRequest.status.not_in(("completed", "rejected")),
         EmergencyRequest.submitted_at >= cutoff,
     )).all()

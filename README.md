@@ -4,7 +4,7 @@ A final-year engineering project for coordinating emergency reporting, relief op
 
 ## Current implementation status
 
-The platform supports account registration, role dashboards, emergency reporting, private request tracking, and authority review. Local verification uses SQLite. Live PostgreSQL verification is outstanding.
+The platform supports account registration, emergency reporting and tracking, priority and duplicate review, volunteer profiles, matching, and assignments. Local verification uses SQLite. Live PostgreSQL verification is outstanding.
 
 ## Prerequisites
 
@@ -82,15 +82,21 @@ On the authority dashboard, open a recent request, choose a final priority and s
 
 The [model card](ml_training/README.md) covers the dataset search, feature schema, fallback rules, and limits of the synthetic evaluation.
 
-## Checks
-
-### Reviewing possible duplicates
+## Reviewing possible duplicates
 
 Each new emergency request is compared with active reports submitted within 72 hours. An authority or administrator can open **Authority Dashboard → Review possible duplicates** to see flagged pairs. Compare the descriptions, people, locations and assistance needs, then **Confirm duplicate** or **Dismiss match**. Both request IDs remain independently trackable after either decision. Confirmed and dismissed tabs retain the reviewer, time and optional note.
 
 The match score combines TF-IDF text similarity with location, time and contact evidence. Where both reports have coordinates, the prototype considers pairs within 3 km. Where distance is unknown, it requires a matching contact or a matching landmark within the same district. The score is a heuristic for review. Independently reported needs can have similar wording, and paraphrases or translations can be missed. See the Phase 5 entry in [the decision log](docs/decision-log.md).
 
-### Verification commands
+## Volunteer coordination
+
+1. Sign in as a **Volunteer** and open **Volunteer profile & availability**. Select the categories you are willing to support and the skills you have. For example, to receive rescue offers, select both **Rescue** and **Rescue support**. Enter your location, equipment and workload limit, mark yourself available and save the profile.
+2. As an **Authority** or **Admin**, open a verified request and choose **Volunteer matching and assignments**. Review each candidate's score breakdown before choosing **Approve** or **Dismiss**. Approved offers reserve a workload slot immediately.
+3. In **My assignments**, the volunteer can accept or decline an offer, start work, post progress notes and complete the assignment. The authority can cancel active assignments and see their history. Completing a volunteer assignment releases its slot. Closing the emergency request is a separate authority decision.
+
+The default weights are distance 30%, skills 30%, availability 20%, equipment 10%, and workload 10%. To change them, use the five `MATCH_WEIGHT_*` settings in `.env.example`, keeping their sum at 100, then restart the app. Distance uses the Haversine formula. It contributes full points at the request location, falls to zero at 50 km, and contributes zero for unknown coordinates. Eligibility requires an available volunteer with spare capacity and a relevant skill in at least one assistance category they have selected.
+
+## Verification commands
 
 ```powershell
 python -m compileall app run.py wsgi.py
@@ -100,6 +106,6 @@ python -m pytest
 ## Planned phases
 
 - Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phase 6 onward: volunteer matching, resources, mapping, analytics, notifications, offline synchronization, and deployment verification.
+- Phase 7 onward: resources, mapping, analytics, notifications, offline synchronization, and deployment verification.
 
 See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.

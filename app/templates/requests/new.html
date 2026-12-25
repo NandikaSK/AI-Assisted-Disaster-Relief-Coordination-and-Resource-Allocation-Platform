@@ -22,6 +22,14 @@
     {{ fields(('affected_person_name','contact_number','district','location_description','latitude','longitude','accessibility')) }}
   </fieldset>
   <fieldset class="mt-4"><legend>Emergency details</legend>
+    <div class="mb-3" id="voice-message">
+      {{ fields(('voice',)) }}
+      <button type="button" class="btn btn-outline-primary mt-2" id="record-voice" hidden>Record voice message</button>
+      <button type="button" class="btn btn-outline-secondary mt-2" id="stop-voice" hidden>Stop recording</button>
+      <button type="button" class="btn btn-link mt-2" id="clear-voice" hidden>Remove recording</button>
+      <p id="voice-status" role="status">The assigned volunteer and authorities can hear this message. You can record the description and assistance details.</p>
+      <audio id="voice-preview" controls hidden></audio>
+    </div>
     {{ fields(('disaster_type','reported_severity','description','people_affected','trapped_count','children_count','elderly_count','other_vulnerable_count')) }}
     <div class="form-check mt-3">{{ form.has_medical_emergency(class_="form-check-input") }} {{ form.has_medical_emergency.label(class_="form-check-label") }}</div>
   </fieldset>
@@ -31,4 +39,5 @@
   </fieldset>
   <div class="mt-4"><button class="btn btn-primary">Submit request</button></div>
 </form>
+<script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
 {% endblock %}

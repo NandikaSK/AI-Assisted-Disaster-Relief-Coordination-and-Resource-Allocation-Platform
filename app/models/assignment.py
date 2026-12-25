@@ -32,6 +32,7 @@ class VolunteerAssignment(db.Model):
     request = db.relationship("EmergencyRequest", back_populates="volunteer_assignments")
     volunteer = db.relationship("Volunteer", back_populates="assignments")
     approved_by = db.relationship("User", foreign_keys=[approved_by_id])
+    events = db.relationship("AssignmentEvent", order_by="AssignmentEvent.id", cascade="all, delete-orphan")
 
     __table_args__ = (
         db.CheckConstraint("recommendation_score IS NULL OR recommendation_score >= 0", name="ck_assignments_score_nonnegative"),
@@ -39,3 +40,16 @@ class VolunteerAssignment(db.Model):
         db.UniqueConstraint("request_id", "volunteer_id", name="uq_assignment_request_volunteer"),
         db.Index("ix_assignments_volunteer_status", "volunteer_id", "status"),
     )
+
+
+class AssignmentEvent(db.Model):
+    """Record decisions and field updates without overwriting earlier notes."""
+    __tablename__ = "assignment_events"
+    id = db.Column(db.Integer, primary_key=True)
+    assignment_id = db.Column(db.ForeignKey("volunteer_assignments.id", ondelete="CASCADE"),
+                              nullable=False, index=True)
+    actor_id = db.Column(db.ForeignKey("users.id"))
+    status = db.Column(db.String(20), nullable=False)
+    note = db.Column(db.String(1000))
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc))
+    actor = db.relationship("User")

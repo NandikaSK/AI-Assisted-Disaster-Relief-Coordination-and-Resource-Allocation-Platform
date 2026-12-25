@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "volunteers/_events.html" import history %}
+{% block title %}Volunteer matching | ReliefCoord{% endblock %}
+{% block content %}
+<a href="{{ url_for('requests.detail', code=report.request_code) }}">Back to request</a>
+<h1 class="mt-3">Volunteer matching</h1>
+<p>{{ report.disaster_type }} · {{ report.district }} · {{ report.status|replace('_',' ')|title }} · {{ report.request_code }}</p>
+{% if matchable %}
+<h2 class="h4">Ranked volunteers</h2>
+{% for match in matches %}
+<article class="card p-3 mb-3">
+<h3 class="h5">{{ match.volunteer.user.full_name }} · {{ match.score|round(1) }} / 100</h3>
+<p>{{ match.volunteer.district }} · {{ match.volunteer.experience_years }} years of experience · {{ match.volunteer.user.phone }}</p>
+<p>Service skills: {{ match.volunteer.skills|join(', ') }}</p>
+<ul>{% for reason in match.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for decision in ['approve','dismiss'] %}
+<button class="btn btn-outline-primary" formaction="{{ url_for('volunteers.decision',code=report.request_code,volunteer_id=match.volunteer.id,decision=decision) }}">{{ decision|title }}</button>
+{% endfor %}</form>
+</article>{% else %}
+<p>No eligible volunteers available.</p>
+{% if needs %}<p>An available volunteer with a free assignment slot must offer at least one of these category and skill pairs:</p>
+<ul>{% for category, skill in needs.items() %}<li>{{ category|title }} — {{ skill }}</li>{% endfor %}</ul>{% endif %}
+{% endfor %}
+{% else %}
+<p>Volunteer matching is closed for this request.</p>
+{% endif %}
+<h2 class="h4">Assignment decisions</h2>
+{% for item in report.volunteer_assignments %}
+<article class="card p-3 mb-2"><h3 class="h6">{{ item.volunteer.user.full_name }} · {{ 'Automatically assigned' if item.status == 'approved' and not item.approved_by_id else item.status|replace('_',' ')|title }}</h3>
+<p>Service skills: {{ item.volunteer.skills|join(', ') }}</p>
+{{ history(item) }}
+{% if not item.approved_by_id and item.status in active + ('completed',) %}
+<form method="post" action="{{ url_for('volunteers.update',assignment_id=item.id, action='verify') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-primary">Verify assignment</button></form>
+{% elif item.approved_by_id %}<p>Reviewed by {{ item.approved_by.full_name }}</p>{% endif %}
+{% if item.status in active %}
+<form method="post" action="{{ url_for('volunteers.update',assignment_id=item.id, action='cancel') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-secondary">Cancel assignment</button></form>
+{% endif %}</article>{% else %}<p>No decisions recorded.</p>{% endfor %}
+{% endblock %}

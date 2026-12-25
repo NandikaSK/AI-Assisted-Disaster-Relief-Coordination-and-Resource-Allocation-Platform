@@ -1,0 +1,7 @@
+{% macro history(assignment) %}
+<details class="my-2"><summary>Assignment history</summary>
+  <ol>{% for event in assignment.events %}<li>{{ event.status|replace('_',' ')|title }} ·
+  {{ event.actor.full_name if event.actor else 'Automatic dispatch' }} · {{ event.created_at.strftime('%Y-%m-%d %H:%M UTC') }}
+  {% if event.note %}<p>{{ event.note }}</p>{% endif %}</li>{% endfor %}</ol>
+</details>
+{% endmacro %}

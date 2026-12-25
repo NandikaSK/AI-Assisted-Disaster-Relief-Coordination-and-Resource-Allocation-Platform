@@ -62,7 +62,7 @@ def donor():
 @dashboard_bp.get("/authority")
 @roles_required(Role.AUTHORITY, Role.ADMIN)
 def authority():
-    recent = db.session.scalars(db.select(EmergencyRequest).order_by(
+    recent = db.session.scalars(db.select(EmergencyRequest).where(EmergencyRequest.duplicate_of_id.is_(None)).order_by(
         EmergencyRequest.submitted_at.desc(), EmergencyRequest.id.desc()).limit(10)).all()
     response = render_template("dashboard/role_dashboard.html", title="Authority Dashboard",
                                description="Review emergency requests and approve their priority.", recent=recent)

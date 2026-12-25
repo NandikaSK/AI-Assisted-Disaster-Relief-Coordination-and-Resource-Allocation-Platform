@@ -5,13 +5,15 @@
 <article class="card p-4 mt-3">
   <h1>{{ report.disaster_type }} in {{ report.district }}</h1>
   <p class="text-break">Request ID <code>{{ report.request_code }}</code></p>
-  <p><strong>{{ report.status|replace('_',' ')|title }}</strong> · Received {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+  <p><strong>{{ 'Archived duplicate' if report.duplicate_of_id else report.status|replace('_',' ')|title }}</strong> · Received {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
   <h2 class="h5">Person and location</h2>
   <p>{{ report.affected_person_name }} · {{ report.contact_number }}<br>{{ report.location_description }}
   {% if report.latitude is not none %}({{ report.latitude }}, {{ report.longitude }}){% endif %}</p>
   <h2 class="h5">Emergency details</h2>
   <p>Location accessibility: {{ report.accessibility }}</p>
   <p>{{ report.description }}</p>
+  {% if report.voice_filename %}<h3 class="h6">Voice message</h3>
+  <audio controls preload="none" src="{{ url_for('requests.voice', code=report.request_code) }}"></audio>{% endif %}
   <p>Reported severity: {{ report.reported_severity }} · Medical emergency: {{ 'Yes' if report.has_medical_emergency else 'No' }}</p>
   <ul><li>People affected: {{ report.people_affected }}</li>
     <li>People trapped: {{ report.trapped_count if report.trapped_count is not none else ('Yes, count unknown' if report.people_trapped else 'No') }}</li>
@@ -26,7 +28,10 @@
       {% if current_user.role in ('authority','admin') %} · {{ entry.changed_by.full_name }}{% endif %}
       {% if entry.note %}<p>{{ entry.note }}</p>{% endif %}</li>
   {% endfor %}</ol>
-  {% if priority_form %}
+  {% if priority_form and not report.duplicate_of_id %}
+  {% if matchable or report.volunteer_assignments %}
+  <p><a href="{{ url_for('volunteers.matches', code=report.request_code) }}">{{ 'Volunteer matching and assignments' if matchable else 'View assignment history' }}</a></p>
+  {% endif %}
   {% from "requests/_priority.html" import recommendation %}
   <section class="border-top pt-3 mb-4">
     <h2 class="h5">Priority review</h2>
@@ -43,8 +48,9 @@
     {% endfor %}</ul>{% endif %}
   </section>
   {% endif %}
-  {% if review and review.status.choices %}
-  <form method="post" action="{{ url_for('requests.status', code=report.request_code) }}" class="border-top pt-3">
+  {% if review and review.status.choices and not report.duplicate_of_id %}
+  <form id="request-status" method="post" action="{{ url_for('requests.status', code=report.request_code) }}" class="border-top pt-3">
+    <h2 class="h5">Request status</h2>
     {{ review.hidden_tag() }}
     <input type="hidden" name="status" value="{{ review.status.choices[0] }}">
     {{ review.note.label(class_="form-label") }}{{ review.note(class_="form-control", rows=2) }}

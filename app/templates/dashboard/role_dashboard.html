@@ -11,6 +11,10 @@
   <div class="mt-4 d-flex flex-wrap gap-2">
     <a class="btn btn-primary" href="{{ url_for('requests.index') }}">View requests</a>
     <a class="btn btn-outline-primary" href="{{ url_for('requests.new') }}">Report an emergency</a>
+    {% if current_user.role == 'volunteer' %}
+    <a class="btn btn-outline-primary" href="{{ url_for('volunteers.profile') }}">Volunteer profile &amp; availability</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('volunteers.assignments') }}">My assignments</a>
+    {% endif %}
   </div>
   {% endif %}
 </section>

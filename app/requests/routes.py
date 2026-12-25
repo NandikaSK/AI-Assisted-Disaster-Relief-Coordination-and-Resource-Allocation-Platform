@@ -9,8 +9,10 @@ from app.extensions import db
 from app.models import EmergencyRequest
 from app.models.emergency_request import PriorityReview
 from app.services.permissions import roles_required
+from app.volunteers.matching import MATCHABLE
 from .forms import NEEDS, PriorityForm, RequestForm, ReviewForm
 from .images import InvalidPhoto
+from .voice import InvalidVoice
 from .services import NEXT_STATUS, PARTICIPANTS, REVIEWERS, advance, submit, visible_requests
 
 bp = Blueprint("requests", __name__, url_prefix="/requests")
@@ -32,6 +34,8 @@ def find_report(code):
 @roles_required(*PARTICIPANTS)
 def index():
     query = visible_requests(current_user).order_by(EmergencyRequest.submitted_at.desc(), EmergencyRequest.id.desc())
+    if current_user.has_role(*REVIEWERS):
+        query = query.where(EmergencyRequest.duplicate_of_id.is_(None))
     page = db.paginate(query, per_page=25)
     return render_template("requests/index.html", page=page)
 
@@ -48,6 +52,8 @@ def new():
             report = submit(form, current_user)
         except InvalidPhoto as exc:
             form.image.errors.append(str(exc))
+        except InvalidVoice as exc:
+            form.voice.errors.append(str(exc))
         else:
             flash("Your request has been received.", "success")
             return redirect(url_for("requests.detail", code=report.request_code))
@@ -66,6 +72,7 @@ def review_form(report):
 def detail(code):
     report = find_report(code)
     return render_template("requests/detail.html", report=report, needs=NEEDS,
+                           matchable=report.duplicate_of_id is None and report.status in MATCHABLE,
                            priority_form=PriorityForm() if current_user.has_role(*REVIEWERS) else None,
                            review=review_form(report) if current_user.has_role(*REVIEWERS) else None)
 
@@ -74,6 +81,8 @@ def detail(code):
 @roles_required(*REVIEWERS)
 def approve_priority(code):
     report = find_report(code)
+    if report.duplicate_of_id:
+        abort(409, "This duplicate is archived.")
     form = PriorityForm()
     if not form.validate_on_submit():
         abort(400, "Choose a valid priority.")
@@ -95,7 +104,7 @@ def status(code):
     if not form.validate_on_submit():
         abort(400, "Invalid status or update. Reload the request and try again.")
     if not advance(report, form.status.data, form.note.data, current_user):
-        abort(409, "The status changed. Reload the request.")
+        abort(409, "Reload the request and resolve any active volunteer assignments before completion.")
     return redirect(url_for("requests.detail", code=code))
 
 
@@ -107,5 +116,17 @@ def photo(code):
         abort(404)
     response = send_from_directory(current_app.config["UPLOAD_FOLDER"], report.image_filename,
                                    mimetype="image/jpeg", download_name="request-photo.jpg")
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+@bp.get("/<code>/voice")
+@roles_required(*PARTICIPANTS)
+def voice(code):
+    report = find_report(code)
+    if not report.voice_filename:
+        abort(404)
+    response = send_from_directory(current_app.config["UPLOAD_FOLDER"], report.voice_filename,
+                                   mimetype="audio/wav", download_name="voice-message.wav")
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
