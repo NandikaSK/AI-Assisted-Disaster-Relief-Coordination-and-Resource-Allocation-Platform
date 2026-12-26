@@ -57,7 +57,7 @@ def review(flag_id):
         db.session.rollback()
         abort(409, "This pair has already been reviewed.")
     if form.decision.data == "confirmed":
-        remove_confirmed_report(flag)
+        remove_confirmed_report(flag, removed_by_id=current_user.id)
     db.session.commit()
     if form.decision.data == "confirmed":
         flash_removal(flag)
@@ -81,7 +81,7 @@ def remove_previous(flag_id):
     if flag.status != "confirmed":
         abort(409)
     if flag.request_id:
-        remove_confirmed_report(flag)
+        remove_confirmed_report(flag, removed_by_id=current_user.id)
         db.session.commit()
     flash_removal(flag)
     return redirect(url_for("duplicates.queue", status="confirmed"))

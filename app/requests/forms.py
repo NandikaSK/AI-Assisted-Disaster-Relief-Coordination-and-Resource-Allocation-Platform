@@ -87,6 +87,15 @@ class ReviewForm(FlaskForm):
 class VoiceReportForm(FlaskForm):
     voice = FileField("Choose a WAV recording", validators=[FileRequired("Record or attach a voice message.")],
                       render_kw={"accept": ".wav,audio/wav"})
+    latitude = coordinate("Latitude (optional)", 90)
+    longitude = coordinate("Longitude (optional)", 180)
+
+    def validate(self, extra_validators=None):
+        valid = super().validate(extra_validators)
+        if (self.latitude.data is None) != (self.longitude.data is None):
+            self.latitude.errors.append("Supply both coordinates or leave both blank.")
+            return False
+        return valid
 
 
 class VoiceNeedsForm(FlaskForm):

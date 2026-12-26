@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "resources/_shared.html" import pager %}
+{% block title %}Allocation history | ReliefCoord{% endblock %}
+{% block content %}
+<a href="{{ url_for('resources.inventory') }}">Back to inventory</a>
+<h1 class="mt-3">Allocation history</h1>
+{% if page.items %}<div class="table-responsive"><table class="table">
+<thead><tr><th>Time (UTC)</th><th>Request</th><th>Lot</th><th>Decision</th><th>Quantity</th><th>Available after</th><th>Coordinator</th></tr></thead>
+<tbody>{% for event in page.items %}<tr>
+  <td>{{ event.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ event.request_code }}</td>
+  <td>{{ catalog[event.resource.resource_type][0] }} {{ event.resource.specification }}<br><small>{{ event.resource.resource_code }}</small></td>
+  <td>{{ event.action|title }}</td><td>{{ event.quantity }} {{ event.resource.unit }}</td><td>{{ event.balance_after }} {{ event.resource.unit }}</td><td>{{ event.actor.full_name }}</td>
+</tr>{% endfor %}</tbody></table></div>{{ pager(page,'resources.history') }}
+{% else %}<p>No allocations recorded.</p>{% endif %}
+{% endblock %}

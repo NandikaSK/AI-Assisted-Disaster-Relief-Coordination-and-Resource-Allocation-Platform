@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "resources/_shared.html" import pager %}
+{% block title %}Resource inventory | ReliefCoord{% endblock %}
+{% block content %}
+<h1>{{ 'My resource inventory' if contributor else 'Resource inventory' }}</h1>
+<div class="d-flex flex-wrap gap-2 my-3">
+  {% if contributor %}<a class="btn btn-primary" href="{{ url_for('resources.register') }}">Register stock</a>
+  {% else %}<a class="btn btn-primary" href="{{ url_for('resources.queue') }}">Allocate resources</a>{% endif %}
+  <a class="btn btn-outline-primary" href="{{ url_for('resources.history') }}">Allocation history</a>
+</div>
+{% if page.items %}<div class="table-responsive"><table class="table align-middle">
+  <thead><tr><th>Stock lot</th><th>Storage</th><th>Available</th><th>Allocated</th><th>Total</th><th>Status</th>
+    {% if contributor %}<th>Manage</th>{% endif %}</tr></thead>
+  <tbody>{% for stock in page.items %}<tr>
+    <td><strong>{{ catalog[stock.resource_type][0] }}</strong> {{ stock.specification }}<br>
+      <small>{{ stock.resource_code }}{% if not contributor %} · {{ stock.contributor.full_name }}{% endif %}</small></td>
+    <td>{{ stock.storage_location }} · {{ stock.district }}</td>
+    <td>{{ stock.available_quantity }} {{ stock.unit }}</td><td>{{ stock.quantity - stock.available_quantity }} {{ stock.unit }}</td>
+    <td>{{ stock.quantity }} {{ stock.unit }}</td>
+    <td>{{ 'Paused' if stock.availability_status == 'inactive' else stock.availability_status|replace('_',' ')|title }}
+      {% if stock.available_quantity <= stock.low_stock_threshold and stock.availability_status != 'low_stock' %}
+      <br><small>Low stock</small>{% endif %}</td>
+    {% if contributor %}<td><a href="{{ url_for('resources.edit', code=stock.resource_code) }}">Edit lot</a></td>{% endif %}
+  </tr>{% endfor %}</tbody>
+</table></div>{{ pager(page,'resources.inventory') }}
+{% else %}<p>No stock has been registered.</p>{% endif %}
+{% endblock %}

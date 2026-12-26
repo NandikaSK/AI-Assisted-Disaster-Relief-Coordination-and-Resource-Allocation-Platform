@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "resources/_shared.html" import field,specification %}
+{% block title %}Manage stock | ReliefCoord{% endblock %}
+{% block content %}
+<a href="{{ url_for('resources.inventory') }}">Back to inventory</a>
+<h1 class="mt-3">{{ 'Update inventory' if stock else 'Register stock' }}</h1>
+<form method="post" class="card p-4">
+  {{ form.hidden_tag() }}
+  {% if stock %}<p>{{ catalog[stock.resource_type][0] }} · {{ stock.specification }} · {{ stock.unit }} · {{ stock.resource_code }}</p>
+  {% for error in form.version.errors %}<p class="text-danger" role="alert">{{ error }}</p>{% endfor %}
+  {% else %}{{ specification(form) }}{% endif %}
+  <div class="row"><div class="col-md-6">{{ field(form.quantity) }}</div>
+    <div class="col-md-6">{{ field(form.low_stock_threshold) }}</div></div>
+  {{ field(form.storage_location) }}{{ field(form.district) }}
+  <div class="row"><div class="col-md-6">{{ field(form.latitude) }}</div><div class="col-md-6">{{ field(form.longitude) }}</div></div>
+  {% include "location/_capture.html" %}
+  <div class="form-check mb-3">{{ form.offered(class_="form-check-input") }}{{ form.offered.label(class_="form-check-label") }}</div>
+  <div><button class="btn btn-primary">{{ 'Save changes' if stock else 'Register stock' }}</button></div>
+</form>
+{% endblock %}

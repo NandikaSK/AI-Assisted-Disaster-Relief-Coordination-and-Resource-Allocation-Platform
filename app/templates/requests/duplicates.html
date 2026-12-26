@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Review possible duplicates</h1>
 <p>Confirm only if both reports describe the same assistance need. Nearby households may need help independently.</p>
-<p>Confirming permanently deletes the newer report, its attachments and its volunteer assignments. The earlier report stays available.</p>
+<p>Confirming permanently deletes the newer report, its attachments and its volunteer assignments. Confirmed stock commitments are released. The earlier report stays available.</p>
 <nav class="nav nav-pills mb-3" aria-label="Review status">
 {% for tab in states %}
   <a class="nav-link {{ 'active' if state == tab }}" href="{{ url_for('duplicates.queue', status=tab) }}">{{ tab|title }}</a>

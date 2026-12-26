@@ -7,6 +7,15 @@
   <p class="text-uppercase text-primary fw-semibold small mb-2">Authenticated workspace</p>
   <h1 class="display-6 fw-bold">{{ title }}</h1>
   <p class="lead mb-0">{{ description }}</p>
+  <a class="btn btn-outline-primary mt-3" href="{{ url_for('location.overview') }}">Coordination map</a>
+  {% if current_user.role in ('ngo','donor','authority','admin') %}
+  <div class="mt-3 d-flex flex-wrap gap-2">
+    <a class="btn btn-primary" href="{{ url_for('resources.inventory') }}">Resource inventory</a>
+    {% if current_user.role in ('authority','admin') %}
+    <a class="btn btn-outline-primary" href="{{ url_for('resources.queue') }}">Allocate resources</a>
+    {% endif %}
+  </div>
+  {% endif %}
   {% if current_user.role in ('volunteer','authority','admin') %}
   <div class="mt-4 d-flex flex-wrap gap-2">
     <a class="btn btn-primary" href="{{ url_for('requests.index') }}">View requests</a>

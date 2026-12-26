@@ -4,7 +4,7 @@ A final-year engineering project for coordinating emergency reporting, relief op
 
 ## Current implementation status
 
-The platform supports account registration, emergency reporting and tracking, priority and duplicate review, volunteer profiles, matching, and assignments. Local verification uses SQLite. Live PostgreSQL verification is outstanding.
+The platform supports account registration, emergency reporting and tracking, priority and duplicate review, volunteer dispatch, contributor inventory, coordinator-approved resource allocation and role-scoped coordination maps. Local verification uses SQLite. Live PostgreSQL verification is outstanding.
 
 ## Prerequisites
 
@@ -105,6 +105,28 @@ The match score combines TF-IDF text similarity with location, time and contact 
 
 The default weights are distance 30%, skills 30%, availability 20%, equipment 10%, and workload 10%. To change them, use the five `MATCH_WEIGHT_*` settings in `.env.example`, keeping their sum at 100, then restart the app. Distance uses the Haversine formula. It contributes full points at the request location, falls to zero at 50 km, and contributes zero for unknown coordinates. Eligibility requires an available volunteer with spare capacity and a relevant skill in at least one assistance category they have selected.
 
+## Resource management and allocation
+
+1. Sign in as an NGO or donor. Open **Resource inventory → Register stock**. Choose the category, enter the total quantity and storage location, and set the low-stock threshold in the displayed unit. Coordinates are optional. Each contributor sees and edits their own lots. Uncheck **Available for allocation** to pause a lot.
+2. As an authority or administrator, open **Allocate resources** on the dashboard. Requests are ordered by human-approved priority, then by recommended priority when approval is pending. Older requests come first within a priority. Opening **Resource needs and allocations** from a request reaches the same workspace.
+3. Food and water quantities carry over from intake in meals and litres. Use **Add or revise a resource need** for other categories or voice reports. Enter the total required, including any amount already allocated. Medicines use packs, clothes use pieces, blankets use individual blankets, rescue equipment uses items, temporary shelter materials use kits, and transportation uses trips. Specify the exact product and pack size, clothing size, kit or vehicle when prompted.
+4. Review the eligible lots. Suggestions prefer the lot that covers the largest share of outstanding demand, then the shortest known straight-line distance. Same-district stock ranks first among otherwise equal candidates without coordinates. Choose a quantity and click **Confirm allocation**. Stock and outstanding demand change together. Another lot can supply a shortfall.
+5. **Allocation history** shows the request and lot IDs, coordinator, quantity, time and remaining balance. When an authority deletes a duplicate report, its confirmed commitments return to available stock with a release entry. Fulfilled deliveries remain consumed.
+
+For a quick check, register **10 meals** with a low-stock threshold of **4** and open a request needing **9 meals**. Confirm **6**. The inventory should show **4 available**, **6 allocated** and **Low Stock**. The request should show **3 outstanding**.
+
+## Location-based coordination
+
+Sign in and choose **Coordination map** on the dashboard. Authorities and admins see permitted operations across Kerala. Volunteers see their own location and requests they submitted or can currently access through an assignment. NGOs and donors see their own centres with available stock. Public receipts contain no coordinates.
+
+Filter by district and layer. Request priority and status apply to emergencies. Resource type applies to stocked centres. The initial view includes open requests. Red exclamation markers identify open critical reports. Authorities see the approved priority when available and the recommendation otherwise. Volunteers see approved priority only. The district table includes reports without coordinates and shows how many can be mapped.
+
+From **Volunteer matching and assignments**, choose **View volunteer matching map** to see the ranked candidates for that request. Scores and Haversine distances come from the existing matcher. A candidate with missing coordinates remains in the ranked list if eligible.
+
+Use **Use my current location** on a written report, volunteer profile or stock form. A voice-only report also has an optional location panel. Allow browser location access on localhost or HTTPS, or enter coordinates manually. Device coordinates are saved only when the form is submitted. When reporting for someone else or registering stock elsewhere, use that site's coordinates.
+
+The project serves Leaflet 1.9.4 locally and loads the visible basemap tiles from OpenStreetMap. The location list and district table work without tiles or JavaScript. The tile service receives viewport tile requests and the app's origin. Marker records are rendered locally in the browser. [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+
 ## Verification commands
 
 ```powershell
@@ -115,6 +137,6 @@ python -m pytest
 ## Planned phases
 
 - Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phase 7 onward: resources, mapping, analytics, notifications, offline synchronization, and deployment verification.
+- Phase 9 onward: authority analytics, notifications, offline synchronization, and deployment verification.
 
 See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.

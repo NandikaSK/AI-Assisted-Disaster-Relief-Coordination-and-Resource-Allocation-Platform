@@ -25,6 +25,10 @@ class Resource(db.Model):
     quantity = db.Column(db.Numeric(12, 2), nullable=False)
     available_quantity = db.Column(db.Numeric(12, 2), nullable=False)
     unit = db.Column(db.String(30), nullable=False)
+    specification = db.Column(db.String(160), nullable=False, default="", server_default="")
+    low_stock_threshold = db.Column(db.Numeric(12, 2), db.CheckConstraint("low_stock_threshold >= 0",
+                                    name="ck_resources_threshold"), nullable=False, default=5, server_default="5")
+    version = db.Column(db.Integer, nullable=False, default=1, server_default="1")
     storage_location = db.Column(db.String(255), nullable=False)
     district = db.Column(db.String(80), nullable=False, index=True)
     latitude = db.Column(db.Numeric(9, 6))

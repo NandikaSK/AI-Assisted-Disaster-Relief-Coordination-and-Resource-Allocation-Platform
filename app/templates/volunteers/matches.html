@@ -6,6 +6,7 @@
 <h1 class="mt-3">Volunteer matching</h1>
 <p>{{ 'Voice-only emergency report' if report.voice_only else report.disaster_type ~ ' · ' ~ report.district }} · {{ report.status|replace('_',' ')|title }} · {{ report.request_code }}</p>
 {% if matchable %}
+<p><a class="btn btn-outline-primary" href="{{ url_for('location.matches', code=report.request_code) }}">View volunteer matching map</a></p>
 <h2 class="h4">Ranked volunteers</h2>
 {% for match in matches %}
 <article class="card p-3 mb-3">

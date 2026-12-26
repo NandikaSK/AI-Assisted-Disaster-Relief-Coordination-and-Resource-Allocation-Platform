@@ -1,0 +1,16 @@
+#coordination-map {
+  height: clamp(320px, 53vh, 620px);
+  background: #e6ecee;
+  border: 1px solid #acbac1;
+  border-radius: .5rem;
+}
+.map-legend { display: flex; gap: .75rem 1.4rem; flex-wrap: wrap; align-items: center; }
+.map-symbol {
+  display: inline-grid; place-items: center; width: 24px; height: 24px;
+  background: #214768; color: white; border: 2px solid white;
+  border-radius: 50%; box-shadow: 0 0 0 1px #344854; font: bold 14px/1 sans-serif;
+}
+.map-symbol.volunteer { background: #076255; border-radius: 5px; }
+.map-symbol.centre { background: #794c0f; border-radius: 2px; }
+.map-symbol.critical { background: #ae1828; box-shadow: 0 0 0 4px #ae18284d; }
+.map-legend .map-symbol { margin-right: .25rem; }

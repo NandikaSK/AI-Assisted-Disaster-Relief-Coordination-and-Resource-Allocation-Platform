@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "resources/_shared.html" import pager %}
+{% block title %}Allocation queue | ReliefCoord{% endblock %}
+{% block content %}
+<a href="{{ url_for('resources.inventory') }}">Resource inventory</a>
+<h1 class="mt-3">Allocation queue</h1>
+<p>Open requests are ordered by priority, then by time received. Approved priority takes precedence over the recommendation.</p>
+{% if page.items %}<div class="table-responsive"><table class="table">
+<thead><tr><th>Request</th><th>Priority</th><th>Status</th><th>Received (UTC)</th></tr></thead>
+<tbody>{% for report in page.items %}<tr>
+<td><a href="{{ url_for('resources.allocate',code=report.request_code) }}">{{ report.district or 'Voice-only report' }} · {{ report.request_code }}</a></td>
+<td>{{ (report.final_priority or report.recommended_priority or 'Unknown')|title }}
+{% if report.final_priority %}(approved){% elif report.recommended_priority %}(recommended){% endif %}</td>
+<td>{{ report.status|replace('_',' ')|title }}</td><td>{{ report.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td>
+</tr>{% endfor %}</tbody></table></div>{{ pager(page,'resources.queue') }}
+{% else %}<p>No open requests.</p>{% endif %}
+{% endblock %}

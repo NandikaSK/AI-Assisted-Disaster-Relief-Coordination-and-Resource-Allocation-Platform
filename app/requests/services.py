@@ -39,7 +39,8 @@ def visible_requests(user):
 def submit(form, user=None, *, voice_only=False):
     if voice_only:
         # Explicit SQL NULL prevents model defaults from inventing counts or negative indicators.
-        report = EmergencyRequest(voice_only=True, **{field: null() for field in STRUCTURED_FIELDS})
+        report = EmergencyRequest(voice_only=True, latitude=form.latitude.data, longitude=form.longitude.data,
+                                  **{field: null() for field in STRUCTURED_FIELDS})
     else:
         report = structured_report(form)
     report.request_code = uuid4().hex

@@ -1,0 +1,21 @@
+{% macro field(input) %}
+<div class="mb-3">
+  {{ input.label(class_="form-label") }}
+  {{ input(class_="form-select" if input.type == "SelectField" else "form-control") }}
+  {% for error in input.errors %}<p class="text-danger mb-0" role="alert">{{ error }}</p>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro pager(page, endpoint) %}
+{% if page.pages > 1 %}<nav aria-label="Pages" class="my-3">
+  {% if page.has_prev %}<a href="{{ url_for(endpoint, page=page.prev_num) }}">Previous</a>{% endif %}
+  Page {{ page.page }} of {{ page.pages }}
+  {% if page.has_next %}<a href="{{ url_for(endpoint, page=page.next_num) }}">Next</a>{% endif %}
+</nav>{% endif %}
+{% endmacro %}
+
+{% macro specification(form) %}
+{{ field(form.resource_type) }}
+{{ field(form.specification) }}
+<p class="form-text">For medicines, enter the product, strength and pack size. For clothes, equipment, shelter kits and transport, identify the size, kit or vehicle required. Matching uses this specification.</p>
+{% endmacro %}

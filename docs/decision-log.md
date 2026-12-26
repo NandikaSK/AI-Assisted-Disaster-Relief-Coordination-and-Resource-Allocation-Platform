@@ -46,3 +46,16 @@
 - Dispatch one offer on submission and record a system event. Verification remains a separate human decision. Retain explicit availability, skill, category and capacity checks. Count other accepted, in-progress and completed assignments for the same request, excluding cancelled and declined offers.
 - Confirming a duplicate deletes the newer report, its media and assignments. Preserve the request codes and duplicate review decision. A failed file deletion remains retryable after the database commits.
 - Keep voice intake separate from text screening. Record up to 60 seconds and validate PCM WAV samples server-side. Free-text skills are visible to coordinators; predefined skills and categories determine matching.
+
+## Phase 7
+
+- NGOs and donors own stock lots. Authorities and administrators can review all lots and confirm allocations. Each lot has a fixed unit and specification. Medicine packs must match the requested product specification. The coordinator supplies quantities for medical, rescue and shelter requests expressed in people or places.
+- Prioritize requests by final priority when available, then recommended priority as a fallback. Within a request, rank compatible offers by outstanding demand covered, distance and district. An unknown distance stays unknown. A lot is low at or below its contributor-defined threshold, initially five units.
+- Read recommendations without reserving inventory. Confirmation locks dispatch operations, checks the lot version and outstanding demand, then commits the allocation, stock balance and audit event in one transaction. An operation key makes a retried confirmation idempotent. Inventory edits preserve existing commitments and reject stale versions.
+- The confirmed allocation is a commitment of stock. Duplicate deletion releases outstanding confirmed commitments in the same transaction and keeps the movement history by request code. Fulfilled allocations do not return to stock.
+
+## Phase 8
+
+- Apply role and ownership restrictions before rendering coordinates or district counts. Reuse request visibility and current volunteer matching rules. Exclude archived duplicates and restrict resource centres to available stock. Lots at the same named site, district and coordinates share one centre marker.
+- District totals include reports without coordinates. A critical marker identifies a reported location, not a measured hazard boundary. Geolocation requires an explicit action and manual coordinates remain available.
+- Serve the pinned Leaflet 1.9.4 distribution and BSD licence from `app/static/vendor/leaflet`. Browser tile requests use OpenStreetMap attribution and an origin-only referrer. No external geocoding, routing or tracking service is used.

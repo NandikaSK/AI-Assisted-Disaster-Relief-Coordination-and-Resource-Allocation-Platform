@@ -108,6 +108,13 @@ def test_voice_only_requires_valid_recording_and_csrf(client, app, tmp_path):
     token = re.search(rb'name="csrf_token"[^>]*value="([^"]+)"', client.get(path).data)[1].decode()
     response = client.post(path, data={"voice": voice_clip(), "csrf_token": token})
     assert response.location.startswith("/requests/receipt/")
+    second = client.post(path, data={"voice": voice_clip(), "csrf_token": token,
+                                     "latitude": "11.612345", "longitude": "76.123456"})
+    assert second.location.startswith("/requests/receipt/")
+    assert b"11.612345" not in client.get(second.location).data
+    with app.app_context():
+        report = db.session.scalar(db.select(EmergencyRequest).where(EmergencyRequest.latitude.is_not(None)))
+        assert report.voice_only and float(report.longitude) == 76.123456
 
 
 def test_volunteer_intake_private_photo_and_authority_review(client, app, sign_in):

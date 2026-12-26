@@ -10,6 +10,8 @@
   <audio controls preload="none" src="{{ url_for('requests.voice', code=report.request_code) }}"></audio>{% endif %}
   {% if report.voice_only %}
   <p>The reporter provided their details by voice.</p>
+  {% if report.latitude is not none and report.longitude is not none %}
+  <p>Shared coordinates: {{ report.latitude }}, {{ report.longitude }}</p>{% endif %}
   {% if selected_needs %}<p>Assistance identified: {{ selected_needs|join(', ') }}</p>
   {% elif review and matchable %}
   <form method="post" action="{{ url_for('requests.voice_needs', code=report.request_code) }}" class="my-3">
@@ -44,6 +46,7 @@
       {% if entry.note %}<p>{{ entry.note }}</p>{% endif %}</li>
   {% endfor %}</ol>
   {% if priority_form and not report.duplicate_of_id %}
+  <p><a href="{{ url_for('resources.allocate', code=report.request_code) }}">Resource needs and allocations</a></p>
   {% if (matchable and (not report.voice_only or selected_needs)) or report.volunteer_assignments %}
   <p><a href="{{ url_for('volunteers.matches', code=report.request_code) }}">{{ 'Volunteer matching and assignments' if matchable else 'View assignment history' }}</a></p>
   {% endif %}

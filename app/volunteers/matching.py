@@ -22,6 +22,7 @@ class Match:
     volunteer: Volunteer
     score: float
     reasons: list[str]
+    distance: float | None = None
 
 
 def supported_categories(skills, categories):
@@ -57,7 +58,7 @@ def score(report, volunteer, active_count, weights):
         points = fraction * weights[key]
         total += points
         reasons.append(f"{reason} ({points:.1f}/{weights[key]:g} points)")
-    return Match(volunteer, round(total, 3), reasons)
+    return Match(volunteer, round(total, 3), reasons, distance)
 
 
 def ranked_matches(report, volunteer_id=None):
