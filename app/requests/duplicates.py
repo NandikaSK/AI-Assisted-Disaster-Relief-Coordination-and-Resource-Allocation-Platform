@@ -35,6 +35,11 @@ def queue():
              .options(joinedload(DuplicateFlag.request), joinedload(DuplicateFlag.possible_duplicate),
                       joinedload(DuplicateFlag.reviewed_by))
              .order_by(DuplicateFlag.created_at.desc(), DuplicateFlag.id.desc()))
+    if "flag_id" in request.args:
+        flag_id = request.args.get("flag_id", type=int)
+        if flag_id is None or not 1 <= flag_id <= 2**63 - 1:
+            abort(400)
+        query = query.where(DuplicateFlag.id == flag_id)
     page = db.paginate(query, per_page=15)
     return render_template("requests/duplicates.html", page=page, state=state,
                            states=DUPLICATE_FLAG_STATUSES, form=DecisionForm()), {

@@ -53,13 +53,18 @@ def update_inventory(resource, form, allocated):
     resource.availability_status = stock_status(resource, form.offered.data)
 
 
-def requirements(report):
+def intake_requirements(report):
     """Inherit intake quantities only when the reported and inventory units agree."""
     totals = {}
     intake = report.assistance_quantities or {}
     for source, category in (("food", "food"), ("water", "drinking_water")):
         if intake.get(source):
             totals[category, ""] = Decimal(str(intake[source]))
+    return totals
+
+
+def requirements(report):
+    totals = intake_requirements(report)
     for need in db.session.scalars(db.select(ResourceNeed).filter_by(request_id=report.id)):
         totals[need.resource_type, need.specification] = need.quantity
     return totals

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "requests/_priority.html" import recommendation %}
+{% block title %}Authority Dashboard | ReliefCoord{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+{% macro metrics(values) %}
+<dl class="ops-metrics">{% for label, count in values.items() %}
+  <div><dt>{{ label }}</dt><dd>{{ count }}</dd></div>
+{% endfor %}</dl>
+{% endmacro %}
+{% macro report_link(r, endpoint='requests.detail') %}
+<a href="{{ url_for(endpoint, code=r.request_code) }}">{{ 'Voice-only report' if r.voice_only else (r.disaster_type or 'Emergency') }} · {{ r.district or 'District unspecified' }} · {{ r.request_code[:8] }}</a>
+{% endmacro %}
+{% block content %}
+<div class="ops">
+  <header class="ops-heading"><h1>Authority Dashboard</h1>
+    <nav aria-label="Authority shortcuts"><a href="{{ url_for('requests.index') }}">View requests</a>
+      <a class="ops-action" href="{{ url_for('requests.new') }}">Report an emergency</a></nav>
+  </header>
+  <form class="ops-filters" method="get" aria-label="Dashboard filters">
+    {% for name, choices in options.items() %}<label>{{ name|title }}
+      <select name="{{ name }}" class="form-select form-select-sm"><option value="">All {{ 'priorities' if name == 'priority' else ('statuses' if name == 'status' else 'districts') }}</option>
+      {% for value in choices %}<option value="{{ value }}" {% if filters[name] == value %}selected{% endif %}>{{ value|replace('_',' ')|title }}</option>{% endfor %}
+      </select></label>{% endfor %}
+    <button class="btn btn-sm btn-primary">Apply filters</button>
+    {% if filters.values()|select|list %}<a href="{{ url_for('dashboard.authority') }}">Clear filters</a>{% endif %}
+  </form>
+
+  <section class="ops-summary" aria-label="Emergency statistics">{{ metrics(emergency) }}</section>
+  <div class="ops-grid">
+    {% for key, title in [('priority', 'Priority distribution'), ('district', 'Requests by district')] %}
+    <section class="ops-panel"><h2>{{ title }}</h2>
+      {% if key == 'priority' %}<p>Approved priority takes precedence over the recommendation.</p>{% endif %}
+      {% if emergency['Total requests'] %}
+      <div class="ops-chart" {% if key == 'district' %}style="height: {{ [180, charts.district|length * 28]|max }}px"{% endif %}>
+        <canvas id="chart-{{ key }}" role="img" aria-label="{{ title }}. Counts follow below."></canvas></div>
+      {% endif %}
+      {% if key == 'priority' %}<dl class="ops-key">
+        {% for label, count in charts.priority.items() %}<div><dt>{{ label }}</dt><dd>{{ count }}</dd></div>{% endfor %}</dl>
+      {% elif charts.district %}<details><summary>District totals</summary><dl class="ops-key">
+        {% for label, count in charts.district.items() %}<div><dt>{{ label }}</dt><dd>{{ count }}</dd></div>{% endfor %}</dl></details>
+      {% else %}<p>No requests match these filters.</p>{% endif %}
+    </section>{% endfor %}
+  </div>
+
+  <div class="ops-grid">
+    <section class="ops-panel"><h2>Volunteer capacity</h2>{{ metrics(volunteers) }}
+      <p>Total and available volunteers use the profile district. Availability requires a free assignment slot. Assignment counts use the request filters.</p>
+    </section>
+    <section class="ops-panel"><h2>Relief resources</h2>{{ metrics(resources) }}
+      <p>Available and low-stock lots use the storage district. Allocated lots serve matching requests. Shortages compare their outstanding needs with compatible stock across districts.</p>
+      {% if shortages %}<ul>{% for kind, spec, amount, unit in shortages %}
+        <li>{{ kind }}{% if spec %} · {{ spec }}{% endif %} · short by {{ amount|float|round(2) }} {{ unit }}</li>{% endfor %}</ul>{% endif %}
+      <nav><a href="{{ url_for('resources.inventory') }}">Resource inventory</a> <a href="{{ url_for('resources.queue') }}">Allocate resources</a></nav>
+    </section>
+  </div>
+
+  <div class="ops-grid ops-field">
+    <section class="ops-panel"><h2>Emergency locations</h2>
+      <p>{{ entries|length }} of {{ emergency['Total requests'] }} requests have coordinates. An exclamation mark identifies an open critical request.</p>
+      <div id="coordination-map" aria-label="Emergency request locations"></div><p id="map-status" role="status"></p>
+      <a href="{{ url_for('location.overview', layer='request', **filters) }}">Coordination map</a>
+    </section>
+    <section class="ops-panel"><h2>Operational queues</h2>
+      {% for label, endpoint, rows in queues %}<details class="ops-queue"><summary>{{ label }} <strong>{{ rows|length }}</strong></summary>
+        {% if rows %}<ul>{% for r in rows %}<li>{{ report_link(r, endpoint) }}</li>{% endfor %}</ul>
+        {% else %}<p>No matching requests.</p>{% endif %}</details>{% endfor %}
+      <details class="ops-queue"><summary>Potential duplicate pairs <strong>{{ pairs|length }}</strong></summary>
+        {% if pairs %}<ul>{% for pair in pairs %}<li><a href="{{ url_for('duplicates.queue', flag_id=pair.id) }}">Review pair #{{ pair.id }}</a> · similarity {{ '%.2f'|format(pair.similarity_score) }}</li>{% endfor %}</ul>
+        {% else %}<p>No matching pairs await review.</p>{% endif %}</details>
+      <a href="{{ url_for('duplicates.queue') }}">Review possible duplicates</a>
+    </section>
+  </div>
+  <section class="ops-panel"><h2>Recent activity</h2>
+    {% if activity %}<ol class="ops-events">{% for event in activity %}<li>
+      <time>{{ event.stamp.strftime('%d %b %Y · %H:%M UTC') }}</time>
+      <span>{{ event.kind }} · {{ event.state|replace('_',' ')|title }}</span>
+      <a href="{{ url_for('requests.detail', code=event.code) }}">Request {{ event.code[:8] }}</a>
+    </li>{% endfor %}</ol>{% else %}<p>No activity for these requests.</p>{% endif %}
+  </section>
+  <section class="ops-panel"><h2>Recent requests</h2>
+    {% if recent %}<div class="table-responsive"><table class="table">
+      <thead><tr><th>Request</th><th>Recommended priority</th><th>Approved priority</th></tr></thead>
+      <tbody>{% for r in recent %}<tr><td>{{ report_link(r) }}</td><td>{{ recommendation(r) }}</td>
+      <td>{{ (r.final_priority or 'Pending review')|title }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p>No requests received for these filters.</p>{% endif %}
+  </section>
+</div>
+<script id="dashboard-series" type="application/json">{{ charts|tojson }}</script>
+<script id="map-data" type="application/json">{{ entries|tojson }}</script>
+<script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/map.js') }}" defer></script>
+{% endblock %}

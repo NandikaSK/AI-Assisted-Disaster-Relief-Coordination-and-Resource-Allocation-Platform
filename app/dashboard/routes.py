@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, redirect, render_template, url_for
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 from flask_login import current_user
 
 from app.models.user import Role
-from app.extensions import db
-from app.models import EmergencyRequest
+from app.models.emergency_request import PRIORITY_LEVELS, REQUEST_STATUSES
+from app.requests.forms import DISTRICTS
 from app.services.permissions import roles_required
+from .overview import overview
 
 
 dashboard_bp = Blueprint("dashboard", __name__, url_prefix="/dashboard")
@@ -60,8 +61,10 @@ def donor():
 @dashboard_bp.get("/authority")
 @roles_required(Role.AUTHORITY, Role.ADMIN)
 def authority():
-    recent = db.session.scalars(db.select(EmergencyRequest).where(EmergencyRequest.duplicate_of_id.is_(None)).order_by(
-        EmergencyRequest.submitted_at.desc(), EmergencyRequest.id.desc()).limit(10)).all()
-    response = render_template("dashboard/role_dashboard.html", title="Authority Dashboard",
-                               description="Review emergency requests and approve their priority.", recent=recent)
-    return response, {"Cache-Control": "private, no-store"}
+    options = {"district": DISTRICTS, "priority": PRIORITY_LEVELS, "status": REQUEST_STATUSES}
+    filters = {name: request.args.get(name, "") for name in options}
+    for name, value in filters.items():
+        if value and value not in options[name]:
+            abort(400, f"Invalid {name} filter.")
+    return render_template("dashboard/authority.html", options=options, filters=filters,
+                           **overview(**filters)), {"Cache-Control": "private, no-store", "Referrer-Policy": "strict-origin"}

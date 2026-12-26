@@ -127,6 +127,17 @@ Use **Use my current location** on a written report, volunteer profile or stock 
 
 The project serves Leaflet 1.9.4 locally and loads the visible basemap tiles from OpenStreetMap. The location list and district table work without tiles or JavaScript. The tile service receives viewport tile requests and the app's origin. Marker records are rendered locally in the browser. [OpenStreetMap tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
 
+## Authority dashboard
+
+Sign in as an authority or administrator and open **Dashboard**. District, priority and status filters apply to emergency counts, charts, map markers, operational queues and recent activity. Reports with missing coordinates still count. The priority chart uses the approved decision when present, then the recommendation, and groups reports with neither under **Unassigned**.
+
+- **Pending verification** includes submitted, priority-assigned and under-verification reports. **Verified** counts requests currently at that stage. Open a queue to act on an individual request or duplicate pair.
+- **Available volunteers** have an active account, have marked themselves available and have spare workload capacity across all districts. **Assigned volunteers** counts distinct people on matching requests. **Active assignments** counts approved, accepted and in-progress assignments.
+- **Available and low-stock lots** use the storage district. **Allocated stock lots** counts distinct lots with confirmed or fulfilled allocations on matching requests. A request awaits allocation while it has an outstanding quantity in inventory units. Each **resource shortage** is a category and item specification whose combined outstanding demand exceeds compatible available stock across districts. The dashboard shows the deficit in that item's unit.
+- **Recent activity** shows the latest ten recorded submissions, status changes, priority approvals, volunteer assignment events and stock movements for matching requests, in UTC.
+
+Chart.js and Leaflet are served locally. The map background uses OpenStreetMap. This phase requires no additional Python packages or database migration.
+
 ## Verification commands
 
 ```powershell
@@ -137,6 +148,6 @@ python -m pytest
 ## Planned phases
 
 - Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phase 9 onward: authority analytics, notifications, offline synchronization, and deployment verification.
+- Phase 10 onward: verification and tracking enhancements, notifications, offline synchronization, and deployment verification.
 
 See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.

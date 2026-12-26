@@ -8,34 +8,18 @@
   <h1 class="display-6 fw-bold">{{ title }}</h1>
   <p class="lead mb-0">{{ description }}</p>
   <a class="btn btn-outline-primary mt-3" href="{{ url_for('location.overview') }}">Coordination map</a>
-  {% if current_user.role in ('ngo','donor','authority','admin') %}
+  {% if current_user.role in ('ngo','donor') %}
   <div class="mt-3 d-flex flex-wrap gap-2">
     <a class="btn btn-primary" href="{{ url_for('resources.inventory') }}">Resource inventory</a>
-    {% if current_user.role in ('authority','admin') %}
-    <a class="btn btn-outline-primary" href="{{ url_for('resources.queue') }}">Allocate resources</a>
-    {% endif %}
   </div>
   {% endif %}
-  {% if current_user.role in ('volunteer','authority','admin') %}
+  {% if current_user.role == 'volunteer' %}
   <div class="mt-4 d-flex flex-wrap gap-2">
     <a class="btn btn-primary" href="{{ url_for('requests.index') }}">View requests</a>
     <a class="btn btn-outline-primary" href="{{ url_for('requests.new') }}">Report an emergency</a>
-    {% if current_user.role == 'volunteer' %}
     <a class="btn btn-outline-primary" href="{{ url_for('volunteers.profile') }}">Volunteer profile &amp; availability</a>
     <a class="btn btn-outline-primary" href="{{ url_for('volunteers.assignments') }}">My assignments</a>
-    {% endif %}
   </div>
   {% endif %}
 </section>
-{% if recent is defined %}
-<a class="btn btn-outline-primary mt-3" href="{{ url_for('duplicates.queue') }}">Review possible duplicates</a>
-{% from "requests/_priority.html" import recommendation %}
-<section class="mt-4"><h2 class="h4">Recent requests</h2>
-{% if recent %}<div class="table-responsive"><table class="table">
-<thead><tr><th>Request</th><th>Recommended priority</th><th>Approved priority</th></tr></thead>
-<tbody>{% for report in recent %}<tr>
-<td><a href="{{ url_for('requests.detail', code=report.request_code) }}">{{ 'Voice-only report' if report.voice_only else report.district }} · {{ report.request_code }}</a></td>
-<td>{{ recommendation(report) }}</td><td>{{ (report.final_priority or 'Pending review')|title }}</td>
-</tr>{% endfor %}</tbody></table></div>{% else %}<p>No requests received.</p>{% endif %}</section>
-{% endif %}
 {% endblock %}

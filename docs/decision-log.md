@@ -59,3 +59,10 @@
 - Apply role and ownership restrictions before rendering coordinates or district counts. Reuse request visibility and current volunteer matching rules. Exclude archived duplicates and restrict resource centres to available stock. Lots at the same named site, district and coordinates share one centre marker.
 - District totals include reports without coordinates. A critical marker identifies a reported location, not a measured hazard boundary. Geolocation requires an explicit action and manual coordinates remain available.
 - Serve the pinned Leaflet 1.9.4 distribution and BSD licence from `app/static/vendor/leaflet`. Browser tile requests use OpenStreetMap attribution and an origin-only referrer. No external geocoding, routing or tracking service is used.
+
+## Phase 9
+
+- Calculate dashboard measures on each authorized read. Use current request status for verification and completion totals, and count a pending duplicate pair once when either report matches the filters.
+- Use the registered district for local capacity and the request district for operational activity. Count assignments separately from distinct assigned volunteers. Apply workload limits across districts.
+- Compare recorded demand with inventory by category, specification and unit. Explicit quantities supersede intake quantities. Subtract confirmed or fulfilled allocations before comparing the balance with available stock.
+- Serve Chart.js 4.4.9 locally, use the Phase 8 map marker format, and provide request totals as text alongside both charts.

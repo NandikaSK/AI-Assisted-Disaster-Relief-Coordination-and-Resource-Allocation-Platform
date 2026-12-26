@@ -21,10 +21,14 @@ Phase 8 adds role-scoped Leaflet maps, district statistics, critical request mar
 
 Phase 8 verification passed all 69 tests on SQLite. A Chrome check rendered live tiles and a critical request popup, exercised the tile failure message and checked location permission grant and denial with simulated coordinates. The suite reported one Flask-Login deprecation warning.
 
+Phase 9 adds the authority/admin dashboard with database-backed request, staffing and stock measures, item shortages, operational queues, Chart.js distributions, an emergency map and a chronological activity feed. It uses the existing schema and workflow routes.
+
+Phase 9 verification passed all 70 tests on SQLite with one existing Flask-Login deprecation warning. The request and chart totals matched an independent read-only count of the development database. Chrome rendered both charts and opened the request marker popup at desktop and narrow window widths using isolated test records.
+
 ## Pending
 
 - Phase 2 verification: PostgreSQL integration remains to be checked with an available PostgreSQL server.
-- Phase 9 (authority dashboard and analytics) awaits instruction. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
+- Phase 10 (verification, tracking and notifications) awaits instruction. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
 
 ## Known issues
 
