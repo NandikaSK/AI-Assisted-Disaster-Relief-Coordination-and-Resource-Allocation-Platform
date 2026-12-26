@@ -22,7 +22,6 @@ def _create_user(role: Role, suffix: str) -> User:
 @pytest.mark.parametrize(
     ("role", "suffix", "route", "expected_title"),
     [
-        (Role.AFFECTED_PERSON, "0001", "/dashboard/affected-person", b"Affected Person Dashboard"),
         (Role.VOLUNTEER, "0002", "/dashboard/volunteer", b"Volunteer Dashboard"),
         (Role.NGO, "0003", "/dashboard/ngo", b"NGO Dashboard"),
         (Role.DONOR, "0004", "/dashboard/donor", b"Donor Dashboard"),
@@ -49,5 +48,21 @@ def test_authority_admin_routes_are_not_exposed_to_affected_person(client, app):
         user = _create_user(Role.AFFECTED_PERSON, "9999")
         email = user.email
 
-    client.post("/auth/login", data={"email": email, "password": "SafePassword123"})
-    assert client.get("/dashboard/authority").status_code == 403
+    response = client.post("/auth/login", data={"email": email, "password": "SafePassword123"})
+    assert b"Invalid email address or password" in response.data
+    assert "/auth/login" in client.get("/dashboard/authority").location
+    assert client.get("/dashboard/affected-person").location.endswith("/requests/new")
+
+
+def test_existing_and_remembered_sessions_recheck_role(client, app):
+    with app.app_context():
+        user = _create_user(Role.VOLUNTEER, "1245")
+        email, user_id = user.email, user.id
+    client.post("/auth/login", data={"email": email, "password": "SafePassword123", "remember_me": "y"})
+    assert client.get("/dashboard/volunteer").status_code == 200
+    with app.app_context():
+        db.session.get(User, user_id).role = Role.AFFECTED_PERSON.value
+        db.session.commit()
+    assert "/auth/login" in client.get("/dashboard/volunteer").location
+    client.delete_cookie(app.config["SESSION_COOKIE_NAME"])
+    assert "/auth/login" in client.get("/dashboard/volunteer").location

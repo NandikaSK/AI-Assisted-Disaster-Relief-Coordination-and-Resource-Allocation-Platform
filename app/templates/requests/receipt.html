@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Emergency request receipt | ReliefCoord{% endblock %}
+{% block content %}
+<section class="card p-4">
+  <h1>Emergency request received</h1>
+  <p>Request ID <code>{{ report.request_code }}</code></p>
+  <p>Received {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+  <p>Current status <strong>{{ report.status|replace('_', ' ')|title }}</strong></p>
+  <p>Bookmark this private link to check the status again. Anyone with the link can see this receipt.</p>
+  <a href="{{ url_for('main.home') }}">Return to homepage</a>
+</section>
+{% endblock %}

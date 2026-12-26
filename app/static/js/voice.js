@@ -28,6 +28,9 @@ function encodeVoice(samples, rate) {
   const clear = document.getElementById("clear-voice");
   const status = document.getElementById("voice-status");
   const preview = document.getElementById("voice-preview");
+  const autoSend = input.form.hasAttribute("data-voice-only");
+  const cancel = document.getElementById("cancel-voice");
+  let cancelled = false;
   let recorder, stream, timer, url;
   let busy = false;
   function showFile() {
@@ -48,6 +51,7 @@ function encodeVoice(samples, rate) {
     stream?.getTracks().forEach(track => track.stop());
     busy = record.disabled = input.disabled = clear.disabled = false;
     stop.hidden = true;
+    if (cancel) cancel.hidden = true;
   }
   input.onchange = showFile;
   clear.onclick = () => { input.value = ""; showFile(); };
@@ -64,6 +68,7 @@ function encodeVoice(samples, rate) {
   }
   record.hidden = false;
   record.onclick = async () => {
+    cancelled = false;
     busy = record.disabled = input.disabled = clear.disabled = true;
     try {
       stream = await navigator.mediaDevices.getUserMedia({audio: true});
@@ -74,7 +79,13 @@ function encodeVoice(samples, rate) {
         stream.getTracks().forEach(track => track.stop());
         clearTimeout(timer);
         stop.hidden = true;
+        if (cancelled) {
+          release();
+          status.textContent = "Recording cancelled.";
+          return;
+        }
         status.textContent = "Preparing recording…";
+        let recorded = false;
         try {
           const rate = 16000;
           const context = new OfflineAudioContext(1, 1, rate);
@@ -85,15 +96,21 @@ function encodeVoice(samples, rate) {
           transfer.items.add(encodeVoice(samples, rate));
           input.files = transfer.files;
           showFile();
+          recorded = true;
         } catch {
           status.textContent = "Recording could not be attached. Try again or choose a WAV file.";
         } finally {
           release();
         }
+        if (autoSend && recorded && !cancelled) {
+          status.textContent = "Sending your voice report…";
+          input.form.requestSubmit();
+        }
       };
       recorder.start();
       stop.hidden = false;
-      status.textContent = "Recording… Stops automatically after 60 seconds.";
+      if (cancel) cancel.hidden = false;
+      status.textContent = autoSend ? "Recording… Sending automatically after 60 seconds." : "Recording… Stops automatically after 60 seconds.";
       timer = setTimeout(() => { if (recorder.state === "recording") recorder.stop(); }, 60000);
     } catch {
       release();
@@ -101,5 +118,12 @@ function encodeVoice(samples, rate) {
     }
   };
   stop.onclick = () => { if (recorder?.state === "recording") recorder.stop(); };
-  window.addEventListener("pagehide", () => stream?.getTracks().forEach(track => track.stop()));
+  if (cancel) cancel.onclick = () => {
+    cancelled = true;
+    if (recorder?.state === "recording") recorder.stop();
+  };
+  window.addEventListener("pagehide", () => {
+    cancelled = true;
+    stream?.getTracks().forEach(track => track.stop());
+  });
 })();

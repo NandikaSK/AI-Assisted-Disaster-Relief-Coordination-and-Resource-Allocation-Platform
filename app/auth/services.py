@@ -6,6 +6,7 @@ from sqlalchemy import select
 
 from app.extensions import db
 from app.models import Role, User, Volunteer
+from app.models.user import REGISTRATION_ROLES
 
 
 def normalize_email(email: str) -> str:
@@ -25,6 +26,8 @@ def find_user_by_email(email: str) -> User | None:
 
 def register_user(*, full_name: str, email: str, phone: str, password: str, role: str) -> User:
     """Create a public account after enforcing unique email and phone details."""
+    if role not in REGISTRATION_ROLES:
+        raise ValueError("Choose a volunteer, NGO or donor account.")
     normalized_email = normalize_email(email)
     normalized_phone = normalize_phone(phone)
     if db.session.scalar(select(User.id).where(User.email == normalized_email)) is not None:

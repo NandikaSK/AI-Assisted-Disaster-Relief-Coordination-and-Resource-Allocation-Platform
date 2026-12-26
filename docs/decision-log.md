@@ -40,3 +40,9 @@
 - Rank candidates for verified, assigned and in-progress requests. Available volunteers must cover at least one need through both a selected category and a matching skill. Calculate workload from approved, accepted and in-progress assignments. Recheck eligibility during approval and save the score and reasons with the decision.
 - A request-volunteer pair has one decision record. Its events preserve approvals, declines, progress notes, cancellations and completion. An active assignment grants the volunteer access to its request. Once the assignment ends, ordinary ownership rules apply.
 - Use Flask's test clients and explicit app contexts for database assertions. A pytest-flask autouse context previously shared Flask-Login's cached user between distinct client sessions. Project pytest settings disable that optional plugin even in older virtual environments.
+
+### Revised dispatch and duplicate review
+
+- Dispatch one offer on submission and record a system event. Verification remains a separate human decision. Retain explicit availability, skill, category and capacity checks. Count other accepted, in-progress and completed assignments for the same request, excluding cancelled and declined offers.
+- Confirming a duplicate deletes the newer report, its media and assignments. Preserve the request codes and duplicate review decision. A failed file deletion remains retryable after the database commits.
+- Keep voice intake separate from text screening. Record up to 60 seconds and validate PCM WAV samples server-side. Free-text skills are visible to coordinators; predefined skills and categories determine matching.

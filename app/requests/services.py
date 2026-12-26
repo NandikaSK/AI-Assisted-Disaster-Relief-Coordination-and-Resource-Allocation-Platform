@@ -1,11 +1,13 @@
 """Persist intake and history together, and scope queries to the signed-in user."""
 
 from uuid import uuid4
+from sqlalchemy import null
 
 from app.extensions import db
 from app.ml.priority_service import recommend
 from app.ml.duplicate_service import flag_new_submission
 from app.models import EmergencyRequest, RequestStatusHistory, Role, Volunteer, VolunteerAssignment
+from app.models.emergency_request import STRUCTURED_FIELDS
 from app.volunteers.matching import ACTIVE
 from app.volunteers.services import dispatch_waiting, lock_dispatch, set_request_state
 from .forms import NEEDS
@@ -13,7 +15,7 @@ from .images import save_photo
 from .voice import save_voice
 
 REVIEWERS = (Role.AUTHORITY, Role.ADMIN)
-PARTICIPANTS = (Role.AFFECTED_PERSON, Role.VOLUNTEER, *REVIEWERS)
+PARTICIPANTS = (Role.VOLUNTEER, *REVIEWERS)
 NEXT_STATUS = {"submitted": "under_verification", "under_verification": "verified",
                "verified": "in_progress", "assigned": "in_progress", "in_progress": "completed"}
 INTAKE_FIELDS = ("affected_person_name", "contact_number", "disaster_type", "description",
@@ -34,18 +36,17 @@ def visible_requests(user):
     return query
 
 
-def submit(form, user):
-    quantities = {key: form[key].data for key in NEEDS if form[key].data}
-    report = EmergencyRequest(
-        **{name: form[name].data for name in INTAKE_FIELDS},
-        **{f"{key}_required": key in quantities for key in NEEDS},
-        request_code=uuid4().hex, submitted_by_id=user.id,
-        affected_user_id=user.id if user.has_role(Role.AFFECTED_PERSON) else None,
-        people_trapped=form.trapped_count.data > 0, assistance_quantities=quantities,
-        status="submitted")
-    report.status_history.append(RequestStatusHistory(new_status="submitted", changed_by_id=user.id))
-    report.recommended_priority, report.priority_source = recommend(report)
-    path = save_photo(form.image.data)
+def submit(form, user=None, *, voice_only=False):
+    if voice_only:
+        # Explicit SQL NULL prevents model defaults from inventing counts or negative indicators.
+        report = EmergencyRequest(voice_only=True, **{field: null() for field in STRUCTURED_FIELDS})
+    else:
+        report = structured_report(form)
+    report.request_code = uuid4().hex
+    report.submitted_by_id = user.id if user else None
+    report.status = "submitted"
+    report.status_history.append(RequestStatusHistory(new_status="submitted", changed_by_id=report.submitted_by_id))
+    path = None if voice_only else save_photo(form.image.data)
     voice = None
     try:
         voice = save_voice(form.voice.data)
@@ -53,8 +54,9 @@ def submit(form, user):
         report.image_filename = path.name if path else None
         lock_dispatch()
         db.session.add(report)
-        flag_new_submission(report)
-        dispatch_waiting(report)
+        if not voice_only:
+            flag_new_submission(report)
+            dispatch_waiting(report)
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -63,6 +65,16 @@ def submit(form, user):
         if voice:
             voice.unlink(missing_ok=True)
         raise
+    return report
+
+
+def structured_report(form):
+    quantities = {key: form[key].data for key in NEEDS if form[key].data}
+    report = EmergencyRequest(
+        **{name: form[name].data for name in INTAKE_FIELDS},
+        **{f"{key}_required": key in quantities for key in NEEDS},
+        people_trapped=form.trapped_count.data > 0, assistance_quantities=quantities)
+    report.recommended_priority, report.priority_source = recommend(report)
     return report
 
 

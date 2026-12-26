@@ -13,23 +13,30 @@
 </div>
 {% endmacro %}
 {% block content %}
+{% if current_user.is_authenticated %}
 <a href="{{ url_for('requests.index') }}">Back to requests</a>
-<h1 class="mt-3">Report an emergency</h1>
-{% if current_user.role != 'affected_person' %}<p>Enter the details of the person you are reporting for.</p>{% endif %}
+{% else %}<a href="{{ url_for('main.home') }}">Back to homepage</a>{% endif %}
+{% if voice_only %}
+<h1 class="mt-3">Send a voice-only report</h1>
+<p>Say where you are, what happened and what help you need. Include a landmark or callback number if you can.</p>
+<form method="post" enctype="multipart/form-data" class="card p-4" data-voice-only>
+  {{ form.hidden_tag() }}
+  {% include "requests/_voice.html" %}
+  <button class="btn btn-primary btn-lg mt-3">Send attached recording</button>
+</form>
+<p class="mt-3"><a href="{{ url_for('requests.new') }}">Use the written form</a></p>
+{% else %}
+<h1 class="mt-3">Register an emergency</h1>
+<a class="btn btn-primary btn-lg mb-3" href="{{ url_for('requests.new', mode='voice') }}">Send a voice-only report</a>
+<h2 class="h4">Use the written form</h2>
+<p>Enter the contact and location of the person who needs assistance.</p>
 <form method="post" enctype="multipart/form-data" class="card p-4">
   {{ form.hidden_tag() }}
   <fieldset><legend>Person and location</legend>
     {{ fields(('affected_person_name','contact_number','district','location_description','latitude','longitude','accessibility')) }}
   </fieldset>
   <fieldset class="mt-4"><legend>Emergency details</legend>
-    <div class="mb-3" id="voice-message">
-      {{ fields(('voice',)) }}
-      <button type="button" class="btn btn-outline-primary mt-2" id="record-voice" hidden>Record voice message</button>
-      <button type="button" class="btn btn-outline-secondary mt-2" id="stop-voice" hidden>Stop recording</button>
-      <button type="button" class="btn btn-link mt-2" id="clear-voice" hidden>Remove recording</button>
-      <p id="voice-status" role="status">The assigned volunteer and authorities can hear this message. You can record the description and assistance details.</p>
-      <audio id="voice-preview" controls hidden></audio>
-    </div>
+    {% include "requests/_voice.html" %}
     {{ fields(('disaster_type','reported_severity','description','people_affected','trapped_count','children_count','elderly_count','other_vulnerable_count')) }}
     <div class="form-check mt-3">{{ form.has_medical_emergency(class_="form-check-input") }} {{ form.has_medical_emergency.label(class_="form-check-label") }}</div>
   </fieldset>
@@ -39,5 +46,6 @@
   </fieldset>
   <div class="mt-4"><button class="btn btn-primary">Submit request</button></div>
 </form>
+{% endif %}
 <script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
 {% endblock %}

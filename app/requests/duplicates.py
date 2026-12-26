@@ -10,13 +10,12 @@ from wtforms import SelectField, TextAreaField
 from wtforms.validators import Length
 
 from app.extensions import db
-from app.models import DuplicateFlag, EmergencyRequest
-from app.models.assignment import AssignmentEvent
-from app.volunteers.matching import ACTIVE
-from app.volunteers.services import dispatch_waiting, lock_dispatch
+from app.models import DuplicateFlag
+from app.volunteers.services import lock_dispatch
 from app.models.emergency_request import DUPLICATE_FLAG_STATUSES
 from app.services.permissions import roles_required
 from .services import REVIEWERS
+from .removal import clean_removed_files, remove_confirmed_report
 
 bp = Blueprint("duplicates", __name__, url_prefix="/authority/duplicates")
 
@@ -58,24 +57,31 @@ def review(flag_id):
         db.session.rollback()
         abort(409, "This pair has already been reviewed.")
     if form.decision.data == "confirmed":
-        newer, earlier = flag.request, flag.possible_duplicate
-        if newer.duplicate_of_id or earlier.duplicate_of_id:
-            abort(409, "This pair contains an archived request.")
-        newer.duplicate_of_id = earlier.id
-        # Flatten existing links when an earlier survivor is itself confirmed as a duplicate.
-        db.session.execute(db.update(EmergencyRequest).where(EmergencyRequest.duplicate_of_id == newer.id)
-                           .values(duplicate_of_id=earlier.id))
-        for item in newer.volunteer_assignments:
-            if item.status in ACTIVE:
-                item.status = "cancelled"
-                item.events.append(AssignmentEvent(actor_id=current_user.id, status="cancelled",
-                                                   note="Request archived after duplicate review"))
-        db.session.execute(db.update(DuplicateFlag).where(DuplicateFlag.status == "pending",
-            db.or_(DuplicateFlag.request_id == newer.id, DuplicateFlag.possible_duplicate_id == newer.id))
-            .values(status="dismissed", reviewed_by_id=current_user.id, reviewed_at=datetime.now(timezone.utc),
-                    review_note="Closed because a report in this pair was archived."))
-        dispatch_waiting(earlier)
-        dispatch_waiting()
+        remove_confirmed_report(flag)
     db.session.commit()
-    flash("Newer report archived." if form.decision.data == "confirmed" else "Match dismissed.", "success")
+    if form.decision.data == "confirmed":
+        flash_removal(flag)
+    else:
+        flash("Match dismissed.", "success")
     return redirect(url_for("duplicates.queue", status=form.decision.data))
+
+
+def flash_removal(flag):
+    if clean_removed_files(flag):
+        flash("Duplicate request and its assignments deleted.", "success")
+    else:
+        flash("Duplicate request deleted. Retry attachment cleanup in the Confirmed tab.", "warning")
+
+
+@bp.post("/<int:flag_id>/remove")
+@roles_required(*REVIEWERS)
+def remove_previous(flag_id):
+    lock_dispatch()
+    flag = db.get_or_404(DuplicateFlag, flag_id)
+    if flag.status != "confirmed":
+        abort(409)
+    if flag.request_id:
+        remove_confirmed_report(flag)
+        db.session.commit()
+    flash_removal(flag)
+    return redirect(url_for("duplicates.queue", status="confirmed"))

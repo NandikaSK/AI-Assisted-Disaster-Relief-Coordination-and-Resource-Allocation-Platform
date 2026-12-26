@@ -61,7 +61,16 @@ def assignments():
     ).order_by(VolunteerAssignment.updated_at.desc(), VolunteerAssignment.id.desc())
     profile = current_user.volunteer_profile
     ready = profile and profile.is_available and supported_categories(profile.skills, profile.assistance_categories)
-    return render_template("volunteers/assignments.html", page=db.paginate(query, per_page=20), ready=ready,
+    page = db.paginate(query, per_page=20)
+    others = {}
+    if page.items:
+        # Only aggregate requests already visible on this volunteer's page.
+        others = dict(db.session.execute(db.select(VolunteerAssignment.request_id, db.func.count())
+            .where(VolunteerAssignment.request_id.in_([item.request_id for item in page.items]),
+                   VolunteerAssignment.volunteer_id != profile.id,
+                   VolunteerAssignment.status.in_(("accepted", "in_progress", "completed")))
+            .group_by(VolunteerAssignment.request_id)).all())
+    return render_template("volunteers/assignments.html", page=page, ready=ready, others=others,
                            actions=VOLUNTEER_ACTIONS, active=ACTIVE)
 
 

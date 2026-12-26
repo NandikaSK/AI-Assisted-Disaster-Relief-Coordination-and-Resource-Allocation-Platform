@@ -15,7 +15,6 @@ dashboard_bp = Blueprint("dashboard", __name__, url_prefix="/dashboard")
 
 
 ROLE_DASHBOARDS = {
-    Role.AFFECTED_PERSON.value: "dashboard.affected_person",
     Role.VOLUNTEER.value: "dashboard.volunteer",
     Role.NGO.value: "dashboard.ngo",
     Role.DONOR.value: "dashboard.donor",
@@ -36,9 +35,8 @@ def index():
 
 
 @dashboard_bp.get("/affected-person")
-@roles_required(Role.AFFECTED_PERSON)
 def affected_person():
-    return _render_dashboard("Affected Person Dashboard", "Track your submitted emergency requests securely.")
+    return redirect(url_for("requests.new"))
 
 
 @dashboard_bp.get("/volunteer")

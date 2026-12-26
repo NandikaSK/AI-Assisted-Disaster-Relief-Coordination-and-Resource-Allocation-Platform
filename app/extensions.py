@@ -36,6 +36,7 @@ def load_user(user_id: str):
     from app.models.user import User
 
     try:
-        return db.session.get(User, int(user_id))
+        user = db.session.get(User, int(user_id))
+        return user if user and user.can_sign_in else None
     except (TypeError, ValueError):
         return None

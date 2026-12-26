@@ -13,7 +13,6 @@ from app.models.user import Role
 
 
 PUBLIC_ROLE_CHOICES = (
-    SelectChoice(Role.AFFECTED_PERSON.value, "Affected Person"),
     SelectChoice(Role.VOLUNTEER.value, "Volunteer"),
     SelectChoice(Role.NGO.value, "NGO Representative"),
     SelectChoice(Role.DONOR.value, "Donor"),

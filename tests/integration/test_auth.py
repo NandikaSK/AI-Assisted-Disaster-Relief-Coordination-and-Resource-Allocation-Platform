@@ -9,7 +9,7 @@ def _registration_data(**overrides):
         "full_name": "Anjali Nair",
         "email": "anjali@example.com",
         "phone": "+919876543210",
-        "role": Role.AFFECTED_PERSON.value,
+        "role": Role.DONOR.value,
         "password": "SafePassword123",
         "confirm_password": "SafePassword123",
     }
@@ -27,7 +27,7 @@ def test_registration_hashes_password_and_creates_user(client, app):
         assert user is not None
         assert user.password_hash != "SafePassword123"
         assert user.check_password("SafePassword123")
-        assert user.role == Role.AFFECTED_PERSON.value
+        assert user.role == Role.DONOR.value
 
 
 def test_registration_rejects_duplicate_email(client):
@@ -75,6 +75,22 @@ def test_csrf_rejects_unprotected_registration(app):
     app.config["WTF_CSRF_ENABLED"] = True
     response = app.test_client().post("/auth/register", data=_registration_data())
     assert response.status_code == 400
+
+
+def test_public_form_rejects_affected_person_accounts(client, app):
+    assert b'value="affected_person"' not in client.get("/auth/register").data
+    response = client.post("/auth/register", data=_registration_data(role="affected_person"))
+    assert b"Not a valid choice" in response.data
+    with app.app_context():
+        assert db.session.scalar(db.select(User)) is None
+
+
+def test_cli_still_provisions_authorities(app):
+    result = app.test_cli_runner().invoke(args=["create-authority", "--name", "District Office",
+        "--email", "office@example.com", "--phone", "9876543211", "--password", "ExamplePassword123"])
+    assert result.exit_code == 0, result.output
+    with app.app_context():
+        assert db.session.scalar(db.select(User)).role == "authority"
 
 
 def test_login_rejects_external_redirect(client):

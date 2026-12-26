@@ -10,7 +10,7 @@
   <thead><tr><th>Request ID</th><th>District</th><th>Disaster</th><th>Status</th><th>Received (UTC)</th></tr></thead>
   <tbody>{% for report in page.items %}
   <tr><td><a href="{{ url_for('requests.detail', code=report.request_code) }}">{{ report.request_code }}</a></td>
-    <td>{{ report.district }}</td><td>{{ report.disaster_type }}</td>
+    <td>{{ report.district or 'Unspecified' }}</td><td>{{ 'Voice-only report' if report.voice_only else report.disaster_type }}</td>
     <td>{{ 'Archived duplicate' if report.duplicate_of_id else report.status|replace('_',' ')|title }}</td><td>{{ report.submitted_at.strftime('%Y-%m-%d %H:%M') }}</td></tr>
   {% endfor %}</tbody>
 </table></div>

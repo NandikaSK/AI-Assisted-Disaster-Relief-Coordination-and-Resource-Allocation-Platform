@@ -23,9 +23,11 @@ def register_commands(app: Flask) -> None:
     @click.option("--admin", is_flag=True, help="Create an administrator instead of an authority user.")
     def create_authority(name: str, email: str, phone: str, password: str, admin: bool) -> None:
         """Provision a privileged account outside public registration."""
+        role = Role.ADMIN.value if admin else Role.AUTHORITY.value
         form = RegistrationForm(data={"full_name": name, "email": email, "phone": phone,
                                       "password": password, "confirm_password": password,
-                                      "role": Role.AFFECTED_PERSON.value}, meta={"csrf": False})
+                                      "role": role}, meta={"csrf": False})
+        form.role.choices = [role]
         if not form.validate():
             raise click.ClickException("Invalid account details: " + "; ".join(
                 f"{field}: {', '.join(errors)}" for field, errors in form.errors.items()
@@ -39,7 +41,7 @@ def register_commands(app: Flask) -> None:
             full_name=name.strip(),
             email=email,
             phone=phone,
-            role=Role.ADMIN.value if admin else Role.AUTHORITY.value,
+            role=role,
         )
         user.set_password(password)
         db.session.add(user)

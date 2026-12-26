@@ -1,0 +1,12 @@
+<div class="mb-3" id="voice-message">
+  {% if voice_only %}<p>Start once and speak for up to 60 seconds. Your recording will be sent when time runs out, or you can send it sooner.</p>{% endif %}
+  <button type="button" class="btn btn-primary btn-lg" id="record-voice" hidden>{{ 'Record and send voice report' if voice_only else 'Record voice message' }}</button>
+  <button type="button" class="btn btn-primary btn-lg" id="stop-voice" hidden>{{ 'Stop and send now' if voice_only else 'Stop recording' }}</button>
+  {% if voice_only %}<button type="button" class="btn btn-outline-secondary btn-lg" id="cancel-voice" hidden>Cancel recording</button>{% endif %}
+  <p id="voice-status" role="status">Authorities and assigned volunteers can hear this recording.</p>
+  {{ form.voice.label(class_="form-label") }}
+  {{ form.voice(class_="form-control") }}
+  {% for error in form.voice.errors %}<p class="text-danger" role="alert">{{ error }}</p>{% endfor %}
+  <button type="button" class="btn btn-link mt-2" id="clear-voice" hidden>Remove recording</button>
+  <audio id="voice-preview" controls hidden></audio>
+</div>

@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Review possible duplicates</h1>
 <p>Confirm only if both reports describe the same assistance need. Nearby households may need help independently.</p>
-<p>Confirming keeps the earlier report in the queue, archives the newer report and cancels its active assignments.</p>
+<p>Confirming permanently deletes the newer report, its attachments and its volunteer assignments. The earlier report stays available.</p>
 <nav class="nav nav-pills mb-3" aria-label="Review status">
 {% for tab in states %}
   <a class="nav-link {{ 'active' if state == tab }}" href="{{ url_for('duplicates.queue', status=tab) }}">{{ tab|title }}</a>
@@ -23,10 +23,12 @@
   {% for report in (flag.request, flag.possible_duplicate) %}
     <section class="col-md-6 text-break">
       <h3 class="h6">{{ 'New report' if loop.first else 'Earlier report' }}</h3>
+      {% if report %}
       <a href="{{ url_for('requests.detail', code=report.request_code) }}">{{ report.request_code }}</a>
       <p>{{ report.affected_person_name }} · {{ report.district }} · {{ report.location_description }}<br>
          {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
       <p>{{ report.description }}</p><p>Assistance: {{ report.required_assistance }}</p>
+      {% else %}<p>Deleted · {{ flag.removed_request_code if loop.first else flag.removed_earlier_code }}</p>{% endif %}
     </section>
   {% endfor %}
   </div>
@@ -35,12 +37,17 @@
     {{ form.hidden_tag() }}
     <label class="form-label" for="note-{{ flag.id }}">Review note (optional)</label>
     {{ form.note(id='note-' ~ flag.id, class_='form-control mb-2', rows=2) }}
-    <button name="decision" value="confirmed" class="btn btn-primary">Confirm duplicate</button>
+    <button name="decision" value="confirmed" class="btn btn-danger">Confirm and delete newer report</button>
     <button name="decision" value="dismissed" class="btn btn-outline-secondary">Dismiss match</button>
   </form>
   {% else %}
     <p>{{ state|title }} by {{ flag.reviewed_by.full_name }} · {{ flag.reviewed_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
     {% if flag.review_note %}<p>{{ flag.review_note }}</p>{% endif %}
+    {% if state == 'confirmed' and ((flag.request and flag.possible_duplicate) or flag.files_to_remove) %}
+    <form method="post" action="{{ url_for('duplicates.remove_previous', flag_id=flag.id) }}">
+      {{ form.hidden_tag() }}
+      <button class="btn btn-outline-danger">{{ 'Delete previously confirmed duplicate' if flag.request else 'Retry attachment cleanup' }}</button>
+    </form>{% endif %}
   {% endif %}
 </article>
 {% else %}<p>No {{ state }} matches.</p>{% endfor %}

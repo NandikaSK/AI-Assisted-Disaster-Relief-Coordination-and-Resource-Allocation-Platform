@@ -9,6 +9,8 @@
       <div class="card-body p-4 p-md-5">
         <p class="text-uppercase text-primary fw-semibold small">Secure access</p>
         <h1 class="h2 mb-3">Sign in</h1>
+        <p>For volunteers, NGOs, donors, government authorities and administrators.</p>
+        <p>Need help? <a href="{{ url_for('requests.new') }}">Register an emergency without signing in</a>.</p>
         <form method="post" novalidate>
           {{ form.hidden_tag() }}
           <div class="mb-3">

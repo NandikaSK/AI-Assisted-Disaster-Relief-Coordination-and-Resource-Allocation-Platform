@@ -82,6 +82,7 @@ def flag_new_submission(report):
     cutoff = report.submitted_at - timedelta(hours=WINDOW_HOURS)
     candidates = db.session.scalars(db.select(EmergencyRequest).where(
         EmergencyRequest.id != report.id,
+        EmergencyRequest.voice_only.is_(False),
         EmergencyRequest.duplicate_of_id.is_(None),
         EmergencyRequest.status.not_in(("completed", "rejected")),
         EmergencyRequest.submitted_at >= cutoff,

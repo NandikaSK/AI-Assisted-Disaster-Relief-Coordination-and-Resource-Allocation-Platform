@@ -4,20 +4,21 @@
 
 {% block content %}
 <section class="p-4 p-md-5 mb-4 bg-white border rounded-3 shadow-sm">
-  <p class="text-uppercase text-primary fw-semibold mb-2">System foundation</p>
   <h1 class="display-6 fw-bold">Disaster Relief Coordination Platform</h1>
   <p class="lead mb-0">
-    A secure platform foundation for coordinated disaster response. Emergency coordination features are introduced phase by phase.
+    Tell the relief team where help is needed. You can register an emergency without an account.
   </p>
   <div class="mt-4 d-flex flex-wrap gap-2">
-    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create an account</a>
-    <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Sign in</a>
+    {% if not current_user.is_authenticated or current_user.role in ('volunteer','authority','admin') %}
+    <a class="btn btn-primary" href="{{ url_for('requests.new') }}">Register an emergency</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('requests.new', mode='voice') }}">Send a voice-only report</a>
+    {% endif %}
+    {% if current_user.is_authenticated %}
+    <a class="btn btn-outline-primary" href="{{ url_for('dashboard.index') }}">Open dashboard</a>
+    {% else %}
+    <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Relief team sign-in</a>
+    {% endif %}
   </div>
 </section>
 
-<section class="row g-3" aria-label="Platform capabilities under development">
-  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Emergency reporting</h2><p class="mb-0">Validated requests and lifecycle tracking.</p></div></div></div>
-  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Human-led AI support</h2><p class="mb-0">Recommendations remain subject to authority approval.</p></div></div></div>
-  <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Coordinated response</h2><p class="mb-0">Volunteer, resource, and location support will follow.</p></div></div></div>
-</section>
 {% endblock %}

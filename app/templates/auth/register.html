@@ -9,7 +9,7 @@
       <div class="card-body p-4 p-md-5">
         <p class="text-uppercase text-primary fw-semibold small">Account registration</p>
         <h1 class="h2">Join ReliefCoord</h1>
-        <p class="text-muted">Register for the role that matches how you will participate in relief operations.</p>
+        <p>Choose a volunteer, NGO or donor account. If you need assistance, <a href="{{ url_for('requests.new') }}">register an emergency without an account</a>.</p>
         <form method="post" novalidate>
           {{ form.hidden_tag() }}
           <div class="row g-3">

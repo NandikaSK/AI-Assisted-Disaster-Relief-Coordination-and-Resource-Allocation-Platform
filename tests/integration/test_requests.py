@@ -1,19 +1,24 @@
 """Exercise the request workflow through the same HTTP routes as the browser."""
 
 from io import BytesIO
+import re
+import wave
 
 import pytest
 from PIL import Image
 
 from app.extensions import db
-from app.models import EmergencyRequest, User
+from app.models import EmergencyRequest, User, Volunteer, VolunteerAssignment
 from app.models import DuplicateFlag
 
 
-@pytest.fixture
-def sign_in(client, app, tmp_path):
+@pytest.fixture(autouse=True)
+def private_uploads(app, tmp_path):
     app.config["UPLOAD_FOLDER"] = str(tmp_path)
 
+
+@pytest.fixture
+def sign_in(client, app):
     def enter(role, index=1):
         email = f"{role}{index}@example.com"
         with app.app_context():
@@ -35,6 +40,74 @@ def payload(**changes):
                   food=4, water=5, shelter=0, medical=0, rescue=2, required_assistance="Need transport")
     fields.update(changes)
     return fields
+
+
+def voice_clip():
+    clip = BytesIO()
+    with wave.open(clip, "wb") as output:
+        output.setparams((1, 2, 16000, 1600, "NONE", "not compressed"))
+        output.writeframes(bytes(3200))
+    clip.seek(0)
+    return clip, "message.wav"
+
+
+def detail_from_receipt(client, receipt):
+    assert receipt.startswith("/requests/receipt/")
+    response = client.get(receipt)
+    assert response.status_code == 200 and response.cache_control.no_store
+    code = re.search(rb"<code>([0-9a-f]{32})</code>", response.data)[1].decode()
+    return "/requests/" + code
+
+
+def test_voice_only_intake_review_and_dispatch(client, app, sign_in):
+    path = "/requests/new?mode=voice"
+    page = client.get(path)
+    assert b"Record and send voice report" in page.data and b'name="contact_number"' not in page.data
+    sign_in("volunteer", 4)
+    with app.app_context():
+        user = db.session.scalar(db.select(User).filter_by(role="volunteer"))
+        db.session.add(Volunteer(user=user, skills=["First aid"], assistance_categories=["medical"], is_available=True))
+        db.session.commit()
+    client.post("/auth/logout")
+    receipt = client.post(path, data={"voice": voice_clip()}).location
+    details = detail_from_receipt(client, receipt)
+    assert "/auth/login" in client.get(details + "/voice").location
+    with app.app_context():
+        report = db.session.scalar(db.select(EmergencyRequest))
+        assert report.voice_only and report.status == "submitted" and report.voice_filename
+        assert all(value is None for value in (report.people_affected, report.children_count,
+            report.has_medical_emergency, report.contact_number, report.district, report.reported_severity,
+            report.medical_required, report.recommended_priority, report.assistance_quantities))
+        assert not report.volunteer_assignments
+    sign_in("authority", 2)
+    assert b"Voice-only report" in client.get("/dashboard/authority").data
+    assert b"Save needs and match volunteers" in client.get(details).data
+    with client.get(details + "/voice") as response:
+        assert response.mimetype == "audio/wav" and response.data.startswith(b"RIFF")
+    assert client.post(details + "/voice-needs", data={"categories": "unknown"}).status_code == 400
+    assert client.post(details + "/voice-needs", data={"categories": "medical"}).status_code == 302
+    assert client.post(details + "/voice-needs", data={"categories": "medical"}).status_code == 409
+    client.post("/auth/logout")
+    client.post("/auth/login", data={"email":"volunteer4@example.com", "password":"ExamplePassword123"})
+    assert b"Voice-only emergency report" in client.get("/volunteers/assignments").data
+    assert client.post(details + "/voice-needs", data={"categories":"rescue"}).status_code == 403
+    with client.get(details + "/voice") as response:
+        assert response.status_code == 200
+
+
+def test_voice_only_requires_valid_recording_and_csrf(client, app, tmp_path):
+    path = "/requests/new?mode=voice"
+    assert b"Record or attach" in client.post(path, data={}).data
+    assert b"readable PCM" in client.post(path, data={"voice": (BytesIO(b"bad"), "fake.wav")}).data
+    assert not list(tmp_path.iterdir())
+    assert client.post("/requests/new", data={"voice": voice_clip()}).status_code == 200
+    with app.app_context():
+        assert db.session.scalar(db.select(EmergencyRequest)) is None
+    app.config["WTF_CSRF_ENABLED"] = True
+    assert client.post(path, data={"voice": voice_clip()}).status_code == 400
+    token = re.search(rb'name="csrf_token"[^>]*value="([^"]+)"', client.get(path).data)[1].decode()
+    response = client.post(path, data={"voice": voice_clip(), "csrf_token": token})
+    assert response.location.startswith("/requests/receipt/")
 
 
 def test_volunteer_intake_private_photo_and_authority_review(client, app, sign_in):
@@ -61,7 +134,7 @@ def test_volunteer_intake_private_photo_and_authority_review(client, app, sign_i
         assert report.trapped_count == 2 and report.people_trapped
         assert report.has_medical_emergency and report.other_vulnerable_count == 1
 
-    sign_in("affected_person", 2)
+    sign_in("volunteer", 2)
     assert code.encode() not in client.get("/requests/").data
     assert client.get(url).status_code == client.get(url + "/photo").status_code == 404
     sign_in("authority", 3)
@@ -80,25 +153,34 @@ def test_volunteer_intake_private_photo_and_authority_review(client, app, sign_i
         assert report.status == "completed"
 
 
-def test_self_report_identity_and_distinct_ids(client, app, sign_in):
-    sign_in("affected_person")
+def test_guest_receipts_and_distinct_ids(client, app):
+    assert b"Register an emergency" in client.get("/").data
+    assert client.get("/requests/new").status_code == 200
     urls = [client.post("/requests/new", data=payload(status="verified", affected_user_id=999,
                                                       latitude="", longitude="")).location for _ in range(2)]
     assert len(set(urls)) == 2
     with app.app_context():
         for report in db.session.scalars(db.select(EmergencyRequest)):
-            assert report.submitted_by_id == report.affected_user_id
+            assert report.submitted_by_id is None and report.affected_user_id is None
+            assert report.status_history[0].changed_by_id is None
             assert report.status == "submitted" and report.image_filename is None
-    assert client.get(urls[0]).status_code == 200
+        assert db.session.scalar(db.select(User)) is None
+    details = detail_from_receipt(client, urls[0])
+    receipt = client.get(urls[0]).data
+    assert b"Reported Person" not in receipt and b"9876543210" not in receipt and b"East entrance" not in receipt
+    assert client.get(urls[0] + "bad").status_code == 404
+    for path in (details, details + "/voice", details + "/photo", "/requests/"):
+        assert "/auth/login" in client.get(path).location
 
 
 @pytest.mark.parametrize("changes", [
     {"longitude": ""}, {"latitude": "NaN"}, {"trapped_count": 6}, {"other_vulnerable_count": 4},
     {"food": -1}, {"food": 0, "water": 0, "rescue": 0}, {"district": "unknown"},
     {"image": (BytesIO(b"not image data"), "photo.jpg")},
+    {"voice": (BytesIO(b"invalid audio"), "message.wav"), "description": ""},
+    {"description": "", "required_assistance": ""},
 ])
-def test_invalid_intake_creates_no_report(changes, app, client, sign_in, tmp_path):
-    sign_in("affected_person")
+def test_invalid_intake_creates_no_report(changes, app, client, tmp_path):
     assert client.post("/requests/new", data=payload(**changes)).status_code == 200
     with app.app_context():
         assert db.session.scalar(db.select(EmergencyRequest)) is None
@@ -113,10 +195,12 @@ def test_other_roles_cannot_submit_or_browse(role, sign_in, client):
     assert client.get("/requests/").status_code == 403
 
 
-def test_authenticated_intake_still_requires_csrf(client, app, sign_in):
-    sign_in("affected_person")
+def test_public_intake_requires_csrf(client, app):
     app.config["WTF_CSRF_ENABLED"] = True
     assert client.post("/requests/new", data=payload()).status_code == 400
+    page = client.get("/requests/new")
+    token = re.search(rb'name="csrf_token"[^>]*value="([^"]+)"', page.data)[1].decode()
+    assert client.post("/requests/new", data=payload(csrf_token=token)).location.startswith("/requests/receipt/")
 
 
 def test_trained_priority_review_and_override(client, app, sign_in, tmp_path):
@@ -125,11 +209,11 @@ def test_trained_priority_review_and_override(client, app, sign_in, tmp_path):
     metrics = train(synthetic_dataset(), tmp_path)
     assert sum(map(sum, metrics["confusion_matrix"])) == metrics["test_rows"]
     app.config.update(PRIORITY_MODEL_ENABLED=True, MODEL_PATH=str(tmp_path / "priority_model.joblib"))
-    sign_in("affected_person")
-    url = client.post("/requests/new", data=payload(accessibility="Cut off",
+    receipt = client.post("/requests/new", data=payload(accessibility="Cut off",
                       final_priority="low", reported_severity="Critical")).location
-    assert url and b"Priority review" not in client.get(url).data
-    assert client.post(url + "/priority", data={"final_priority": "low"}).status_code == 403
+    url = detail_from_receipt(client, receipt)
+    assert b"Priority review" not in client.get(receipt).data
+    assert "/auth/login" in client.post(url + "/priority", data={"final_priority": "low"}).location
     with app.app_context():
         report = db.session.scalar(db.select(EmergencyRequest))
         assert report.priority_source == "rf-synthetic-v1"
@@ -171,8 +255,8 @@ def test_priority_fallback_preserves_submission(mode, client, app, sign_in, tmp_
 def test_duplicate_review_round_trip(client, app, sign_in, role, decision):
     queue = "/authority/duplicates/"
     assert client.get(queue).status_code == 302
-    sign_in("affected_person")
-    first = client.post("/requests/new", data=payload(description="Water entering homes by east school")).location
+    first = detail_from_receipt(client, client.post("/requests/new",
+                                data=payload(description="Water entering homes by east school")).location)
     sign_in("volunteer", 2)
     second = client.post("/requests/new", data=payload(description="Water entering homes by east school!",
                          affected_person_name="Another household", contact_number="9123456789")).location
@@ -204,17 +288,66 @@ def test_duplicate_review_round_trip(client, app, sign_in, role, decision):
         [flag] = db.session.scalars(db.select(DuplicateFlag)).all()
         assert flag.status == decision and flag.reviewed_at and flag.reviewed_by.role == role
         reports = db.session.scalars(db.select(EmergencyRequest)).all()
-        assert len(reports) == 3
+        assert len(reports) == (2 if decision == "confirmed" else 3)
         assert all(r.status == "submitted" and len(r.status_history) == 1 for r in reports)
         assert all(r.recommended_priority and r.final_priority is None for r in reports)
+    assert client.get(first).status_code == 200
+    assert client.get(second).status_code == (404 if decision == "confirmed" else 200)
 
 
-def test_closed_or_old_requests_excluded_at_intake(client, app, sign_in):
+def test_private_voice_dispatch_and_duplicate_removal(client, app, sign_in, tmp_path):
+    sign_in("volunteer", 4)
+    with app.app_context():
+        user = db.session.scalar(db.select(User).filter_by(role="volunteer"))
+        db.session.add(Volunteer(user=user, skills=["Rescue support"], assistance_categories=["rescue"],
+                                 workload_limit=3, is_available=True))
+        db.session.commit()
+    client.post("/auth/logout")
+    original = detail_from_receipt(client, client.post("/requests/new", data=payload(
+        voice=voice_clip(), description="", required_assistance="")).location)
+    for _ in range(2):
+        receipt = client.post("/requests/new", data=payload(voice=voice_clip())).location
+        newer = detail_from_receipt(client, receipt)
+    def login(email):
+        client.post("/auth/logout")
+        assert client.post("/auth/login", data=dict(email=email,password="ExamplePassword123")).status_code == 302
+    login("volunteer4@example.com")
+    assert newer.rsplit("/", 1)[1].encode() in client.get("/volunteers/assignments").data
+    for url in (original, newer):
+        with client.get(url + "/voice") as response:
+            assert response.status_code == 200 and response.mimetype == "audio/wav"
+            assert response.cache_control.no_store and response.data[:4] == b"RIFF"
+    sign_in("volunteer", 5)
+    assert client.get(newer + "/voice").status_code == 404
+    sign_in("admin", 6)
+    with client.get(newer + "/voice") as response:
+        assert response.status_code == 200
+    with app.app_context():
+        [flag] = db.session.scalars(db.select(DuplicateFlag)).all()
+        action = f"/authority/duplicates/{flag.id}/review"
+        filename = flag.request.voice_filename
+        assignment_id = flag.request.volunteer_assignments[0].id
+        survivor = flag.possible_duplicate.request_code
+    assert client.post(action, data={"decision": "confirmed"}).status_code == 302
+    assert not (tmp_path / filename).exists()
+    assert len(list(tmp_path.glob("*.wav"))) == 2
+    assert client.get(newer).status_code == client.get(newer + "/voice").status_code == 404
+    assert client.get(receipt).status_code == 404
+    assert survivor.encode() in client.get("/requests/").data
+    with app.app_context():
+        assert db.session.get(VolunteerAssignment, assignment_id) is None
+    login("volunteer4@example.com")
+    inbox = client.get("/volunteers/assignments").data
+    assert newer.rsplit("/", 1)[1].encode() not in inbox and survivor.encode() in inbox
+    assert client.get(newer + "/voice").status_code == 404
+    assert client.post(f"/volunteers/assignments/{assignment_id}/accept").status_code == 404
+
+
+def test_closed_or_old_requests_excluded_at_intake(client, app):
     from datetime import timedelta
 
-    sign_in("affected_person")
     for exclusion in ("completed", "rejected", "old"):
-        url = client.post("/requests/new", data=payload()).location
+        url = detail_from_receipt(client, client.post("/requests/new", data=payload()).location)
         with app.app_context():
             report = db.session.scalar(db.select(EmergencyRequest).where(
                 EmergencyRequest.request_code == url.rsplit("/", 1)[1]))

@@ -2,8 +2,8 @@
 
 from flask_wtf import FlaskForm
 from app.ml.priority import ACCESS, LABELS
-from flask_wtf.file import FileField
-from wtforms import (BooleanField, DecimalField, IntegerField, SelectField, StringField,
+from flask_wtf.file import FileField, FileRequired
+from wtforms import (BooleanField, DecimalField, IntegerField, SelectField, SelectMultipleField, StringField,
                      TextAreaField)
 from wtforms.validators import (DataRequired, InputRequired, Length, NumberRange,
                                 Optional, Regexp, ValidationError)
@@ -82,6 +82,16 @@ class RequestForm(FlaskForm):
 class ReviewForm(FlaskForm):
     status = SelectField("Next status", validators=[DataRequired()])
     note = TextAreaField("Update for the reporter (optional)", validators=[Length(max=1000)])
+
+
+class VoiceReportForm(FlaskForm):
+    voice = FileField("Choose a WAV recording", validators=[FileRequired("Record or attach a voice message.")],
+                      render_kw={"accept": ".wav,audio/wav"})
+
+
+class VoiceNeedsForm(FlaskForm):
+    categories = SelectMultipleField("Assistance heard in the recording",
+                                     choices=list(NEEDS), validators=[DataRequired()])
 
 
 class PriorityForm(FlaskForm):

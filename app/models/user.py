@@ -23,6 +23,8 @@ class Role(StrEnum):
 
 
 ROLE_VALUES = tuple(role.value for role in Role)
+REGISTRATION_ROLES = (Role.VOLUNTEER, Role.NGO, Role.DONOR)
+LOGIN_ROLES = (*REGISTRATION_ROLES, Role.AUTHORITY, Role.ADMIN)
 
 
 class User(UserMixin, db.Model):
@@ -86,6 +88,10 @@ class User(UserMixin, db.Model):
         """Return whether the user belongs to one of the supplied roles."""
         accepted_roles = {role.value if isinstance(role, Role) else role for role in roles}
         return self.role in accepted_roles
+
+    @property
+    def can_sign_in(self) -> bool:
+        return self.is_active and self.role in LOGIN_ROLES
 
     def __repr__(self) -> str:
         return f"<User id={self.id} role={self.role!r}>"

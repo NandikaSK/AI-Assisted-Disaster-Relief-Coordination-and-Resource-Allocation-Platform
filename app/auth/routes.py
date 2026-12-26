@@ -51,7 +51,7 @@ def login():
     form = LoginForm()
     if form.validate_on_submit():
         user = find_user_by_email(form.email.data)
-        if user is None or not user.is_active or not user.check_password(form.password.data):
+        if user is None or not user.can_sign_in or not user.check_password(form.password.data):
             flash("Invalid email address or password.", "danger")
         else:
             session.clear()

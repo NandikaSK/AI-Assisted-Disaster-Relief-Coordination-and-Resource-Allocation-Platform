@@ -39,6 +39,7 @@ class VolunteerAssignment(db.Model):
         db.CheckConstraint(f"status IN {ASSIGNMENT_STATUSES}", name="ck_assignments_valid_status"),
         db.UniqueConstraint("request_id", "volunteer_id", name="uq_assignment_request_volunteer"),
         db.Index("ix_assignments_volunteer_status", "volunteer_id", "status"),
+        {"sqlite_autoincrement": True},
     )
 
 

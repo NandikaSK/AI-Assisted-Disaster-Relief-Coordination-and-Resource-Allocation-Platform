@@ -169,6 +169,32 @@ def test_dispatch_and_acceptance_precede_verification(app, dispatch):
         assert db.session.scalar(db.select(EmergencyRequest).filter_by(request_code="report1")).status == "in_progress"
 
 
+def test_other_acceptances_exclude_self_and_cancelled_volunteers(app, dispatch):
+    first, authority, _, second = dispatch.values()
+    open_report(app, "report1", "submitted")
+    first.post("/volunteers/profile", data=profile_fields())
+    second.post("/volunteers/profile", data=profile_fields(full_name="Second Responder", phone="9876543212"))
+    with app.app_context():
+        volunteer_id = db.session.scalar(db.select(Volunteer.id).join(User).where(User.phone == "9876543212"))
+    assert authority.post(f"/volunteers/matches/report1/{volunteer_id}/approve").status_code == 302
+    with app.app_context():
+        assignments = db.session.scalars(db.select(VolunteerAssignment).order_by(VolunteerAssignment.id)).all()
+        first_path, second_path = [f"/volunteers/assignments/{item.id}/" for item in assignments]
+    def other_count(client, expected):
+        inbox = client.get("/volunteers/assignments").data
+        assert f"Other volunteers who accepted this task: <strong>{expected}</strong>".encode() in inbox
+    other_count(first, 0)
+    assert first.post(first_path + "accept").status_code == 302
+    other_count(first, 0)
+    other_count(second, 1)
+    assert second.post(second_path + "accept").status_code == 302
+    assert second.post(second_path + "start").status_code == 302
+    other_count(first, 1)
+    assert b"Second Responder" not in first.get("/volunteers/assignments").data
+    assert authority.post(second_path + "cancel").status_code == 302
+    other_count(first, 0)
+
+
 def test_recheck_before_approval_decline_dismiss(app, dispatch):
     owner, authority, _, _ = dispatch.values()
     fields = profile_fields()

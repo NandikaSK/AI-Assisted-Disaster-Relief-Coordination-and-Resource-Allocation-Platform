@@ -4,9 +4,10 @@
 {% block content %}
 <h1>My assignments</h1>
 {% for item in page.items %}
-<article class="card p-3 mb-3"><h2 class="h5">{{ item.request.disaster_type }} · {{ item.request.district }}</h2>
+<article class="card p-3 mb-3"><h2 class="h5">{{ 'Voice-only emergency report' if item.request.voice_only else item.request.disaster_type ~ ' · ' ~ item.request.district }}</h2>
 <p>Request {{ item.request.request_code }} · {{ 'Automatically assigned' if item.status == 'approved' and not item.approved_by_id else item.status|replace('_',' ')|title }}</p>
 {% if item.status in active %}
+<p>Other volunteers who accepted this task: <strong>{{ others.get(item.request_id, 0) }}</strong></p>
 <p><a href="{{ url_for('requests.detail', code=item.request.request_code) }}">View request and contact details</a></p>
 {% endif %}
 {{ history(item) }}

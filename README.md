@@ -47,13 +47,13 @@ flask --app run.py db upgrade
 python run.py
 ```
 
-Open [http://127.0.0.1:5000](http://127.0.0.1:5000) and sign in.
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). Choose **Register an emergency** for public reporting or **Relief team sign-in** for an operational account.
 
 ## Reporting and reviewing requests
 
-Choose **Report an emergency** on the affected-person or volunteer dashboard. Enter the affected person's contact, location, counts, and assistance quantities. The form accepts a district and landmark when exact coordinates are unknown. A successful submission shows a unique request ID and a timestamp in UTC. **View requests** reopens the report and its status history.
+Anyone can choose **Register an emergency** on the homepage and either fill out the written form or send a voice-only report. The written form collects contact information, location, counts and assistance quantities. A voice-only submission requires just the recording. After submission, bookmark the private receipt link. It shows the request ID, submission time and current status. Keep a persistent `SECRET_KEY` so bookmarked receipts continue to work across restarts.
 
-Volunteers can track reports they submit on behalf of another person. An account is never linked from a matching contact number alone. Authority and administrator dashboards provide the full review queue. Open a report and use the status button to move through Submitted → Under Verification → Verified → In Progress → Completed. The optional review note is visible to the reporter.
+Signed-in volunteers can still submit reports on behalf of another person and reopen those reports under **View requests**. Authorities and administrators have access to the full review queue. Public reporting creates a report and an intake history entry without creating or linking a user account.
 
 Optional single-frame JPEG and PNG photos up to 12 megapixels are decoded and saved as JPEGs in the private upload folder. The configured HTTP body limit applies to the entire submission (5 MiB by default). Use a private, persistent directory for uploads when deploying.
 
@@ -67,7 +67,7 @@ DATABASE_URL=postgresql+psycopg://username:password@localhost:5432/disaster_reli
 
 The project supports `development`, `testing`, and `production` configurations. Production deployments must provide a secure `SECRET_KEY`, PostgreSQL URL, HTTPS, and environment-managed secrets.
 
-Public registration supports affected persons, volunteers, NGOs, and donors. Authority and administrator accounts cannot self-register. An operator with access to the application and database can provision one interactively, without placing its password in the command line:
+Volunteers, NGOs and donors can register accounts. Government authority and administrator accounts are provisioned through the local CLI. Existing affected-person accounts remain in the historical records and cannot sign in.
 
 ```powershell
 flask --app run.py create-authority
@@ -84,15 +84,24 @@ The [model card](ml_training/README.md) covers the dataset search, feature schem
 
 ## Reviewing possible duplicates
 
-Each new emergency request is compared with active reports submitted within 72 hours. An authority or administrator can open **Authority Dashboard → Review possible duplicates** to see flagged pairs. Compare the descriptions, people, locations and assistance needs, then **Confirm duplicate** or **Dismiss match**. Both request IDs remain independently trackable after either decision. Confirmed and dismissed tabs retain the reviewer, time and optional note.
+Each new emergency request with a text description is screened against active reports submitted within 72 hours. In **Authority Dashboard → Review possible duplicates**, compare the households and assistance needs. **Confirm and delete newer report** permanently removes the newer request, its files and all its assignments from volunteer inboxes. The earlier report and review decision remain available. **Dismiss match** keeps both reports. The Confirmed tab also supports deleting a previously confirmed duplicate and retrying interrupted attachment cleanup.
+
+## Voice messages
+
+For a report entirely by voice, open **Send a voice-only report**. Choose **Record and send voice report**, allow microphone access and speak. The recording sends automatically after 60 seconds. **Stop and send now** sends it sooner, and **Cancel recording** discards it before sending. A 16-bit PCM WAV file can also be attached and submitted. Use localhost or HTTPS for microphone access.
+
+Voice-only reports appear immediately in the authority queue. An authority can listen, select the assistance heard and choose **Save needs and match volunteers**. This runs the normal matching workflow while the request is still submitted. Unspecified details remain unknown. Automatic priority prediction and text-based duplicate screening require structured data and written descriptions, respectively.
+
+The written form still supports a voice attachment to replace the two narrative fields. On that form, the reporter can stop, preview and submit. Authorities and active assigned volunteers can play the recording from the private request details. The public receipt contains only status information.
 
 The match score combines TF-IDF text similarity with location, time and contact evidence. Where both reports have coordinates, the prototype considers pairs within 3 km. Where distance is unknown, it requires a matching contact or a matching landmark within the same district. The score is a heuristic for review. Independently reported needs can have similar wording, and paraphrases or translations can be missed. See the Phase 5 entry in [the decision log](docs/decision-log.md).
 
 ## Volunteer coordination
 
 1. Sign in as a **Volunteer** and open **Volunteer profile & availability**. Select the categories you are willing to support and the skills you have. For example, to receive rescue offers, select both **Rescue** and **Rescue support**. Enter your location, equipment and workload limit, mark yourself available and save the profile.
-2. As an **Authority** or **Admin**, open a verified request and choose **Volunteer matching and assignments**. Review each candidate's score breakdown before choosing **Approve** or **Dismiss**. Approved offers reserve a workload slot immediately.
-3. In **My assignments**, the volunteer can accept or decline an offer, start work, post progress notes and complete the assignment. The authority can cancel active assignments and see their history. Completing a volunteer assignment releases its slot. Closing the emergency request is a separate authority decision.
+2. Check any combination of skills, equipment and assistance categories. Enter additional service skills one per line. Authorities can see those details. Automatic matching uses the listed category and skill pairs.
+3. On submission, the highest-ranked eligible volunteer gets an offer in **My assignments**. It reserves a workload slot. If nobody qualifies, the request waits. Saving an available profile or freeing a slot retries waiting requests. Volunteers can accept, decline, start work, post updates and finish. Each active assignment shows how many other volunteers accepted the same task, including those who started or completed it.
+4. Authorities can verify the request and the automatic assignment afterward, assign additional volunteers, or cancel an assignment from **Volunteer matching and assignments**.
 
 The default weights are distance 30%, skills 30%, availability 20%, equipment 10%, and workload 10%. To change them, use the five `MATCH_WEIGHT_*` settings in `.env.example`, keeping their sum at 100, then restart the app. Distance uses the Haversine formula. It contributes full points at the request location, falls to zero at 50 km, and contributes zero for unknown coordinates. Eligibility requires an available volunteer with spare capacity and a relevant skill in at least one assistance category they have selected.
 
