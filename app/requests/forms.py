@@ -81,7 +81,12 @@ class RequestForm(FlaskForm):
 
 class ReviewForm(FlaskForm):
     status = SelectField("Next status", validators=[DataRequired()])
-    note = TextAreaField("Update for the reporter (optional)", validators=[Length(max=1000)])
+    note = TextAreaField("Reason or update for the reporter", filters=[lambda s: (s or "").strip()],
+                         validators=[Length(max=1000)])
+
+    def validate_note(self, field):
+        if self.status.data in ("verified", "rejected") and not field.data:
+            raise ValidationError("Enter a reason for the verification decision.")
 
 
 class VoiceReportForm(FlaskForm):

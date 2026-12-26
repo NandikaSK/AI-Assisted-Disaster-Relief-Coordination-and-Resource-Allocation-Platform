@@ -6,8 +6,10 @@ from flask import abort
 from sqlalchemy import text
 
 from app.extensions import db
-from app.models import EmergencyRequest, RequestStatusHistory, Volunteer, VolunteerAssignment
+from app.models import EmergencyRequest, Volunteer, VolunteerAssignment
 from app.models.assignment import AssignmentEvent
+from app.requests.lifecycle import has_allocated_resources, set_request_state
+from app.services.notifications import notify
 from .matching import ACTIVE, MATCHABLE, ranked_matches
 
 VOLUNTEER_ACTIONS = {"approved": {"accept": "accepted", "decline": "declined"},
@@ -31,10 +33,10 @@ def lock_dispatch():
         db.session.execute(text("UPDATE volunteers SET id=id WHERE 1=0"))
 
 
-def set_request_state(report, target, actor, note):
-    report.status_history.append(RequestStatusHistory(previous_status=report.status,
-                                 new_status=target, changed_by_id=actor.id, note=note))
-    report.status = target
+def assignment_notice(assignment, message):
+    notify("assignment_acceptance" if assignment.status == "accepted" else "volunteer_assignment",
+           message, report=assignment.request, assignment=assignment, reviewers=True,
+           recipients=[assignment.volunteer.user_id, assignment.request.submitted_by_id])
 
 
 def record_decision(report, match, approved, actor=None):
@@ -46,7 +48,9 @@ def record_decision(report, match, approved, actor=None):
     db.session.add(assignment)
     note = "Automatic dispatch" if actor is None else ("Assignment approved" if approved else "Recommendation dismissed")
     assignment.events.append(AssignmentEvent(actor_id=actor.id if actor else None, status=assignment.status, note=note))
-    if approved and actor and report.status == "verified":
+    if approved:
+        assignment_notice(assignment, "A volunteer assignment is ready for response.")
+    if approved and report.status == "verified":
         set_request_state(report, "assigned", actor, "Volunteer assignment approved")
 
 
@@ -97,6 +101,8 @@ def change_assignment(assignment_id, action, note, actor):
         assignment.approved_at = datetime.now(timezone.utc)
         assignment.events.append(AssignmentEvent(actor_id=actor.id, status=assignment.status,
                                                   note="Automatic assignment verified"))
+        notify("volunteer_assignment", "An authority verified the volunteer assignment.", report=assignment.request,
+               assignment=assignment, recipients=[assignment.volunteer.user_id])
         db.session.commit()
         return assignment.request.request_code
     if actor.role == "volunteer":
@@ -115,13 +121,17 @@ def change_assignment(assignment_id, action, note, actor):
     if target == "completed":
         assignment.completed_at = datetime.now(timezone.utc)
     assignment.events.append(AssignmentEvent(actor_id=actor.id, status=target, note=note))
+    assignment_notice(assignment, "Volunteer progress updated." if action == "update" else
+                      f"Volunteer assignment {target.replace('_', ' ')}.")
     report = assignment.request
     if action == "start" and report.status in ("assigned", "verified"):
+        if report.status == "verified":
+            set_request_state(report, "assigned", actor, "Existing volunteer assignment recorded.")
         set_request_state(report, "in_progress", actor, "Approved volunteer started work")
     if target in ("declined", "cancelled") and report.status == "assigned":
         remaining = db.session.scalar(db.select(VolunteerAssignment.id).where(
             VolunteerAssignment.request_id == request_id, VolunteerAssignment.status.in_(ACTIVE)).limit(1))
-        if remaining is None:
+        if remaining is None and not has_allocated_resources(report):
             set_request_state(report, "verified", actor, "No active volunteer assignments remain")
     if target in ("declined", "cancelled", "completed"):
         dispatch_waiting()

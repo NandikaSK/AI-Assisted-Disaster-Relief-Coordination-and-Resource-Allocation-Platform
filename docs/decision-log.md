@@ -66,3 +66,10 @@
 - Use the registered district for local capacity and the request district for operational activity. Count assignments separately from distinct assigned volunteers. Apply workload limits across districts.
 - Compare recorded demand with inventory by category, specification and unit. Explicit quantities supersede intake quantities. Subtract confirmed or fulfilled allocations before comparing the balance with available stock.
 - Serve Chart.js 4.4.9 locally, use the Phase 8 map marker format, and provide request totals as text alongside both charts.
+
+## Phase 10
+
+- Serialize lifecycle writes with dispatch and allocation. Keep early dispatch available and record each reached stage when verification catches up to work in the field. A verified request requires an actual volunteer or resource commitment to enter the assigned stage.
+- Require a reporter-visible reason for each approval or rejection. Guest receipts show decision reasons and status timestamps. Staff identities, assignment notes, contacts and attachments stay in role-protected views.
+- Write alerts in the transaction that records the operation. Recheck recipient identity, role, request access and stock ownership when displaying alerts. Volunteers retain their own assignment decisions after a cancellation.
+- A failed synchronization can be reported by its authenticated volunteer once the server is reachable. Coalesce repeated unread alerts with the same cause. The offline client remains a Phase 11 deliverable.

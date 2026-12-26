@@ -92,7 +92,7 @@ For a report entirely by voice, open **Send a voice-only report**. Choose **Reco
 
 Voice-only reports appear immediately in the authority queue. An authority can listen, select the assistance heard and choose **Save needs and match volunteers**. This runs the normal matching workflow while the request is still submitted. Unspecified details remain unknown. Automatic priority prediction and text-based duplicate screening require structured data and written descriptions, respectively.
 
-The written form still supports a voice attachment to replace the two narrative fields. On that form, the reporter can stop, preview and submit. Authorities and active assigned volunteers can play the recording from the private request details. The public receipt contains only status information.
+The written form supports a voice attachment to replace the two narrative fields. On that form, the reporter can stop, preview and submit. Authorities and active assigned volunteers can play the recording from the private request details. The signed receipt displays tracking updates and the verification decision.
 
 The match score combines TF-IDF text similarity with location, time and contact evidence. Where both reports have coordinates, the prototype considers pairs within 3 km. Where distance is unknown, it requires a matching contact or a matching landmark within the same district. The score is a heuristic for review. Independently reported needs can have similar wording, and paraphrases or translations can be missed. See the Phase 5 entry in [the decision log](docs/decision-log.md).
 
@@ -138,6 +138,16 @@ Sign in as an authority or administrator and open **Dashboard**. District, prior
 
 Chart.js and Leaflet are served locally. The map background uses OpenStreetMap. This phase requires no additional Python packages or database migration.
 
+## Verification, tracking and notifications
+
+1. Open a request from the authority dashboard and select **Mark Under Verification**. Enter a reason suitable for the affected person and choose **Approve request** or **Reject request**. An authority can review the recommended priority separately.
+2. A verified request advances to **Volunteer/resource assigned** when it has a dispatched volunteer or confirmed resources. If work started before verification, approval records the assigned stage and then the in-progress stage. Volunteers accept and update tasks in **My assignments**. For resource-only work, an authority marks the request **In Progress** and then **Completed**. Active volunteer tasks must be resolved before completion.
+3. Rejection closes the request, cancels active tasks and restores confirmed stock in the same transaction. Delivered quantities remain in the allocation history. The audit records who made the decision, when, and why.
+4. Guests can bookmark the signed receipt returned at submission. For a report filed on someone's behalf, the submitter or an authority can give the affected person the **Private tracking link** from request details. Anyone holding that link can read the stages, timestamps, approved priority and verification decision reason.
+5. Signed-in users can open **Notifications**, filter unread messages and mark individual messages as read. Reviewers receive intake and operational updates. Volunteers receive assignment and permitted request updates. Contributors receive allocation updates concerning their own stock.
+
+For Phase 11 integration, an authenticated volunteer client can report a failed synchronization attempt to `POST /notifications/sync-failures` when the server is reachable. Send a CSRF token and a form field named `reason` with `connection`, `authentication`, `validation` or `server`. A successful response is HTTP 204. Repeated reports of the same cause share one unread alert per volunteer. The offline queue and retry client are pending.
+
 ## Verification commands
 
 ```powershell
@@ -148,6 +158,6 @@ python -m pytest
 ## Planned phases
 
 - Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phase 10 onward: verification and tracking enhancements, notifications, offline synchronization, and deployment verification.
+- Phases 11 and 12 cover offline synchronization, final integration and deployment verification.
 
 See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.

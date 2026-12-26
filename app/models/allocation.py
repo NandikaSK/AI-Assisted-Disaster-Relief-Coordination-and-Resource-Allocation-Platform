@@ -9,6 +9,7 @@ from .resource import RESOURCE_TYPES
 
 
 ALLOCATION_STATUSES = ("recommended", "reserved", "confirmed", "cancelled", "fulfilled")
+COMMITTED = ("confirmed", "fulfilled")
 
 
 class ResourceAllocation(db.Model):

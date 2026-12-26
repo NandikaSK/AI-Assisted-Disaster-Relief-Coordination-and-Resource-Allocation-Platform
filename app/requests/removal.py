@@ -7,7 +7,7 @@ from flask import abort, current_app
 from app.extensions import db
 from app.models import DuplicateFlag, EmergencyRequest, Notification, ResourceAllocation, VolunteerAssignment
 from app.volunteers.services import dispatch_waiting
-from app.resources.services import release_duplicate_stock
+from app.resources.services import release_confirmed_stock
 
 
 def remove_confirmed_report(flag, *, removed_by_id=None):
@@ -17,7 +17,7 @@ def remove_confirmed_report(flag, *, removed_by_id=None):
     report, original = flag.request, flag.possible_duplicate
     if report.id <= original.id:
         abort(409, "Check the report order before deleting a duplicate.")
-    release_duplicate_stock(report, removed_by_id if removed_by_id is not None else flag.reviewed_by_id)
+    release_confirmed_stock(report, removed_by_id if removed_by_id is not None else flag.reviewed_by_id)
     flag.files_to_remove = [name for name in (report.image_filename, report.voice_filename) if name]
     related = db.session.scalars(db.select(DuplicateFlag).where(
         db.or_(DuplicateFlag.request_id == report.id, DuplicateFlag.possible_duplicate_id == report.id))).all()

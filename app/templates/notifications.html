@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Notifications | ReliefCoord{% endblock %}
+{% block content %}
+<h1>Notifications</h1>
+<nav class="nav nav-pills mb-3" aria-label="Notification filter">
+{% for view in ('all', 'unread') %}<a class="nav-link {{ 'active' if view == state }}" href="{{ url_for('notifications.inbox', view=view) }}">{{ view|title }}</a>{% endfor %}
+</nav>
+<ul class="list-group">
+{% for item in page.items %}
+  <li class="list-group-item py-3">
+    <h2 class="h6">{{ item.notification_type|replace('_', ' ')|title }}{% if not item.is_read %} · Unread{% endif %}</h2>
+    <p>{{ item.message }}</p>
+    <small>{{ item.created_at.strftime('%d %b %Y · %H:%M UTC') }}</small>
+    {% if current_user.role in ('ngo','donor') %}
+      <a class="ms-2" href="{{ url_for('resources.history') }}">Allocation history</a>
+    {% elif current_user.role == 'volunteer' and item.assignment_id and item.request and item.request.submitted_by_id != current_user.id %}
+      <a class="ms-2" href="{{ url_for('volunteers.assignments') }}">My assignments</a>
+    {% elif item.request %}
+      <a class="ms-2" href="{{ url_for('requests.detail', code=item.request.request_code) }}">Request {{ item.request.request_code[:8] }}</a>
+    {% endif %}
+    {% if not item.is_read %}<form class="d-inline ms-2" method="post" action="{{ url_for('notifications.mark_read', item_id=item.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-primary">Mark as read</button>
+    </form>{% endif %}
+  </li>
+{% else %}<li class="list-group-item">No {{ 'unread ' if state == 'unread' }}notifications.</li>{% endfor %}
+</ul>
+{% if page.has_prev %}<a href="{{ url_for('notifications.inbox', view=state, page=page.prev_num) }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="{{ url_for('notifications.inbox', view=state, page=page.next_num) }}">Next</a>{% endif %}
+{% endblock %}

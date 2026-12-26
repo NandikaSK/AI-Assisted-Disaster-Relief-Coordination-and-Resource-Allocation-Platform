@@ -55,6 +55,7 @@ def _register_blueprints(app: Flask) -> None:
     from app.volunteers.routes import bp as volunteer_bp
     from app.resources.routes import bp as resource_bp
     from app.location.routes import bp as location_bp
+    from app.routes.notifications import bp as notifications_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
@@ -64,6 +65,7 @@ def _register_blueprints(app: Flask) -> None:
     app.register_blueprint(volunteer_bp)
     app.register_blueprint(resource_bp)
     app.register_blueprint(location_bp)
+    app.register_blueprint(notifications_bp)
 
     from app.cli import register_commands
 

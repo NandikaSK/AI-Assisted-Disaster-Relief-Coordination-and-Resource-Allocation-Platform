@@ -9,12 +9,13 @@ from flask import abort
 
 from app.extensions import db
 from app.models import EmergencyRequest, Resource, ResourceAllocation
-from app.models.allocation import AllocationEvent, ResourceNeed
+from app.models.allocation import AllocationEvent, COMMITTED, ResourceNeed
+from app.requests.lifecycle import set_request_state
+from app.services.notifications import notify
 from app.services.geo import distance_km
 from app.volunteers.matching import MATCHABLE
 from .forms import CATALOG, SPECIFIC
 
-COMMITTED = ("confirmed", "fulfilled")
 OPEN_STOCK = ("available", "low_stock")
 
 
@@ -176,9 +177,13 @@ def confirm(report, stock, form, actor):
     stock.version += 1
     db.session.add(AllocationEvent(resource=stock, request_code=report.request_code, actor_id=actor.id,
         action="confirmed", quantity=quantity, balance_after=stock.available_quantity, operation_key=operation_key))
+    notify("resource_allocation", f"Allocation confirmed for {quantity} {stock.unit}.",
+           report=report, allocation=allocation, reviewers=True, participants=True, recipients=[stock.contributor_id])
+    if report.status == "verified":
+        set_request_state(report, "assigned", actor, "Resource allocation confirmed.")
 
 
-def release_duplicate_stock(report, reviewer_id):
+def release_confirmed_stock(report, reviewer_id):
     for allocation in report.resource_allocations:
         if allocation.status != "confirmed":
             continue
@@ -186,9 +191,13 @@ def release_duplicate_stock(report, reviewer_id):
         offered = offering_stock(stock)
         stock.available_quantity += allocation.allocated_quantity
         if stock.available_quantity > stock.quantity:
-            abort(409, "This lot needs inventory reconciliation before the duplicate can be removed.")
+            abort(409, "This lot needs inventory reconciliation before its allocation can be released.")
         stock.availability_status = stock_status(stock, offered)
         stock.version += 1
+        allocation.status = "cancelled"
         db.session.add(AllocationEvent(resource=stock, request_code=report.request_code, actor_id=reviewer_id,
             action="released", quantity=allocation.allocated_quantity, balance_after=stock.available_quantity,
             operation_key=uuid4().hex))
+        if report.status == "rejected":
+            notify("resource_allocation", "The allocation was released following request review.",
+                   report=report, allocation=allocation, reviewers=True, recipients=[stock.contributor_id])

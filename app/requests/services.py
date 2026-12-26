@@ -8,16 +8,21 @@ from app.ml.priority_service import recommend
 from app.ml.duplicate_service import flag_new_submission
 from app.models import EmergencyRequest, RequestStatusHistory, Role, Volunteer, VolunteerAssignment
 from app.models.emergency_request import STRUCTURED_FIELDS
+from app.models.assignment import AssignmentEvent
+from app.resources.services import release_confirmed_stock
+from app.services.notifications import notify
 from app.volunteers.matching import ACTIVE
-from app.volunteers.services import dispatch_waiting, lock_dispatch, set_request_state
+from app.volunteers.services import assignment_notice, dispatch_waiting, lock_dispatch
+from .lifecycle import has_allocated_resources, set_request_state
 from .forms import NEEDS
 from .images import save_photo
 from .voice import save_voice
 
 REVIEWERS = (Role.AUTHORITY, Role.ADMIN)
 PARTICIPANTS = (Role.VOLUNTEER, *REVIEWERS)
-NEXT_STATUS = {"submitted": "under_verification", "under_verification": "verified",
-               "verified": "in_progress", "assigned": "in_progress", "in_progress": "completed"}
+NEXT_STATUS = {"submitted": ("under_verification",), "priority_assigned": ("under_verification",),
+               "under_verification": ("verified", "rejected"), "assigned": ("in_progress",),
+               "in_progress": ("completed",)}
 INTAKE_FIELDS = ("affected_person_name", "contact_number", "disaster_type", "description",
                  "district", "location_description", "accessibility", "latitude", "longitude", "people_affected",
                  "trapped_count", "children_count", "elderly_count", "other_vulnerable_count",
@@ -55,6 +60,7 @@ def submit(form, user=None, *, voice_only=False):
         report.image_filename = path.name if path else None
         lock_dispatch()
         db.session.add(report)
+        notify("new_request", "A new emergency request needs review.", report=report, reviewers=True)
         if not voice_only:
             flag_new_submission(report)
             dispatch_waiting(report)
@@ -79,29 +85,37 @@ def structured_report(form):
     return report
 
 
+def next_states(report):
+    if report.status == "verified":
+        # Support requests whose assignments predate lifecycle integration.
+        handled = any(a.status in (*ACTIVE, "completed") for a in report.volunteer_assignments)
+        return ("assigned",) if handled or has_allocated_resources(report) else ()
+    return NEXT_STATUS.get(report.status, ())
+
+
 def advance(report, target, note, actor):
-    """Compare and update the current status so concurrent reviews cannot both win."""
-    previous = report.status
-    lock_dispatch()
-    if NEXT_STATUS.get(previous) != target:
+    """Apply an authority decision. The caller locks before reading the report."""
+    if report.duplicate_of_id or target not in next_states(report):
         return False
-    statement = db.update(EmergencyRequest).where(EmergencyRequest.id == report.id,
-                                                  EmergencyRequest.status == previous,
-                                                  EmergencyRequest.duplicate_of_id.is_(None))
-    if target == "completed":
-        statement = statement.where(~db.select(VolunteerAssignment.id).where(
-            VolunteerAssignment.request_id == report.id, VolunteerAssignment.status.in_(ACTIVE)).exists())
-    updated = db.session.execute(statement.values(status=target))
-    if updated.rowcount != 1:
-        db.session.rollback()
+    if target in ("verified", "rejected") and not (note or "").strip():
         return False
-    db.session.add(RequestStatusHistory(request_id=report.id, previous_status=previous,
-                                        new_status=target, note=note, changed_by_id=actor.id))
+    if target == "completed" and any(a.status in ACTIVE for a in report.volunteer_assignments):
+        return False
+    set_request_state(report, target, actor, note)
+    if target == "rejected":
+        for assignment in report.volunteer_assignments:
+            if assignment.status in ACTIVE:
+                assignment.status = "cancelled"
+                assignment.events.append(AssignmentEvent(actor_id=actor.id, status="cancelled",
+                    note="Request rejected during verification."))
+                assignment_notice(assignment, "Your assignment was cancelled following request review.")
+        release_confirmed_stock(report, actor.id)
+        dispatch_waiting()
     if target == "verified":
         assignments = {item.status for item in report.volunteer_assignments}
+        if assignments.intersection((*ACTIVE, "completed")) or has_allocated_resources(report):
+            set_request_state(report, "assigned", actor, "Existing volunteer or resource assignment recorded.")
         if assignments & {"in_progress", "completed"}:
             set_request_state(report, "in_progress", actor, "Volunteer work already started")
-        elif assignments.intersection(ACTIVE):
-            set_request_state(report, "assigned", actor, "Volunteer already dispatched")
     db.session.commit()
     return True

@@ -1,11 +1,18 @@
 {% extends "base.html" %}
+{% from "requests/_tracking.html" import stage %}
 {% block title %}Emergency request receipt | ReliefCoord{% endblock %}
 {% block content %}
 <section class="card p-4">
   <h1>Emergency request received</h1>
   <p>Request ID <code>{{ report.request_code }}</code></p>
   <p>Received {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
-  <p>Current status <strong>{{ report.status|replace('_', ' ')|title }}</strong></p>
+  <p>Current status <strong>{{ stage(report.status) }}</strong></p>
+  {% if report.final_priority %}<p>Approved priority <strong>{{ report.final_priority|title }}</strong></p>{% endif %}
+  <h2 class="h5">Tracking history</h2>
+  <ol>{% for entry in report.status_history|sort(attribute='id') if entry.previous_status != entry.new_status %}
+    <li>{{ stage(entry.new_status) }} · {{ entry.changed_at.strftime('%Y-%m-%d %H:%M UTC') }}
+      {% if entry.previous_status == 'under_verification' and entry.new_status in ('verified', 'rejected') and entry.note %}<p>{{ entry.note }}</p>{% endif %}
+    </li>{% endfor %}</ol>
   <p>Bookmark this private link to check the status again. Anyone with the link can see this receipt.</p>
   <a href="{{ url_for('main.home') }}">Return to homepage</a>
 </section>

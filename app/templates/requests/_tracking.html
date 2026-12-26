@@ -1,0 +1,1 @@
+{% macro stage(value) -%}{{ 'Volunteer/resource assigned' if value == 'assigned' else value|replace('_',' ')|title }}{%- endmacro %}

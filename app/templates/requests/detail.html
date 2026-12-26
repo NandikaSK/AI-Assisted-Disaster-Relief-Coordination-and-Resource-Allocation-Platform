@@ -1,11 +1,13 @@
 {% extends "base.html" %}
+{% from "requests/_tracking.html" import stage %}
 {% block title %}Request details | ReliefCoord{% endblock %}
 {% block content %}
 <a href="{{ url_for('requests.index') }}">Back to requests</a>
 <article class="card p-4 mt-3">
   <h1>{{ 'Voice-only emergency report' if report.voice_only else report.disaster_type ~ ' in ' ~ report.district }}</h1>
   <p class="text-break">Request ID <code>{{ report.request_code }}</code></p>
-  <p><strong>{{ 'Archived duplicate' if report.duplicate_of_id else report.status|replace('_',' ')|title }}</strong> · Received {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+  <p><strong>{{ 'Archived duplicate' if report.duplicate_of_id else stage(report.status) }}</strong> · Received {{ report.submitted_at.strftime('%Y-%m-%d %H:%M UTC') }}</p>
+  {% if receipt_token %}<p><a href="{{ url_for('requests.receipt', token=receipt_token) }}">Private tracking link for the affected person</a></p>{% endif %}
   {% if report.voice_filename %}<h2 class="h5">Voice message</h2>
   <audio controls preload="none" src="{{ url_for('requests.voice', code=report.request_code) }}"></audio>{% endif %}
   {% if report.voice_only %}
@@ -41,8 +43,8 @@
   {% endif %}
   <h2 class="h5">Status history</h2>
   <ol>{% for entry in report.status_history|sort(attribute='id') %}
-    <li>{{ entry.new_status|replace('_',' ')|title }} · {{ entry.changed_at.strftime('%Y-%m-%d %H:%M UTC') }}
-      {% if current_user.role in ('authority','admin') %} · {{ entry.changed_by.full_name if entry.changed_by else 'Public submission' }}{% endif %}
+    <li>{{ stage(entry.new_status) }} · {{ entry.changed_at.strftime('%Y-%m-%d %H:%M UTC') }}
+      {% if current_user.role in ('authority','admin') %} · {{ entry.changed_by.full_name if entry.changed_by else ('Public submission' if entry.new_status == 'submitted' else 'System') }}{% endif %}
       {% if entry.note %}<p>{{ entry.note }}</p>{% endif %}</li>
   {% endfor %}</ol>
   {% if priority_form and not report.duplicate_of_id %}
@@ -70,10 +72,15 @@
   <form id="request-status" method="post" action="{{ url_for('requests.status', code=report.request_code) }}" class="border-top pt-3">
     <h2 class="h5">Request status</h2>
     {{ review.hidden_tag() }}
-    <input type="hidden" name="status" value="{{ review.status.choices[0] }}">
-    {{ review.note.label(class_="form-label") }}{{ review.note(class_="form-control", rows=2) }}
-    <button class="btn btn-primary mt-3">Mark {{ review.status.choices[0]|replace('_',' ')|title }}</button>
+    {% set deciding = 'rejected' in review.status.choices %}
+    <label for="{{ review.note.id }}" class="form-label">{{ 'Decision reason for the reporter' if deciding else 'Status note (optional)' }}</label>
+    {{ review.note(class_="form-control", rows=2, required=deciding, maxlength=1000) }}
+    {% if deciding %}<p class="form-text">Give a reason the affected person can read. Rejection cancels active volunteer tasks and releases confirmed stock.</p>{% endif %}
+    {% for target in review.status.choices %}<button name="status" value="{{ target }}" class="btn {{ 'btn-outline-danger' if target == 'rejected' else 'btn-primary' }} mt-2">
+      {{ {'verified':'Approve request', 'rejected':'Reject request'}.get(target, 'Mark ' ~ stage(target)) }}</button>{% endfor %}
   </form>
+  {% elif review and report.status == 'verified' %}
+  <p>Confirm a volunteer assignment or resource allocation to advance this request.</p>
   {% endif %}
 </article>
 {% endblock %}

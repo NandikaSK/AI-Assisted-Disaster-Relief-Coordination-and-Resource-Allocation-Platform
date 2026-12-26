@@ -10,12 +10,13 @@ from app.extensions import db
 from app.models import EmergencyRequest, RequestStatusHistory
 from app.models.emergency_request import PriorityReview
 from app.services.permissions import roles_required
+from app.services.notifications import notify
 from app.volunteers.matching import MATCHABLE
 from app.volunteers.services import dispatch_waiting, lock_dispatch
 from .forms import NEEDS, PriorityForm, RequestForm, ReviewForm, VoiceNeedsForm, VoiceReportForm
 from .images import InvalidPhoto
 from .voice import InvalidVoice
-from .services import NEXT_STATUS, PARTICIPANTS, REVIEWERS, advance, submit, visible_requests
+from .services import PARTICIPANTS, REVIEWERS, advance, next_states, submit, visible_requests
 
 bp = Blueprint("requests", __name__, url_prefix="/requests")
 
@@ -75,14 +76,13 @@ def receipt(token):
         code = receipt_signer().loads(token)
     except BadData:
         abort(404)
-    report = db.first_or_404(db.select(EmergencyRequest).filter_by(request_code=code, submitted_by_id=None))
+    report = db.first_or_404(db.select(EmergencyRequest).filter_by(request_code=code))
     return render_template("requests/receipt.html", report=report)
 
 
 def review_form(report):
     form = ReviewForm()
-    target = NEXT_STATUS.get(report.status)
-    form.status.choices = [target] if target else []
+    form.status.choices = list(next_states(report))
     return form
 
 
@@ -90,7 +90,9 @@ def review_form(report):
 @roles_required(*PARTICIPANTS)
 def detail(code):
     report = find_report(code)
+    may_share = current_user.has_role(*REVIEWERS) or current_user.id == report.submitted_by_id
     return render_template("requests/detail.html", report=report, needs=NEEDS,
+                           receipt_token=receipt_signer().dumps(code) if may_share else None,
                            selected_needs=[key for key in NEEDS if getattr(report, key + "_required")],
                            matchable=report.duplicate_of_id is None and report.status in MATCHABLE,
                            priority_form=PriorityForm() if current_user.has_role(*REVIEWERS) else None,
@@ -122,17 +124,22 @@ def voice_needs(code):
 @bp.post("/<code>/priority")
 @roles_required(*REVIEWERS)
 def approve_priority(code):
+    lock_dispatch()
     report = find_report(code)
     if report.duplicate_of_id:
         abort(409, "This duplicate is archived.")
     form = PriorityForm()
     if not form.validate_on_submit():
         abort(400, "Choose a valid priority.")
+    changed = report.final_priority != form.final_priority.data
     report.final_priority = form.final_priority.data
     report.priority_overridden_by_id = current_user.id
     report.priority_reviewed_at = datetime.now(timezone.utc)
     db.session.add(PriorityReview(request_id=report.id, reviewer_id=current_user.id,
                                   priority=report.final_priority, reviewed_at=report.priority_reviewed_at))
+    if changed:
+        notify("priority_change", f"Approved priority is now {report.final_priority}.", report=report,
+               participants=True, reviewers=True)
     db.session.commit()
     flash("Approved priority saved.", "success")
     return redirect(url_for("requests.detail", code=code))
@@ -141,10 +148,11 @@ def approve_priority(code):
 @bp.post("/<code>/status")
 @roles_required(*REVIEWERS)
 def status(code):
+    lock_dispatch()
     report = find_report(code)
     form = review_form(report)
     if not form.validate_on_submit():
-        abort(400, "Invalid status or update. Reload the request and try again.")
+        abort(400, next(iter(form.note.errors), "Invalid status or update. Reload the request and try again."))
     if not advance(report, form.status.data, form.note.data, current_user):
         abort(409, "Reload the request and resolve any active volunteer assignments before completion.")
     return redirect(url_for("requests.detail", code=code))

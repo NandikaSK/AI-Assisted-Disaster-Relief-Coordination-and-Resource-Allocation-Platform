@@ -148,16 +148,17 @@ def test_volunteer_intake_private_photo_and_authority_review(client, app, sign_i
     assert code.encode() in client.get("/requests/").data
     assert client.get(url + "/photo").status_code == 200
     assert client.post(url + "/status", data={"status": "completed"}).status_code == 400
-    stages = ["under_verification", "verified", "in_progress", "completed"]
+    stages = ["under_verification", "verified"]
     for stage in stages:
         assert client.post(url + "/status", data={"status": stage, "note": "Reviewed"}).status_code == 302
     assert client.post(url + "/status", data={"status": "completed"}).status_code == 400
+    assert client.post(url + "/status", data={"status": "in_progress"}).status_code == 400
     with app.app_context():
         report = db.session.scalar(db.select(EmergencyRequest))
         history = sorted(report.status_history, key=lambda entry: entry.id)
         assert [entry.new_status for entry in history] == ["submitted", *stages]
         assert all(entry.changed_by.role == "authority" and entry.changed_at for entry in history[1:])
-        assert report.status == "completed"
+        assert report.status == "verified"
 
 
 def test_guest_receipts_and_distinct_ids(client, app):

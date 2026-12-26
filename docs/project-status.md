@@ -25,10 +25,14 @@ Phase 9 adds the authority/admin dashboard with database-backed request, staffin
 
 Phase 9 verification passed all 70 tests on SQLite with one existing Flask-Login deprecation warning. The request and chart totals matched an independent read-only count of the development database. Chrome rendered both charts and opened the request marker popup at desktop and narrow window widths using isolated test records.
 
+Phase 10 connects verification decisions, assignments, allocation and volunteer progress to the request history. Signed receipts provide tracking for guest and on-behalf submissions. Recipient-scoped notifications use the existing notifications table. No migration is required.
+
+The full SQLite suite passed 73 tests with one existing Flask-Login deprecation warning. HTTP startup, protected inbox redirects, migration consistency and database foreign keys were checked locally. Integration tests covered early dispatch, resource-only completion, rejection and stock release, guest tracking, cross-account inbox isolation, CSRF, sync-failure reporting and rollback on notification failure.
+
 ## Pending
 
 - Phase 2 verification: PostgreSQL integration remains to be checked with an available PostgreSQL server.
-- Phase 10 (verification, tracking and notifications) awaits instruction. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
+- Phase 11 (offline storage and synchronization) awaits instruction. Its client can use the Phase 10 failure notification endpoint when connectivity returns. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
 
 ## Known issues
 

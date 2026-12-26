@@ -162,11 +162,13 @@ def test_dispatch_and_acceptance_precede_verification(app, dispatch):
         assert b'id="request-status"' in page.data
         direct = authority.get(matches)
         assert b"Volunteer Near" in direct.data
-        assert authority.post(details + "/status", data={"status": next_status}).status_code == 302
+        assert authority.post(details + "/status", data={"status": next_status, "note": "Confirmed with reporter."}).status_code == 302
     assert matches.encode() in authority.get(details).data
     assert b"Volunteer Near" in authority.get(matches).data
     with app.app_context():
-        assert db.session.scalar(db.select(EmergencyRequest).filter_by(request_code="report1")).status == "in_progress"
+        report = db.session.scalar(db.select(EmergencyRequest).filter_by(request_code="report1"))
+        assert report.status == "in_progress"
+        assert [e.new_status for e in report.status_history][-3:] == ["verified", "assigned", "in_progress"]
 
 
 def test_other_acceptances_exclude_self_and_cancelled_volunteers(app, dispatch):
