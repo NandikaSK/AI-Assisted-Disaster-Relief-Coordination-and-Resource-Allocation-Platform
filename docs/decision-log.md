@@ -73,3 +73,10 @@
 - Require a reporter-visible reason for each approval or rejection. Guest receipts show decision reasons and status timestamps. Staff identities, assignment notes, contacts and attachments stay in role-protected views.
 - Write alerts in the transaction that records the operation. Recheck recipient identity, role, request access and stock ownership when displaying alerts. Volunteers retain their own assignment decisions after a cancellation.
 - A failed synchronization can be reported by its authenticated volunteer once the server is reachable. Coalesce repeated unread alerts with the same cause. The offline client remains a Phase 11 deliverable.
+
+## Phase 11
+
+- Cache an allowlist of public intake assets and two blank form variants. Obtain fresh session and CSRF information during sync. Protected pages, uploaded files, signed receipts and map tiles are excluded from the service worker cache.
+- Store files and fields transactionally before clearing a form. A local identifier stays with the record through delivery attempts. The browser retains unconfirmed payloads and compacts them to receipts only after a matching server acknowledgement.
+- Bind the idempotency check to the submitting principal, form mode, validated fields and attachment contents. Store the acknowledgement and report in the same transaction as dispatch and notifications. Keep the key after report removal so a late retry cannot recreate a confirmed duplicate.
+- Foreground retries work when the app is open or reopened. Browsers with Background Sync may also deliver while the page is closed. Actual delivery always requires a reachable server.

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "offline/base.html" if offline_shell else "base.html" %}
 {% block title %}Report an emergency | ReliefCoord{% endblock %}
 {% macro fields(names) %}
 <div class="row g-3">
@@ -13,13 +13,17 @@
 </div>
 {% endmacro %}
 {% block content %}
-{% if current_user.is_authenticated %}
+{% if offline_shell %}
+<a href="{{ url_for('main.home') }}">Homepage</a>
+{% elif current_user.is_authenticated %}
 <a href="{{ url_for('requests.index') }}">Back to requests</a>
 {% else %}<a href="{{ url_for('main.home') }}">Back to homepage</a>{% endif %}
+{% set intake = 'offline.shell' if offline_shell else 'requests.new' %}
+{% include "offline/queue.html" %}
 {% if voice_only %}
 <h1 class="mt-3">Send a voice-only report</h1>
 <p>Say where you are, what happened and what help you need. Include a landmark or callback number if you can.</p>
-<form method="post" enctype="multipart/form-data" class="card p-4" data-voice-only>
+<form method="post" enctype="multipart/form-data" class="card p-4" data-report-form data-voice-only>
   {{ form.hidden_tag() }}
   {% include "requests/_voice.html" %}
   <details class="my-2" {% if form.latitude.errors or form.longitude.errors %}open{% endif %}><summary>Share an optional location</summary>
@@ -28,13 +32,13 @@
   </details>
   <button class="btn btn-primary btn-lg mt-3">Send attached recording</button>
 </form>
-<p class="mt-3"><a href="{{ url_for('requests.new') }}">Use the written form</a></p>
+<p class="mt-3"><a href="{{ url_for(intake) }}">Use the written form</a></p>
 {% else %}
 <h1 class="mt-3">Register an emergency</h1>
-<a class="btn btn-primary btn-lg mb-3" href="{{ url_for('requests.new', mode='voice') }}">Send a voice-only report</a>
+<a class="btn btn-primary btn-lg mb-3" href="{{ url_for(intake, mode='voice') }}">Send a voice-only report</a>
 <h2 class="h4">Use the written form</h2>
 <p>Enter the contact and location of the person who needs assistance.</p>
-<form method="post" enctype="multipart/form-data" class="card p-4">
+<form method="post" enctype="multipart/form-data" class="card p-4" data-report-form>
   {{ form.hidden_tag() }}
   <fieldset><legend>Person and location</legend>
     {{ fields(('affected_person_name','contact_number','district','location_description','latitude','longitude','accessibility')) }}

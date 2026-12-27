@@ -41,7 +41,7 @@ def visible_requests(user):
     return query
 
 
-def submit(form, user=None, *, voice_only=False):
+def submit(form, user=None, *, voice_only=False, sync_receipt=None):
     if voice_only:
         # Explicit SQL NULL prevents model defaults from inventing counts or negative indicators.
         report = EmergencyRequest(voice_only=True, latitude=form.latitude.data, longitude=form.longitude.data,
@@ -60,6 +60,10 @@ def submit(form, user=None, *, voice_only=False):
         report.image_filename = path.name if path else None
         lock_dispatch()
         db.session.add(report)
+        if sync_receipt is not None:
+            report.client_request_id = sync_receipt.client_id
+            sync_receipt.request = report
+            db.session.add(sync_receipt)
         notify("new_request", "A new emergency request needs review.", report=report, reviewers=True)
         if not voice_only:
             flag_new_submission(report)

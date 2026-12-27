@@ -6,10 +6,11 @@ from app.models.emergency_request import DuplicateFlag, EmergencyRequest, Reques
 from app.models.notification import Notification
 from app.models.organization import Donor, NGO
 from app.models.resource import Resource
+from app.models.sync_receipt import SyncReceipt
 from app.models.user import Role, User
 from app.models.volunteer import Volunteer
 
 __all__ = [
     "Donor", "DuplicateFlag", "EmergencyRequest", "NGO", "Notification", "RequestStatusHistory",
-    "Resource", "ResourceAllocation", "Role", "User", "Volunteer", "VolunteerAssignment",
+    "Resource", "ResourceAllocation", "Role", "SyncReceipt", "User", "Volunteer", "VolunteerAssignment",
 ]

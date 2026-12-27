@@ -70,6 +70,8 @@ def mark_read(item_id):
 @roles_required(Role.VOLUNTEER)
 def sync_failure():
     # The client can report a failed attempt once it can reach the server again.
+    if "owner" in request.form and request.form["owner"] != f"user:{current_user.id}":
+        abort(403)
     reason = request.form.get("reason", "")
     if reason not in FAILURES:
         abort(400, "Unknown synchronization failure.")

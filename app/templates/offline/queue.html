@@ -1,0 +1,11 @@
+<section aria-labelledby="queue-heading" id="offline-queue" class="card p-3 mt-3">
+  <h2 id="queue-heading" class="h5">Reports on this device</h2>
+  <p>Use a private browser profile. Pending reports and attachments stay on this device until the server confirms receipt. Keep your browser data until then. Sign in with the original account to see its saved reports.</p>
+  <p id="offline-readiness" class="form-text"></p>
+  <p id="queue-status" role="status">Checking offline availability…</p>
+  <ul id="queue-list"></ul>
+  <button id="queue-retry" class="btn btn-sm btn-outline-primary" type="button" hidden>Retry synchronization</button>
+  <a href="/offline/">Open offline reporting</a>
+  {% if offline_shell %}<a href="{{ url_for('requests.new', mode='voice') if voice_only else url_for('requests.new') }}">Online form</a>
+  <a href="/auth/login">Sign in online</a>{% else %}<button id="direct-submit" class="btn btn-sm btn-outline-primary" type="button" hidden>Send directly while online</button>{% endif %}
+</section>

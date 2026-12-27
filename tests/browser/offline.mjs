@@ -1,0 +1,131 @@
+// Run from the project root. Uses an isolated Chrome profile and temporary SQLite database.
+import assert from "node:assert/strict";
+import {spawn} from "node:child_process";
+import {mkdtemp, readFile, rm} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import path from "node:path";
+import {createInterface} from "node:readline";
+import {once} from "node:events";
+import {setTimeout as delay} from "node:timers/promises";
+
+const root = await mkdtemp(path.join(tmpdir(), "relief-offline-test-"));
+const python = process.env.TEST_PYTHON || path.resolve(process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python");
+const chrome = process.env.CHROME_BIN || "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const server = spawn(python, ["-u", "-m", "tests.browser.offline_server", root], {stdio: ["pipe","pipe","inherit"]});
+const lines = createInterface({input: server.stdout});
+let browser, socket;
+async function control(command) {
+  const next = once(lines, "line", {signal: AbortSignal.timeout(20000)});
+  server.stdin.write(command + "\n");
+  return (await next)[0];
+}
+async function until(check, label) {
+  let last;
+  for (let i = 0; i < 120; i++) {
+    try { const result = await check(); if (result) return result; } catch (error) { last = error; }
+    await delay(150);
+  }
+  throw new Error("Timed out waiting for " + label, {cause: last});
+}
+try {
+  const origin = "http://127.0.0.1:" + await control("online");
+  const profile = path.join(root, "profile");
+  browser = spawn(chrome, ["--headless=new","--disable-gpu","--no-first-run","--disable-background-networking",
+    "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1","--remote-debugging-port=0",
+    "--user-data-dir=" + profile, "about:blank"], {stdio: "ignore"});
+  const port = await until(async () => (await readFile(path.join(profile, "DevToolsActivePort"), "utf8")).split("\n")[0], "Chrome");
+  const targets = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+  socket = new WebSocket(targets.find(target => target.type === "page").webSocketDebuggerUrl);
+  await once(socket, "open");
+  let sequence = 0;
+  const pending = new Map();
+  socket.onmessage = ({data}) => {
+    const msg = JSON.parse(data);
+    if (!pending.has(msg.id)) return;
+    const {resolve, reject, timer} = pending.get(msg.id);
+    clearTimeout(timer);
+    pending.delete(msg.id);
+    if (msg.error) reject(Error(msg.error.message)); else resolve(msg.result);
+  };
+  function cdp(method, params = {}) {
+    const id = ++sequence;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => { pending.delete(id); reject(Error("Chrome timed out: " + method)); }, 20000);
+      pending.set(id, {resolve, reject, timer});
+      socket.send(JSON.stringify({id, method, params}));
+    });
+  }
+  async function evaluate(expression) {
+    const response = await cdp("Runtime.evaluate", {expression, awaitPromise: true, returnByValue: true});
+    if (response.exceptionDetails) throw Error(response.exceptionDetails.exception?.description || response.exceptionDetails.text);
+    return response.result.value;
+  }
+  await cdp("Network.enable");
+  await cdp("Page.navigate", {url: origin + "/offline/"});
+  await until(() => evaluate("!!navigator.serviceWorker?.controller"), "installed service worker");
+  await control("offline");
+  const network = offline => cdp("Network.emulateNetworkConditions", {offline, latency:0, downloadThroughput:-1, uploadThroughput:-1});
+  await network(true);
+  await cdp("Page.navigate", {url: origin + "/requests/new?mode=voice"});
+  await until(() => evaluate("document.body?.hasAttribute('data-offline-shell') && !!document.querySelector('[data-voice-only]')"), "cached voice form");
+  await evaluate(`(() => {
+    const transfer = new DataTransfer();
+    transfer.items.add(encodeVoice(new Float32Array(1600), 16000));
+    document.querySelector("#voice").files = transfer.files;
+    document.querySelector("[data-report-form]").requestSubmit();
+  })()`);
+  await until(() => evaluate("document.querySelector('#queue-list')?.textContent.includes('Saved locally')"), "local save");
+  const saved = await evaluate("(async () => {const [r] = await ReliefQueue.list('guest'); return [r.id, r.fields.find(([k]) => k === 'voice')[1].size]})()");
+  assert.ok(saved[1] > 44);
+  await cdp("Page.reload");
+  await until(() => evaluate("document.querySelector('#queue-list')?.textContent.includes(" + JSON.stringify(saved[0]) + ")"), "IndexedDB persistence after offline reload");
+  await control("online");
+  assert.equal(await control("count"), "0:0");
+  await network(false);
+  await until(() => evaluate("document.querySelector('#queue-list')?.textContent.includes('Received by server')"), "automatic delivery on reconnection");
+  const receipt = await evaluate("(async () => {const [r] = await ReliefQueue.list('guest'); return [r.id, r.state, r.fields.length, (await fetch(r.link)).status]})()");
+  assert.deepEqual(receipt, [saved[0], "received", 0, 200]);
+  assert.equal(await control("count"), "1:1");
+  // Run the manual fallback without Background Sync, and lose the first HTTP acknowledgement.
+  await cdp("Browser.setPermission", {permission: {name:"background-sync"}, setting:"denied", origin});
+  await control("offline");
+  await network(true);
+  await cdp("Page.navigate", {url: origin + "/offline/"});
+  await until(() => evaluate("!!document.querySelector('#affected_person_name') && typeof ReliefQueue !== 'undefined'"), "cached written form");
+  await evaluate(`(() => {
+    const form = document.querySelector("[data-report-form]");
+    const values = {affected_person_name:"Browser test",contact_number:"9123456789", district:"Wayanad",
+      location_description:"Test shelter",disaster_type:"Flood",reported_severity:"High",description:"Flood report",
+      required_assistance:"Water requested",water:2};
+    for (const [name, value] of Object.entries(values)) form.elements.namedItem(name).value = value;
+    if (!form.reportValidity()) throw Error("Fixture is invalid");
+    const original = window.fetch.bind(window);
+    let drop = true;
+    window.fetch = async (...args) => {
+      const result = await original(...args);
+      if (args[0] === "/offline/submissions" && result.ok && drop) { drop = false; throw Error("Lost acknowledgement"); }
+      return result;
+    };
+    form.requestSubmit();
+  })()`);
+  await until(() => evaluate("document.querySelector('#queue-list').textContent.includes('Saved locally')"), "written report saved offline");
+  await control("online");
+  await network(false);
+  await until(() => evaluate("document.querySelector('#queue-list').textContent.includes('Safe to retry') && !document.querySelector('#queue-retry').disabled"), "lost response retained locally");
+  assert.equal(await control("count"), "2:2");
+  await evaluate("document.getElementById('queue-retry').click()");
+  await until(() => evaluate("(async () => (await ReliefQueue.list('guest')).filter(r => r.state === 'received').length === 2)()"), "manual retry acknowledgement");
+  assert.equal(await control("count"), "2:2");
+  console.log("Chrome passed offline written and voice intake, offline reload, automatic reconnect, lost acknowledgement, manual retry and duplicate prevention.");
+} finally {
+  socket?.close();
+  if (browser && browser.exitCode === null) {
+    const stopped = once(browser, "exit"); browser.kill(); await stopped;
+  }
+  if (server.exitCode === null) {
+    const stopped = once(server, "exit"); server.stdin.end(); await stopped;
+  }
+  if (path.dirname(root) === path.resolve(tmpdir()) && path.basename(root).startsWith("relief-offline-test-")) {
+    await rm(root, {recursive:true, force:true, maxRetries:6, retryDelay:300});
+  }
+}

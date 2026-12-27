@@ -29,10 +29,14 @@ Phase 10 connects verification decisions, assignments, allocation and volunteer 
 
 The full SQLite suite passed 73 tests with one existing Flask-Login deprecation warning. HTTP startup, protected inbox redirects, migration consistency and database foreign keys were checked locally. Integration tests covered early dispatch, resource-only completion, rejection and stock release, guest tracking, cross-account inbox isolation, CSRF, sync-failure reporting and rollback on notification failure.
 
+Phase 11 adds installable PWA metadata, a cached public intake shell, an IndexedDB queue and idempotent synchronization for written and voice-only reports. Migration `b11000000001` records accepted client identifiers and preserves them after duplicate removal. Local development uses SQLite.
+
+All 76 tests passed on SQLite, with one existing Flask-Login deprecation warning. Chrome saved written and voice reports while the test server was stopped, preserved the recording through an offline reload and synchronized after reconnection. Dropping a successful response left the written report pending; manual retry retrieved its original acknowledgement without adding another database row. The isolated browser test used rule-based priority prediction.
+
 ## Pending
 
 - Phase 2 verification: PostgreSQL integration remains to be checked with an available PostgreSQL server.
-- Phase 11 (offline storage and synchronization) awaits instruction. Its client can use the Phase 10 failure notification endpoint when connectivity returns. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
+- Phase 12 (integration, security and deployment verification) awaits instruction. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
 
 ## Known issues
 

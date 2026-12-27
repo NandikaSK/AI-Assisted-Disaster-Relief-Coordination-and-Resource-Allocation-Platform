@@ -12,6 +12,7 @@
     {% if not current_user.is_authenticated or current_user.role in ('volunteer','authority','admin') %}
     <a class="btn btn-primary" href="{{ url_for('requests.new') }}">Register an emergency</a>
     <a class="btn btn-outline-primary" href="{{ url_for('requests.new', mode='voice') }}">Send a voice-only report</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('offline.shell') }}">Offline reports</a>
     {% endif %}
     {% if current_user.is_authenticated %}
     <a class="btn btn-outline-primary" href="{{ url_for('dashboard.index') }}">Open dashboard</a>

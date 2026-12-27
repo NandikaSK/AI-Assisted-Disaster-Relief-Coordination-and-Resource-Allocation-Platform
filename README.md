@@ -146,7 +146,19 @@ Chart.js and Leaflet are served locally. The map background uses OpenStreetMap. 
 4. Guests can bookmark the signed receipt returned at submission. For a report filed on someone's behalf, the submitter or an authority can give the affected person the **Private tracking link** from request details. Anyone holding that link can read the stages, timestamps, approved priority and verification decision reason.
 5. Signed-in users can open **Notifications**, filter unread messages and mark individual messages as read. Reviewers receive intake and operational updates. Volunteers receive assignment and permitted request updates. Contributors receive allocation updates concerning their own stock.
 
-For Phase 11 integration, an authenticated volunteer client can report a failed synchronization attempt to `POST /notifications/sync-failures` when the server is reachable. Send a CSRF token and a form field named `reason` with `connection`, `authentication`, `validation` or `server`. A successful response is HTTP 204. Repeated reports of the same cause share one unread alert per volunteer. The offline queue and retry client are pending.
+Volunteer synchronization failures can appear in **Notifications** once the server is reachable. The local report also displays its delivery status.
+
+## Offline reporting
+
+Run `python -m flask --app run.py db upgrade` before starting the updated app. While connected, open **Offline reports** from the homepage or volunteer dashboard on HTTPS or localhost. Wait for **Offline forms are ready on this device**. You can install ReliefCoord from a supporting browser or keep using the page.
+
+1. Disconnect, then open the written or voice-only form. Submit the report and check that **Saved locally** appears beside its device-generated identifier. Reloading the page preserves pending details, photos and recordings in IndexedDB.
+2. Restore connectivity and keep or reopen the app. It retries automatically. **Retry synchronization** requests another attempt. Some browsers can also synchronize in the background. Account reports synchronize only under the original reporting account; guest reports synchronize while signed out.
+3. **Received by server** and **Open server record** appear after acknowledgement. At that point the browser replaces the queued form and attachments with the receipt. If validation fails, use **Correct report** to edit the saved entry. A missing acknowledgement can be retried using the same identifier.
+
+Use a private browser profile and keep its site data until delivery is confirmed. Guest receipts stored in that profile are accessible to someone using it. A prepared device can collect reports during an outage. Central review, matching, dispatch and tracking require connectivity to the Flask server. Browser or device storage loss can remove local-only reports.
+
+The optional browser regression test uses Node.js 22 or newer, a local Chrome installation and the project's Python environment. From the project root run `node tests/browser/offline.mjs`. Set `CHROME_BIN` or `TEST_PYTHON` if your executable locations differ. The check uses a temporary profile and SQLite database.
 
 ## Verification commands
 
@@ -158,6 +170,6 @@ python -m pytest
 ## Planned phases
 
 - Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phases 11 and 12 cover offline synchronization, final integration and deployment verification.
+- Phase 12 covers final integration and deployment verification.
 
 See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.

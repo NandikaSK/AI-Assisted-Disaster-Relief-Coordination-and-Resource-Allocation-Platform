@@ -3,13 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b4f6c">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" href="{{ url_for('static', filename='pwa/icon-192.png') }}">
     <meta name="description" content="AI-assisted disaster relief coordination platform for Kerala, India.">
     <title>{% block title %}Disaster Relief Coordination Platform{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
     {% block styles %}{% endblock %}
   </head>
-  <body class="bg-light">
+  <body class="bg-light" data-report-owner="{{ ('user:' ~ current_user.id) if current_user.is_authenticated and current_user.role in ('volunteer','authority','admin') else ('restricted' if current_user.is_authenticated else 'guest') }}">
     <header class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
       <div class="container">
         <a class="navbar-brand fw-semibold" href="{{ url_for('main.home') }}">ReliefCoord</a>
@@ -42,6 +45,7 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/offline-store.js') }}" defer></script>
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
   </body>
 </html>
