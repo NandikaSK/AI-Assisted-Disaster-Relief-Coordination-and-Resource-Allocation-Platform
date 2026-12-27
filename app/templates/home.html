@@ -9,6 +9,7 @@
     Tell the relief team where help is needed. You can register an emergency without an account.
   </p>
   <div class="mt-4 d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary" href="{{ url_for('incidents.monitor') }}">Verified Kerala incidents</a>
     {% if not current_user.is_authenticated or current_user.role in ('volunteer','authority','admin') %}
     <a class="btn btn-primary" href="{{ url_for('requests.new') }}">Register an emergency</a>
     <a class="btn btn-outline-primary" href="{{ url_for('requests.new', mode='voice') }}">Send a voice-only report</a>

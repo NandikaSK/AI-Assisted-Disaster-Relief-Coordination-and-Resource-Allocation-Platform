@@ -8,7 +8,7 @@ The Python stack uses Flask, Flask-Login, Flask-WTF, Flask-SQLAlchemy, Flask-Mig
 
 | Component | Responsibility |
 | --- | --- |
-| `run.py`, `wsgi.py`, `app/__init__.py` | Local startup, production WSGI startup and shared factory. The factory binds extensions, ten Blueprints, CLI commands and error handlers. |
+| `run.py`, `wsgi.py`, `app/__init__.py` | Local startup, production WSGI startup and shared factory. The factory binds extensions, eleven Blueprints, CLI commands and error handlers. |
 | `app/config.py`, `extensions.py`, `cli.py`, `utils/` | Environment selection, database/session/CSRF integration, authority provisioning and logging. |
 | `auth/`, `services/permissions.py` | Public registration for volunteers, NGOs and donors. Authorities and admins are provisioned through the CLI. Session loading rechecks role and active status. |
 | `requests/` | Guest and on-behalf intake, private media, status transitions, priority approvals, duplicate decisions, signed tracking receipts and attachment cleanup. |
@@ -25,10 +25,16 @@ The Python stack uses Flask, Flask-Login, Flask-WTF, Flask-SQLAlchemy, Flask-Mig
 ## Submission and decision flow
 
 1. A guest submits a written or voice-only report. A volunteer can submit on another person's behalf. Flask validates the form and media, assigns a request identifier and records the initial history.
-2. A structured report receives an advisory priority. A description can produce duplicate flags. Compatible volunteers can receive an offer before verification. A voice-only report enters review immediately. An authority can listen and specify the needs that initiate matching.
+2. A structured report receives an advisory priority. A description can produce duplicate flags. Matching ranks compatible volunteers. An authority can approve an offer before request verification. A voice-only report enters review immediately. An authority can listen and specify the needs that initiate matching.
 3. An authority or administrator approves or rejects the request with a reason, can approve a different priority, verifies assignments and confirms resource allocations. Volunteers accept or decline and record progress. An authorized confirmation removes a newer duplicate, releases outstanding stock and removes its assignments. The review decision and stock audit survive.
 4. The signed receipt exposes tracking stages, approved priority and the decision reason. The receipt is a bearer link. Private contacts, recordings and precise coordinates require permission to view the report. Contributors can see their own stock, allocations and notifications. Affected people use the receipt without a login.
 5. During an outage the prepared browser saves a UUID, fields and attachments in IndexedDB. On reconnection it obtains a fresh session/CSRF token and posts to `/offline/submissions`. A database receipt binds the UUID to the principal and payload. An identical retry receives the original acknowledgement. A retired UUID cannot recreate a deleted report. The browser keeps unacknowledged data and offers manual retry.
+
+## Phase 13 incident monitoring
+
+The incidents Blueprint serves a role-scoped map, JSON refresh feed, incident detail pages, assessments, contribution pledges and staffing duties. All signed-in dashboards embed the same monitor. Guests can browse verified incidents and track their own reports by private receipt. The authority dashboard retains the existing request-level charts and workflows.
+
+An indexed nullable foreign key links each emergency request to at most one incident. A shared incident does not imply duplicate households. Incident impact comes from dated, authority-entered cumulative snapshots. Operational measures aggregate requests, resource needs, allocations and assignments separately. See the [incident workflow and boundary attribution](kerala-incidents.md) and [database schema](schema.md).
 
 ## Algorithms
 
@@ -36,7 +42,7 @@ The Python stack uses Flask, Flask-Login, Flask-WTF, Flask-SQLAlchemy, Flask-Mig
 | --- | --- | --- |
 | Priority | One-hot categoricals and numeric counts/flags feed a 160-tree Random Forest. Missing, disabled or incompatible artifacts invoke ordered rules. The label, source and model version accompany the recommendation. | Reviewer records the final priority separately. Voice-only reports with unknown inputs require review. |
 | Possible duplicate | Within 72 hours, compare normalized Unicode character 3–5 gram TF-IDF vectors by cosine similarity. Require text similarity ≥0.40. Compare within 3 km when both coordinates exist, otherwise require matching contact or district and landmark. Composite threshold 0.61 with weights 65% text, 20% proximity, 10% recency and 5% contact. | Compare people, needs and evidence before confirming deletion or dismissing the pair. |
-| Volunteer dispatch | Filter active, available volunteers with capacity, compatible skills and offered categories. Score distance (30%), skills (30%), availability (20%), equipment (10%) and spare capacity (10%). The distance contribution decreases to zero at 50 km. The highest eligible candidate receives an offer for unattended work. | Volunteer accepts or declines. A coordinator can review, verify or add assignments. |
+| Volunteer matching | Rank available, compatible volunteers using distance, skills, equipment and remaining workload. Request and incident duties share capacity. | An authority approves each offer. Rescue assignments require a qualification check. Volunteers accept or decline. |
 | Stock allocation | Order requests by approved or suggested priority. Calculate outstanding demand after commitments, filter compatible offered lots, rank by coverage and measured distance, then same district when distance is unknown. | A coordinator confirms quantity. The transaction rechecks demand and stock, updates inventory and records the movement once. |
 | Map and statistics | Haversine estimates straight-line distance. Authorization and filters apply before serializing markers. Unlocated requests remain in district counts. | Users can supply coordinates manually. The dashboard exposes the underlying lists for follow-up. |
 
@@ -63,6 +69,21 @@ See the [project tree](project-tree.md), [database schema](schema.md), [model ca
 | GET | `/dashboard/donor` | `dashboard.donor` |
 | GET | `/dashboard/ngo` | `dashboard.ngo` |
 | GET | `/dashboard/volunteer` | `dashboard.volunteer` |
+| GET | `/incidents/` | `incidents.monitor` |
+| GET | `/incidents/<int:iid>` | `incidents.detail` |
+| POST | `/incidents/<int:iid>/duties/<int:did>/<action>` | `incidents.duty` |
+| GET, POST | `/incidents/<int:iid>/edit` | `incidents.edit` |
+| GET, POST | `/incidents/<int:iid>/impact` | `incidents.impact` |
+| POST | `/incidents/<int:iid>/needs/<int:nid>/interest` | `incidents.interest` |
+| POST | `/incidents/<int:iid>/needs/<int:nid>/pledge` | `incidents.pledge` |
+| GET, POST | `/incidents/<int:iid>/needs/<kind>` | `incidents.needs` |
+| POST | `/incidents/<int:iid>/pledges/<int:pid>/<action>` | `incidents.review_pledge` |
+| POST | `/incidents/<int:iid>/request-supplies/<code>/pledge` | `incidents.pledge` |
+| POST | `/incidents/<int:iid>/requests` | `incidents.associate` |
+| POST | `/incidents/<int:iid>/verify` | `incidents.verify` |
+| GET | `/incidents/feed` | `incidents.feed` |
+| GET | `/incidents/my-work` | `incidents.my_work` |
+| GET, POST | `/incidents/new` | `incidents.edit` |
 | GET | `/map/` | `location.overview` |
 | GET | `/map/matches/<code>` | `location.matches` |
 | GET | `/notifications/` | `notifications.inbox` |
@@ -86,6 +107,7 @@ See the [project tree](project-tree.md), [database schema](schema.md), [model ca
 | GET, POST | `/resources/new` | `resources.register` |
 | GET | `/resources/queue` | `resources.queue` |
 | GET | `/resources/requests/<code>` | `resources.allocate` |
+| POST | `/resources/requests/<code>/allocations/<int:aid>/deliver` | `resources.deliver` |
 | POST | `/resources/requests/<code>/confirm/<resource_code>` | `resources.approve` |
 | POST | `/resources/requests/<code>/needs` | `resources.need` |
 | GET | `/service-worker.js` | `offline.worker` |

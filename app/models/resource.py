@@ -9,7 +9,7 @@ from app.extensions import db
 
 RESOURCE_TYPES = (
     "food", "drinking_water", "medicines", "blankets", "clothes",
-    "rescue_equipment", "shelter_materials", "transportation",
+    "rescue_equipment", "shelter_materials", "transportation", "first_aid", "hygiene", "baby_supplies", "sanitary", "other",
 )
 RESOURCE_STATUSES = ("available", "low_stock", "unavailable", "inactive")
 

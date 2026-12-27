@@ -12,11 +12,14 @@ from app.requests.forms import DISTRICTS, coordinate, short_text
 
 CATALOG = {
     "food": ("Food", "meals"), "drinking_water": ("Drinking water", "litres"),
+    "first_aid": ("First-aid kits", "kits"), "hygiene": ("Hygiene products", "kits"),
+    "baby_supplies": ("Baby supplies", "packs"), "sanitary": ("Sanitary products", "packs"),
+    "other": ("Other supplies", "items"),
     "medicines": ("Medicines", "packs"), "clothes": ("Clothes", "pieces"),
     "blankets": ("Blankets", "blankets"), "rescue_equipment": ("Rescue equipment", "items"),
     "shelter_materials": ("Temporary shelter materials", "kits"), "transportation": ("Transportation", "trips"),
 }
-SPECIFIC = {"medicines", "clothes", "rescue_equipment", "shelter_materials", "transportation"}
+SPECIFIC = {"first_aid", "hygiene", "baby_supplies", "sanitary", "other", "medicines", "clothes", "rescue_equipment", "shelter_materials", "transportation"}
 
 
 def amount(label, minimum):

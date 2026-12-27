@@ -37,6 +37,12 @@ All 76 tests passed on SQLite, with one existing Flask-Login deprecation warning
 
 The integration review exercised all 16 requested workflows. PostgreSQL accepted the full migration chain and Alembic's schema comparison. The historical SQLite upgrade check retained a legacy reporter, request and status event. Waitress served the production entry point over loopback. Chrome submitted offline reports and displayed the received data in the authority charts and map. The [verification report](verification.md) records the tested environment and suite results.
 
+## Phase 13
+
+Checkpoint `4ca48a3` preserves the pre-implementation plan. The incident monitor, role dashboards, audited assessments, request association, inventory-backed pledges and approved staffing duties are implemented. The [Phase 13 guide](kerala-incidents.md) covers the workflows, source licence and operator commands. The migration head is `d13000000001`. No new runtime package is required.
+
+The complete suite passed 86 tests in each database configuration, SQLite and PostgreSQL. A separate Chrome run passed the map, mobile, offline and network-failure checks. A populated migration rehearsal preserved every original column value across the 16 existing application tables. See the [verification details](kerala-incidents.md#verification).
+
 ## Pending and known issues
 
 Public HTTPS deployment, a backup restoration drill on the selected host, target-device checks and peak-load testing remain open. Priority evaluation on independently labelled emergencies and duplicate threshold calibration need real data. The [verification report](verification.md) also identifies the remaining dependency advisory and deprecation warning. The [deployment guide](deployment.md) covers host configuration, migration and recovery.

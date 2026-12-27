@@ -15,6 +15,7 @@
 <a href="{{ url_for(endpoint, code=r.request_code) }}">{{ 'Voice-only report' if r.voice_only else (r.disaster_type or 'Emergency') }} · {{ r.district or 'District unspecified' }} · {{ r.request_code[:8] }}</a>
 {% endmacro %}
 {% block content %}
+{% include "incidents/_monitor.html" %}
 <div class="ops">
   <header class="ops-heading"><h1>Authority Dashboard</h1>
     <nav aria-label="Authority shortcuts"><a href="{{ url_for('requests.index') }}">View requests</a>
@@ -93,6 +94,6 @@
 <script id="map-data" type="application/json">{{ entries|tojson }}</script>
 <script src="{{ url_for('static', filename='vendor/chartjs/chart.umd.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
-<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}" defer></script>
+
 <script src="{{ url_for('static', filename='js/map.js') }}" defer></script>
 {% endblock %}

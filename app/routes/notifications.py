@@ -28,10 +28,11 @@ def inbox_query():
         reports = visible_requests(user).with_only_columns(EmergencyRequest.id)
         own_tasks = db.select(VolunteerAssignment.id).join(Volunteer).where(Volunteer.user_id == user.id)
         return query.where(Notification.notification_type != "new_request",
-                           db.or_(Notification.notification_type == "sync_failure",
+                           db.or_(Notification.notification_type.in_(("sync_failure","incident_duty")),
                                   Notification.assignment_id.in_(own_tasks), Notification.request_id.in_(reports)))
     stock = db.select(ResourceAllocation.id).join(Resource).where(Resource.contributor_id == user.id)
-    return query.where(Notification.notification_type == "resource_allocation", Notification.allocation_id.in_(stock))
+    return query.where(db.or_(Notification.notification_type == "incident_pledge",
+        db.and_(Notification.notification_type == "resource_allocation", Notification.allocation_id.in_(stock))))
 
 
 @bp.after_request

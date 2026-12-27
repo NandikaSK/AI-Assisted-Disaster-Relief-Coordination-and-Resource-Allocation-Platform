@@ -15,6 +15,7 @@
 <p>Service skills: {{ match.volunteer.skills|join(', ') }}</p>
 <ul>{% for reason in match.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
 <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if report.rescue_required %}<label>Verified rescue qualification reference <input name="qualification" maxlength="180"></label>{% endif %}
 {% for decision in ['approve','dismiss'] %}
 <button class="btn btn-outline-primary" formaction="{{ url_for('volunteers.decision',code=report.request_code,volunteer_id=match.volunteer.id,decision=decision) }}">{{ decision|title }}</button>
 {% endfor %}</form>
@@ -34,7 +35,7 @@
 {{ history(item) }}
 {% if not item.approved_by_id and item.status in active + ('completed',) %}
 <form method="post" action="{{ url_for('volunteers.update',assignment_id=item.id, action='verify') }}">
-<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-primary">Verify assignment</button></form>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if report.rescue_required %}<label>Verified rescue qualification reference<input name="note" minlength="5" maxlength="180" required></label>{% endif %}<button class="btn btn-outline-primary">Verify assignment</button></form>
 {% elif item.approved_by_id %}<p>Reviewed by {{ item.approved_by.full_name }}</p>{% endif %}
 {% if item.status in active %}
 <form method="post" action="{{ url_for('volunteers.update',assignment_id=item.id, action='cancel') }}">

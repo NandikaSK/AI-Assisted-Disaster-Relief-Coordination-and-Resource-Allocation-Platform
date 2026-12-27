@@ -4,7 +4,7 @@ A final-year engineering project for coordinating emergency reporting, relief op
 
 ## Current implementation status
 
-The platform supports public written and voice-only reporting, private tracking, priority and duplicate review, volunteer dispatch, contributor inventory, coordinator-approved allocation, role-scoped maps, the authority dashboard, notifications and offline synchronization. Phase 12 covers integration testing and deployment preparation. See the [verification report](docs/verification.md) for measured results and remaining limitations.
+The platform supports public written and voice-only reporting, private tracking, priority and duplicate review, volunteer dispatch, contributor inventory, coordinator-approved allocation, role-scoped maps, the authority dashboard, notifications and offline synchronization. The Kerala incident monitor supports verified incidents, audited human impact, donor pledges and authority-approved volunteer duties. See the [Phase 13 guide](docs/kerala-incidents.md) for the map, workflows, migration and VS Code commands. See the [verification report](docs/verification.md) for measured results and remaining limitations.
 
 ## Prerequisites
 
@@ -100,8 +100,8 @@ The match score combines TF-IDF text similarity with location, time and contact 
 
 1. Sign in as a **Volunteer** and open **Volunteer profile & availability**. Select the categories you are willing to support and the skills you have. For example, to receive rescue offers, select both **Rescue** and **Rescue support**. Enter your location, equipment and workload limit, mark yourself available and save the profile.
 2. Check any combination of skills, equipment and assistance categories. Enter additional service skills one per line. Authorities can see those details. Automatic matching uses the listed category and skill pairs.
-3. On submission, the highest-ranked eligible volunteer gets an offer in **My assignments**. It reserves a workload slot. If nobody qualifies, the request waits. Saving an available profile or freeing a slot retries waiting requests. Volunteers can accept, decline, start work, post updates and finish. Each active assignment shows how many other volunteers accepted the same task, including those who started or completed it.
-4. Authorities can verify the request and the automatic assignment afterward, assign additional volunteers, or cancel an assignment from **Volunteer matching and assignments**.
+3. An authority opens **Volunteer matching and assignments**, checks the ranked candidates and approves an assignment. Rescue work also requires a checked training reference. The approved assignment reserves capacity and the volunteer can accept, decline or report progress.
+4. For incident-wide duties, open a verified incident, review the requirements and express interest. The authority approves duties against the staffing target. The role dashboard links to incident duties and contribution history.
 
 The default weights are distance 30%, skills 30%, availability 20%, equipment 10%, and workload 10%. To change them, use the five `MATCH_WEIGHT_*` settings in `.env.example`, keeping their sum at 100, then restart the app. Distance uses the Haversine formula. It contributes full points at the request location, falls to zero at 50 km, and contributes zero for unknown coordinates. Eligibility requires an available volunteer with spare capacity and a relevant skill in at least one assistance category they have selected.
 

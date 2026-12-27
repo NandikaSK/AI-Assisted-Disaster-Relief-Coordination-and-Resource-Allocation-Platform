@@ -11,7 +11,9 @@
     <h2 class="h6">{{ item.notification_type|replace('_', ' ')|title }}{% if not item.is_read %} · Unread{% endif %}</h2>
     <p>{{ item.message }}</p>
     <small>{{ item.created_at.strftime('%d %b %Y · %H:%M UTC') }}</small>
-    {% if current_user.role in ('ngo','donor') %}
+    {% if item.notification_type in ('incident_duty','incident_pledge') %}
+      <a class="ms-2" href="{{ url_for('incidents.my_work') }}">{{ 'My incident duties' if item.notification_type=='incident_duty' else 'My contributions' }}</a>
+    {% elif current_user.role in ('ngo','donor') %}
       <a class="ms-2" href="{{ url_for('resources.history') }}">Allocation history</a>
     {% elif current_user.role == 'volunteer' and item.assignment_id and item.request and item.request.submitted_by_id != current_user.id %}
       <a class="ms-2" href="{{ url_for('volunteers.assignments') }}">My assignments</a>

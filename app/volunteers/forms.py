@@ -4,7 +4,7 @@ from wtforms.validators import DataRequired, InputRequired, Length, NumberRange,
 from wtforms.fields.choices import SelectChoice
 
 from app.requests.forms import DISTRICTS, coordinate, short_text
-from .matching import GEAR, SKILLS, supported_categories
+from .matching import GEAR, PROFILE_SKILLS, supported_categories
 
 
 class ProfileForm(FlaskForm):
@@ -15,10 +15,10 @@ class ProfileForm(FlaskForm):
     location_description = short_text("Current location or landmark", 255)
     latitude = coordinate("Latitude (if known)", 90)
     longitude = coordinate("Longitude (if known)", 180)
-    skills = SelectMultipleField("Skills", choices=sorted(set(SKILLS.values())))
+    skills = SelectMultipleField("Skills", choices=sorted(set(PROFILE_SKILLS.values())))
     other_skills = TextAreaField("Additional service skills (one per line)", validators=[Length(max=1000)])
     assistance_categories = SelectMultipleField("Assistance categories", choices=[
-        SelectChoice(key, f"{key.title()} — {skill}") for key, skill in SKILLS.items()],
+        SelectChoice(key, f"{key.title()} — {skill}") for key, skill in PROFILE_SKILLS.items()],
                                                validators=[DataRequired()])
     experience_years = IntegerField("Years of experience", default=0,
                                     validators=[InputRequired(), NumberRange(min=0, max=100)])

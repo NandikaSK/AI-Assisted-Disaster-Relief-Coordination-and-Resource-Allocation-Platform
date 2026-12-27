@@ -100,8 +100,8 @@ def test_profile_matching_approval_and_progress(app, dispatch):
     assert owner.get("/volunteers/assignments").status_code == 200
     assert b"Arrived at school" in authority.get(matches).data
     assert authority.post("/requests/report1/status", data={"status":"completed"}).status_code == 302
-    assert b"report2" in owner.get("/volunteers/assignments").data
-    assert authority.post(approve.replace("report1","report2")).status_code == 409
+    assert b"report2" not in owner.get("/volunteers/assignments").data
+    assert authority.post(approve.replace("report1","report2")).status_code == 302
     assert authority.post(action+"finish").status_code == 409
 
 
@@ -129,8 +129,9 @@ def test_rescue_skill_and_food_only_profile_can_be_corrected(app, dispatch):
     assert b"matches your skills" in owner.post(profile, data=fields).data
     fields["assistance_categories"] = ["rescue"]
     assert owner.post(profile, data=fields).status_code == 302
-    assert b"Automatically assigned" in authority.get(matches).data
-    assert authority.post(approve).status_code == 409
+    assert b"Automatically assigned" not in authority.get(matches).data
+    assert authority.post(approve).status_code == 400
+    assert authority.post(approve, data={"qualification":"Training checked by coordinator"}).status_code == 302
     inbox = owner.get("/volunteers/assignments")
     assert b"report1" in inbox.data and b"Accept" in inbox.data
 
@@ -143,18 +144,21 @@ def test_dispatch_and_acceptance_precede_verification(app, dispatch):
     assert volunteer.post("/volunteers/profile", data=fields).status_code == 302
     page = volunteer.get("/volunteers/profile")
     assert b'type="checkbox" name="skills"' in page.data and b"Interpreting" in page.data
+    with app.app_context():
+        vid = db.session.scalar(db.select(Volunteer.id).join(User).where(User.phone=="9876543210"))
+        assert db.session.scalar(db.select(VolunteerAssignment)) is None
+    assert authority.post(f"/volunteers/matches/report1/{vid}/approve").status_code == 302
     details = "/requests/report1"
     matches = "/volunteers/matches/report1"
     with app.app_context():
         report = db.session.scalar(db.select(EmergencyRequest).filter_by(request_code="report1"))
         [assignment] = report.volunteer_assignments
         assert assignment.volunteer.skills == ["First aid", "Rescue support", "Interpreting", "Child care"]
-        assert assignment.events[0].actor_id is None
+        assert assignment.events[0].actor.role == "authority"
         action = f"/volunteers/assignments/{assignment.id}/"
     assert volunteer.post(action + "verify").status_code == 409
     assert volunteer.post(action + "accept").status_code == 302
     assert volunteer.post(action + "start").status_code == 302
-    assert authority.post(action + "verify").status_code == 302
     assert authority.post(action + "verify").status_code == 409
     for next_status in ("under_verification", "verified"):
         page = authority.get(details)
@@ -177,7 +181,9 @@ def test_other_acceptances_exclude_self_and_cancelled_volunteers(app, dispatch):
     first.post("/volunteers/profile", data=profile_fields())
     second.post("/volunteers/profile", data=profile_fields(full_name="Second Responder", phone="9876543212"))
     with app.app_context():
+        first_id = db.session.scalar(db.select(Volunteer.id).join(User).where(User.phone == "9876543210"))
         volunteer_id = db.session.scalar(db.select(Volunteer.id).join(User).where(User.phone == "9876543212"))
+    assert authority.post(f"/volunteers/matches/report1/{first_id}/approve").status_code == 302
     assert authority.post(f"/volunteers/matches/report1/{volunteer_id}/approve").status_code == 302
     with app.app_context():
         assignments = db.session.scalars(db.select(VolunteerAssignment).order_by(VolunteerAssignment.id)).all()
@@ -209,7 +215,7 @@ def test_recheck_before_approval_decline_dismiss(app, dispatch):
     open_report(app, "report1")
     assert authority.post(base+"/approve").status_code == 409
     owner.post("/volunteers/profile", data=profile_fields())
-    assert authority.post(base+"/approve").status_code == 409
+    assert authority.post(base+"/approve").status_code == 302
     with app.app_context():
         aid = db.session.scalar(db.select(VolunteerAssignment.id))
     assert owner.post(f"/volunteers/assignments/{aid}/decline").status_code == 302

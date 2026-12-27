@@ -2,6 +2,7 @@
 
 import sys
 import secrets
+from datetime import datetime, timezone
 from pathlib import Path
 from threading import Thread
 
@@ -10,6 +11,7 @@ from werkzeug.serving import make_server
 from app import create_app
 from app.config import TestingConfig
 from app.extensions import db
+from app.models.incident import DisasterIncident
 from app.models import EmergencyRequest, SyncReceipt, User
 
 
@@ -45,6 +47,15 @@ def main(directory):
                                     phone="9123400000", role="authority")
                     reviewer.set_password(password)
                     db.session.add(reviewer)
+                    db.session.commit()
+                    for label in ("North", "South", "Unlocated"):
+                        located = label != "Unlocated"
+                        db.session.add(DisasterIncident(name="Browser flood "+label, disaster_type="Flood",
+                            district="Wayanad", location="Test valley", description="Browser fixture",
+                            situation="Assessment underway", severity="high", accessibility="Unknown",
+                            source="Browser test team", reported_at=datetime.now(timezone.utc), verified=True,
+                            authority_id=reviewer.id, latitude=11.62 if located else None,
+                            longitude=76.14 if located else None))
                     db.session.commit()
                     print(password, flush=True)
     finally:

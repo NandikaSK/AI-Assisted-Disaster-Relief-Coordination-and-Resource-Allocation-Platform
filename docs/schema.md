@@ -1,13 +1,22 @@
 # Database schema
 
-The application has 16 tables. Alembic also maintains its own revision table. The schema below reflects the SQLAlchemy metadata at migration head `b11000000001`. PostgreSQL is the deployment backend. SQLite uses enabled foreign-key enforcement.
+The application has 21 tables. Alembic also maintains its own revision table. The schema below reflects the SQLAlchemy metadata at migration head `d13000000001`. PostgreSQL is the deployment backend. SQLite uses enabled foreign-key enforcement.
 
 A user can submit many reports. Each request can have many status changes, priority reviews, volunteer assignments, resource allocations, needs and duplicate comparisons. The assignment and allocation tables join requests to volunteers and inventory lots respectively.
+
+## Phase 13 relationships
+
+An optional indexed `emergency_requests.incident_id` references `disaster_incidents.id`. Incident updates hold immutable assessment snapshots, including source, review status and responsible user. Needs describe additional incident supplies or staffing positions. A request-scoped supply need also retains the request code for contribution history. Pledges link to owned stock and optionally a request allocation. Duties link volunteers to staffing positions and retain the approving authority and private qualification reference. Inventory supports first-aid kits, hygiene supplies, baby supplies, sanitary products and other specified items.
 
 ## Tables
 
 | Table | Purpose |
 | --- | --- |
+| `disaster_incidents` | Authority-managed incident, public area, verification, operational status, source and update time. |
+| `incident_updates` | Attributed incident events and cumulative human impact snapshots. |
+| `incident_needs` | Additional supply or staffing targets and request-specific pledge references. |
+| `incident_pledges` | Idempotent, contributor-owned stock commitments and delivery state. |
+| `incident_duties` | Volunteer interest, approval, private qualification reference and progress by staffing target. |
 | `users` | Identity and role. Each account can own reports, lots, notices and review decisions. |
 | `donors` | Optional contributor profile linked one-to-one to an account. Inventory is owned through the user. |
 | `emergency_requests` | The central report. A guest has no submitting account. Voice-only intake permits unknown details. A UUID-like public request code is separate from the internal key. |
@@ -64,6 +73,7 @@ A user can submit many reports. Each request can have many status changes, prior
 
 | Column | Type | Required | Key or reference |
 | --- | --- | --- | --- |
+| `incident_id` | INTEGER | no | disaster_incidents.id (indexed) |
 | `id` | INTEGER | yes | PK |
 | `request_code` | VARCHAR(32) | yes |  |
 | `client_request_id` | VARCHAR(64) | no |  |
@@ -253,7 +263,7 @@ A user can submit many reports. Each request can have many status changes, prior
 
 - Index on `request_id`.
 - Check `quantity >= 0`.
-- Check `resource_type IN ('food', 'drinking_water', 'medicines', 'blankets', 'clothes', 'rescue_equipment', 'shelter_materials', 'transportation')`.
+- Check `resource_type IN ('food', 'drinking_water', 'medicines', 'blankets', 'clothes', 'rescue_equipment', 'shelter_materials', 'transportation', 'first_aid', 'hygiene', 'baby_supplies', 'sanitary', 'other')`.
 - Unique combination `request_id, resource_type, specification`.
 
 ## `resources`
@@ -292,7 +302,7 @@ A user can submit many reports. Each request can have many status changes, prior
 - Check `longitude BETWEEN -180 AND 180`.
 - Check `quantity >= 0`.
 - Check `availability_status IN ('available', 'low_stock', 'unavailable', 'inactive')`.
-- Check `resource_type IN ('food', 'drinking_water', 'medicines', 'blankets', 'clothes', 'rescue_equipment', 'shelter_materials', 'transportation')`.
+- Check `resource_type IN ('food', 'drinking_water', 'medicines', 'blankets', 'clothes', 'rescue_equipment', 'shelter_materials', 'transportation', 'first_aid', 'hygiene', 'baby_supplies', 'sanitary', 'other')`.
 
 ## `sync_receipts`
 
@@ -415,3 +425,104 @@ A user can submit many reports. Each request can have many status changes, prior
 - Index on `recipient_id`.
 - Index on `recipient_id, is_read, created_at`.
 - Index on `request_id`.
+
+## `disaster_incidents`
+
+| Column | Type | Required | Key or reference |
+| --- | --- | --- | --- |
+| `id` | INTEGER | yes | PK |
+| `name` | VARCHAR(140) | yes |  |
+| `disaster_type` | VARCHAR(60) | yes |  |
+| `district` | VARCHAR(80) | yes |  |
+| `location` | VARCHAR(160) | yes |  |
+| `latitude` | NUMERIC(9, 6) | no |  |
+| `longitude` | NUMERIC(9, 6) | no |  |
+| `description` | TEXT | yes |  |
+| `situation` | TEXT | yes |  |
+| `accessibility` | VARCHAR(180) | yes |  |
+| `reported_at` | DATETIME | yes |  |
+| `severity` | VARCHAR(12) | yes |  |
+| `verified` | BOOLEAN | yes |  |
+| `status` | VARCHAR(20) | yes |  |
+| `authority_id` | INTEGER | yes | users.id |
+| `verified_by_id` | INTEGER | no | users.id |
+| `verified_at` | DATETIME | no |  |
+| `source` | VARCHAR(200) | yes |  |
+| `updated_at` | DATETIME | yes |  |
+
+- Index on district.
+- Index on verified.
+- Check `severity IN ('critical','high','medium','low')`.
+- Check `status IN ('active','monitoring','resolved')`.
+- Check `(latitude IS NULL AND longitude IS NULL) OR (latitude IS NOT NULL AND longitude IS NOT NULL AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180)`.
+
+## `incident_updates`
+
+| Column | Type | Required | Key or reference |
+| --- | --- | --- | --- |
+| `id` | INTEGER | yes | PK |
+| `incident_id` | INTEGER | yes | disaster_incidents.id |
+| `actor_id` | INTEGER | yes | users.id |
+| `message` | VARCHAR(180) | yes |  |
+| `impact` | JSON | no |  |
+| `confidence` | VARCHAR(12) | no |  |
+| `source` | VARCHAR(200) | no |  |
+| `created_at` | DATETIME | yes |  |
+
+- Index on incident_id.
+
+## `incident_needs`
+
+| Column | Type | Required | Key or reference |
+| --- | --- | --- | --- |
+| `id` | INTEGER | yes | PK |
+| `incident_id` | INTEGER | yes | disaster_incidents.id |
+| `request_code` | VARCHAR(32) | yes |  |
+| `kind` | VARCHAR(12) | yes |  |
+| `category` | VARCHAR(60) | yes |  |
+| `specification` | VARCHAR(160) | yes |  |
+| `quantity` | NUMERIC(12, 2) | yes |  |
+| `urgency` | VARCHAR(12) | yes |  |
+| `updated_at` | DATETIME | yes |  |
+
+- Index on incident_id.
+- Check `quantity >= 0`.
+- Unique combination of incident_id, kind, category, specification, request_code.
+
+## `incident_pledges`
+
+| Column | Type | Required | Key or reference |
+| --- | --- | --- | --- |
+| `id` | INTEGER | yes | PK |
+| `need_id` | INTEGER | yes | incident_needs.id |
+| `allocation_id` | INTEGER | no | resource_allocations.id |
+| `stock_id` | INTEGER | yes | resources.id |
+| `owner_id` | INTEGER | yes | users.id |
+| `submission_key` | VARCHAR(32) | yes |  |
+| `quantity` | NUMERIC(12, 2) | yes |  |
+| `status` | VARCHAR(16) | yes |  |
+| `updated_at` | DATETIME | yes |  |
+
+- Index on allocation_id.
+- Index on need_id.
+- Index on owner_id.
+- Check `quantity > 0`.
+- Check `status IN ('pledged','allocated','delivered','declined')`.
+- Unique combination of submission_key.
+
+## `incident_duties`
+
+| Column | Type | Required | Key or reference |
+| --- | --- | --- | --- |
+| `id` | INTEGER | yes | PK |
+| `need_id` | INTEGER | yes | incident_needs.id |
+| `volunteer_id` | INTEGER | yes | volunteers.id |
+| `status` | VARCHAR(16) | yes |  |
+| `approved_by_id` | INTEGER | no | users.id |
+| `qualification_evidence` | VARCHAR(200) | no |  |
+| `updated_at` | DATETIME | yes |  |
+
+- Index on need_id.
+- Index on volunteer_id.
+- Check `status IN ('interested','approved','accepted','declined','in_progress','completed','cancelled')`.
+- Unique combination of need_id, volunteer_id.

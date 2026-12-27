@@ -22,7 +22,7 @@ async function control(command) {
 async function until(check, label) {
   let last;
   for (let i = 0; i < 120; i++) {
-    try { const result = await check(); if (result) return result; } catch (error) { last = error; }
+    try { const result = await check(); if (result) { console.log("Verified " + label); return result; } } catch (error) { last = error; }
     await delay(150);
   }
   throw new Error("Timed out waiting for " + label, {cause: last});
@@ -128,10 +128,35 @@ try {
   })()`);
   await until(() => evaluate("!!window.Chart?.getChart('chart-district')"), "live district chart");
   assert.equal(await evaluate("Chart.getChart('chart-priority').data.datasets[0].data.reduce((sum,x) => sum+x,0)"), 2);
-  await until(() => evaluate("!!document.querySelector('.leaflet-marker-icon')"), "synchronized request marker");
-  await evaluate("document.querySelector('.leaflet-marker-icon').click()");
-  assert.ok(await evaluate("document.querySelector('.leaflet-popup-content a').pathname.startsWith('/requests/')"));
+  await until(() => evaluate("!!document.querySelector('#coordination-map .leaflet-marker-icon')"), "synchronized request marker");
+  await evaluate("document.querySelector('#coordination-map .leaflet-marker-icon').click()");
+  assert.ok(await evaluate("document.querySelector('#coordination-map .leaflet-popup-content a').pathname.startsWith('/requests/')"));
   console.log("Chrome rendered the authority priority and district charts and opened the synchronized request's map popup.");
+  await cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await cdp("Page.navigate",{url:origin+"/incidents/"});
+  await until(()=>evaluate("document.querySelectorAll('#incident-map .leaflet-overlay-pane svg path').length===14"),"14 Kerala district boundaries");
+  await until(()=>evaluate("!!document.querySelector('#incident-map .ib-cluster')"),"incident cluster");
+  assert.equal(await evaluate("document.getElementById('ib-count').textContent"),"3");
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"));
+  await evaluate("document.querySelector('#incident-map .ib-cluster').click()");
+  assert.equal(await evaluate("document.querySelectorAll('#incident-map .leaflet-popup-content a').length"),2);
+  await evaluate("const field=document.querySelector('[name=search]');field.value='North';field.dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.equal(await evaluate("document.getElementById('ib-count').textContent"),"1");
+  await evaluate("document.querySelector('#incident-map .leaflet-marker-icon').click()");
+  await until(()=>evaluate("document.querySelector('#incident-map .leaflet-popup-content a')?.textContent==='Browser flood North'"),"selected incident popup");
+  await evaluate("document.querySelector('#incident-map .leaflet-popup-content a').click()");
+  await until(()=>evaluate("document.querySelector('h1')?.textContent==='Browser flood North'"),"incident details");
+  await cdp("Network.setBlockedURLs",{urls:["*kerala-districts.geojson","*incidents.js"]});
+  await cdp("Page.navigate",{url:origin+"/incidents/"});
+  await until(()=>evaluate("document.querySelectorAll('#ib-results article').length===3"),"server rendered incident list");
+  await cdp("Network.setBlockedURLs",{urls:["*kerala-districts.geojson"]});
+  await cdp("Page.reload",{ignoreCache:true});
+  await until(()=>evaluate("document.getElementById('incident-map-status')?.textContent.includes('could not load') || document.getElementById('incident-map-status')?.textContent.includes('tiles unavailable')"),"unavailable map assets");
+  assert.equal(await evaluate("document.querySelectorAll('#ib-results article').length"),3);
+  console.log("Chrome passed district geometry, clustering, marker selection, search, mobile layout and list fallback with blocked map assets.");
+} catch (error) {
+  console.error(error);
+  throw error;
 } finally {
   socket?.close();
   if (browser && browser.exitCode === null) {

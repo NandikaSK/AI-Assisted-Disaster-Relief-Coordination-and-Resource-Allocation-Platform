@@ -14,6 +14,12 @@ disaster-relief-platform/
       __init__.py
       overview.py
       routes.py
+    incidents/
+      __init__.py
+      detail.py
+      forms.py
+      routes.py
+      summary.py
     location/
       __init__.py
       markers.py
@@ -28,6 +34,7 @@ disaster-relief-platform/
       allocation.py
       assignment.py
       emergency_request.py
+      incident.py
       notification.py
       organization.py
       resource.py
@@ -64,11 +71,15 @@ disaster-relief-platform/
       css/
         app.css
         dashboard.css
+        incidents.css
         map.css
         offline.css
+      data/
+        kerala-districts.geojson
       js/
         app.js
         dashboard.js
+        incidents.js
         location-capture.js
         map.js
         offline-store.js
@@ -105,6 +116,12 @@ disaster-relief-platform/
         404.html
         413.html
         500.html
+      incidents/
+        _monitor.html
+        detail.html
+        form.html
+        monitor.html
+        work.html
       location/
         _capture.html
         map.html
@@ -152,6 +169,7 @@ disaster-relief-platform/
     architecture.md
     decision-log.md
     deployment.md
+    kerala-incidents.md
     project-status.md
     project-tree.md
     schema.md
@@ -167,6 +185,7 @@ disaster-relief-platform/
       b11000000001_offline_receipts.py
       b31000000001_request_details.py
       c41000000001_accessibility.py
+      d13000000001_incident_monitoring_and_coordinated_.py
       d61000000001_dispatch_and_voice.py
       e62000000001_duplicate_removal.py
       f63000000001_public_intake.py
@@ -193,6 +212,7 @@ disaster-relief-platform/
       test_authority_dashboard.py
       test_database_schema.py
       test_deployment.py
+      test_incidents.py
       test_location.py
       test_offline.py
       test_permissions.py

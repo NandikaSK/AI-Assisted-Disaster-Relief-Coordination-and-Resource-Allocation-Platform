@@ -6,7 +6,6 @@ from flask import abort, current_app
 
 from app.extensions import db
 from app.models import DuplicateFlag, EmergencyRequest, Notification, ResourceAllocation, VolunteerAssignment
-from app.volunteers.services import dispatch_waiting
 from app.resources.services import release_confirmed_stock
 
 
@@ -42,8 +41,6 @@ def remove_confirmed_report(flag, *, removed_by_id=None):
         Notification.allocation_id.in_(db.select(ResourceAllocation.id).filter_by(request_id=report.id)))))
     db.session.delete(report)
     db.session.flush()
-    dispatch_waiting(original)
-    dispatch_waiting()
 
 
 def clean_removed_files(flag):

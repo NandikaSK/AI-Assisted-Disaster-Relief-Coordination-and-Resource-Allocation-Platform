@@ -34,15 +34,11 @@ def report_scope(district, priority, status):
 
 def volunteer_capacity(district):
     """Capacity includes work in other districts when checking each volunteer's limit."""
-    workload = (db.select(VolunteerAssignment.volunteer_id,
-                          db.func.count().label("occupied"))
-                .where(VolunteerAssignment.status.in_(ACTIVE))
-                .group_by(VolunteerAssignment.volunteer_id).subquery())
+    from app.volunteers.matching import active_workload
+    workload = active_workload()
     query = (db.select(db.func.count(Volunteer.id),
-                       db.func.count().filter(User.is_active, Volunteer.is_available,
-                                              db.func.coalesce(workload.c.occupied, 0) < Volunteer.workload_limit))
-             .select_from(Volunteer).join(Volunteer.user)
-             .outerjoin(workload, workload.c.volunteer_id == Volunteer.id).where(User.role == "volunteer"))
+                       db.func.count().filter(User.is_active, Volunteer.is_available, workload < Volunteer.workload_limit))
+             .select_from(Volunteer).join(Volunteer.user).where(User.role == "volunteer"))
     if district:
         query = query.where(Volunteer.district == district)
     return db.session.execute(query).one()

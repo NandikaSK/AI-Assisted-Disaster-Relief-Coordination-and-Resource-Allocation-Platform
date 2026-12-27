@@ -87,3 +87,11 @@
 - Use dialect-aware Boolean defaults in the initial migration to support first-time PostgreSQL installation. Existing databases at the head keep the same schema version. Test the historical upgrade with populated SQLite rows.
 - Use a temporary SQLite file or a randomly named PostgreSQL schema per database fixture. Run the same route and concurrency checks against both. Exercise the actual WSGI entry point in its own process.
 - Keep pytest and coverage tooling outside runtime requirements. Pin the reviewed training version on Python 3.12+ and preserve the Python 3.11 local training path. Treat serialized models as trusted operator-supplied artifacts.
+
+## Phase 13
+
+- Use one nullable indexed incident key on requests. Public intake, sync receipts and legacy reports work before an authority links an incident.
+- Require explicit coordinator approval for every new volunteer assignment. Use the same capacity calculation for request assignments and incident duties. Keep qualification evidence in the private review records.
+- Track human impact using attributed snapshots. A reported estimate and verified figures display their source and date. Unknown counts stay nullable.
+- Keep stock balances authoritative in the inventory module. Track pending pledges separately, debit only at approval, and record delivery as a separate transition. Linked-request approvals reuse the request allocation service.
+- Bundle licensed district polygons locally. The server-rendered incident list works independently of district geometry, JavaScript and third-party tiles.

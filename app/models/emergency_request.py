@@ -25,6 +25,8 @@ class EmergencyRequest(db.Model):
 
     __tablename__ = "emergency_requests"
 
+    incident_id = db.Column(db.ForeignKey("disaster_incidents.id"), index=True)
+    incident = db.relationship("DisasterIncident", back_populates="requests")
     id = db.Column(db.Integer, primary_key=True)
     request_code = db.Column(db.String(32), nullable=False, unique=True, index=True)
     client_request_id = db.Column(db.String(64), unique=True, index=True)
