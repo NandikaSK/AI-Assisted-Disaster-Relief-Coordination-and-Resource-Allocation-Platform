@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask_login import current_user, login_user, logout_user
 from sqlalchemy.exc import IntegrityError
 
@@ -50,6 +50,12 @@ def login():
 
     form = LoginForm()
     if form.validate_on_submit():
+        retry = current_app.extensions["login_windows"].retry_after(
+            request.remote_addr, form.email.data.strip().casefold()
+        )
+        if retry:
+            flash("Too many sign-in attempts. Please try again shortly.", "danger")
+            return render_template("auth/login.html", form=form), 429, {"Retry-After": str(retry)}
         user = find_user_by_email(form.email.data)
         if user is None or not user.can_sign_in or not user.check_password(form.password.data):
             flash("Invalid email address or password.", "danger")

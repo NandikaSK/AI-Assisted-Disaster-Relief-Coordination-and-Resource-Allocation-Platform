@@ -138,7 +138,7 @@ def test_categories_units_availability_and_priority(app):
     assert donor.post("/resources/new",data=stock_fields(resource_type="medicines")).status_code == 200
     with app.app_context():
         stocks = db.session.scalars(db.select(Resource)).all()
-        assert len(stocks) == 8
+        assert len(stocks) == len(CATALOG)
         med = next(stock.resource_code for stock in stocks if stock.resource_type=="medicines")
     work = "/resources/requests/" + second
     assert med.encode() not in admin.get(work).data

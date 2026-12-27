@@ -45,6 +45,7 @@ def test_database_failure_has_safe_response(app, client):
     response = client.get("/test-storage-outage")
     assert response.status_code == 503 and response.cache_control.no_store
     assert b"private diagnostic" not in response.data
+    assert b'href="/offline/"' in response.data
 
 
 def test_migrated_production_entrypoint_over_http(tmp_path):

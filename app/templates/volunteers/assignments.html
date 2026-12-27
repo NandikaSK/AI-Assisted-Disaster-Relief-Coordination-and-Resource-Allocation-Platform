@@ -2,7 +2,7 @@
 {% from "volunteers/_events.html" import history %}
 {% block title %}My assignments | ReliefCoord{% endblock %}
 {% block content %}
-<h1>My assignments</h1>
+<h1>My assignments</h1><p><a href="{{ url_for('incidents.my_work') }}">My incident duties</a></p>
 {% for item in page.items %}
 <article class="card p-3 mb-3"><h2 class="h5">{{ 'Voice-only emergency report' if item.request.voice_only else item.request.disaster_type ~ ' · ' ~ item.request.district }}</h2>
 <p>Request {{ item.request.request_code }} · {{ 'Automatically assigned' if item.status == 'approved' and not item.approved_by_id else item.status|replace('_',' ')|title }}</p>
@@ -23,7 +23,7 @@
 </article>{% else %}<p>You have no assignments yet.</p>
 {% if not ready %}<p><a href="{{ url_for('volunteers.profile') }}">Review your volunteer profile</a>.
 Mark yourself available and choose an assistance category that matches one of your skills.</p>
-{% else %}<p>Matching requests appear here automatically when you have a free slot.</p>{% endif %}
+{% else %}<p>Authority-approved assignments appear here. You can also express interest in incident duties.</p>{% endif %}
 {% endfor %}
 {% if page.has_prev %}<a href="{{ url_for('volunteers.assignments',page=page.prev_num) }}">Previous</a>{% endif %}
 {% if page.has_next %}<a href="{{ url_for('volunteers.assignments',page=page.next_num) }}">Next</a>{% endif %}

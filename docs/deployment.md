@@ -1,5 +1,7 @@
 # Deployment and recovery
 
+The [Phase 14 performance report](testing/PERFORMANCE_REPORT.md) records local saturation measurements. Stage the chosen worker and connection limits with the actual reverse proxy before choosing a peak-capacity target. Sign-in has a process-local eight-attempt window per peer and account per minute. Configure shared limits at the edge for multiple worker processes.
+
 Use a supported Python with wheels for the dependencies (Python 3.14.4 was tested), PostgreSQL, persistent private storage and an HTTPS reverse proxy. The WSGI entry point selects production settings explicitly. The local Flask development server is for development.
 
 ## Configure the service

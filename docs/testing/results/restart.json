@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-28T13:24:48.015612+00:00",
+  "process_starts": 2,
+  "http_statuses": [
+    201,
+    200
+  ],
+  "reports": 1,
+  "sync_receipts": 1,
+  "same_request": true
+}

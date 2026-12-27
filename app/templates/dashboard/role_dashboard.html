@@ -3,6 +3,7 @@
 {% block title %}{{ title }} | ReliefCoord{% endblock %}
 
 {% block content %}
+{% include "incidents/_monitor.html" %}
 <section class="p-4 p-md-5 bg-white border rounded-3 shadow-sm">
   <p class="text-uppercase text-primary fw-semibold small mb-2">Authenticated workspace</p>
   <h1 class="display-6 fw-bold">{{ title }}</h1>

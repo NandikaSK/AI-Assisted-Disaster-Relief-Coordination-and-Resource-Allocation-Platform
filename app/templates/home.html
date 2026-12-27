@@ -3,23 +3,12 @@
 {% block title %}Disaster Relief Coordination Platform{% endblock %}
 
 {% block content %}
-<section class="p-4 p-md-5 mb-4 bg-white border rounded-3 shadow-sm">
-  <h1 class="display-6 fw-bold">Disaster Relief Coordination Platform</h1>
-  <p class="lead mb-0">
-    Tell the relief team where help is needed. You can register an emergency without an account.
-  </p>
-  <div class="mt-4 d-flex flex-wrap gap-2">
-    {% if not current_user.is_authenticated or current_user.role in ('volunteer','authority','admin') %}
+<nav class="mb-3 d-flex flex-wrap gap-2" aria-label="Emergency reporting and team access">
     <a class="btn btn-primary" href="{{ url_for('requests.new') }}">Register an emergency</a>
     <a class="btn btn-outline-primary" href="{{ url_for('requests.new', mode='voice') }}">Send a voice-only report</a>
     <a class="btn btn-outline-primary" href="{{ url_for('offline.shell') }}">Offline reports</a>
-    {% endif %}
-    {% if current_user.is_authenticated %}
-    <a class="btn btn-outline-primary" href="{{ url_for('dashboard.index') }}">Open dashboard</a>
-    {% else %}
     <a class="btn btn-outline-primary" href="{{ url_for('auth.login') }}">Relief team sign-in</a>
-    {% endif %}
-  </div>
-</section>
+</nav>
+{% include "incidents/_monitor.html" %}
 
 {% endblock %}

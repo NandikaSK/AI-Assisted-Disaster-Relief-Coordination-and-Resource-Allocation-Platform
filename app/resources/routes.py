@@ -7,14 +7,14 @@ from flask_login import current_user
 from sqlalchemy.orm import joinedload
 
 from app.extensions import db
-from app.models import EmergencyRequest, Resource, Role
+from app.models import EmergencyRequest, Resource, ResourceAllocation, Role
 from app.models.allocation import AllocationEvent
 from app.requests.services import REVIEWERS
 from app.services.permissions import roles_required
 from app.volunteers.matching import MATCHABLE
 from app.volunteers.services import lock_dispatch
 from .forms import CATALOG, ConfirmForm, EditStockForm, NeedForm, RegisterStockForm
-from .services import (committed_quantities, confirm, offering_stock, open_report, priority_order, recommendations,
+from .services import (committed_quantities, confirm, deliver_allocation, offering_stock, open_report, priority_order, recommendations,
                        requirements, save_need, update_inventory)
 
 bp = Blueprint("resources", __name__, url_prefix="/resources")
@@ -136,7 +136,18 @@ def approve(code, resource_code):
     lock_dispatch()
     report = db.first_or_404(db.select(EmergencyRequest).filter_by(request_code=code))
     stock = db.first_or_404(db.select(Resource).filter_by(resource_code=resource_code))
-    confirm(report, stock, form, current_user)
+    confirm(report, stock, current_user, quantity=form.quantity.data, operation_key=form.operation_key.data,
+            expected_version=form.expected_version.data, expected_remaining=form.expected_remaining.data)
     db.session.commit()
     flash("Allocation confirmed.", "success")
     return redirect(url_for("resources.allocate", code=code))
+
+@bp.post("/requests/<code>/allocations/<int:aid>/deliver")
+@roles_required(*REVIEWERS)
+def deliver(code,aid):
+    lock_dispatch()
+    allocation=db.first_or_404(db.select(ResourceAllocation).join(EmergencyRequest).where(
+        ResourceAllocation.id==aid,EmergencyRequest.request_code==code))
+    deliver_allocation(allocation,current_user)
+    db.session.commit()
+    return redirect(url_for("resources.allocate",code=code))

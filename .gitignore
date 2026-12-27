@@ -28,6 +28,7 @@ ml_training/data/*
 # Test and tooling output
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 .mypy_cache/
 .ruff_cache/

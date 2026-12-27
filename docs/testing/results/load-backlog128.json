@@ -1,0 +1,136 @@
+{
+  "utc": "2026-12-28T13:00:11.536807+00:00",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 12,
+  "python": "3.14.4",
+  "workers": 8,
+  "sizes": [
+    {
+      "reports": 100,
+      "linked": 10,
+      "bursts": [
+        {
+          "clients": 10,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 299.81,
+          "median_ms": 299.65,
+          "p95_ms": 303.28,
+          "requests_per_second": 32.73
+        },
+        {
+          "clients": 50,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 217.12,
+          "median_ms": 220.19,
+          "p95_ms": 336.43,
+          "requests_per_second": 142.3
+        },
+        {
+          "clients": 100,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 410.22,
+          "median_ms": 404.32,
+          "p95_ms": 663.81,
+          "requests_per_second": 142.06
+        },
+        {
+          "clients": 500,
+          "errors": 294,
+          "error_pct": 58.8,
+          "mean_ms": 12733.11,
+          "median_ms": 20544.28,
+          "p95_ms": 20562.71,
+          "requests_per_second": 24.19
+        }
+      ]
+    },
+    {
+      "reports": 1000,
+      "linked": 100,
+      "bursts": [
+        {
+          "clients": 10,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 68.17,
+          "median_ms": 73.31,
+          "p95_ms": 84.96,
+          "requests_per_second": 115.37
+        },
+        {
+          "clients": 50,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 247.87,
+          "median_ms": 256.49,
+          "p95_ms": 417.59,
+          "requests_per_second": 115.74
+        },
+        {
+          "clients": 100,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 499.42,
+          "median_ms": 492.98,
+          "p95_ms": 881.86,
+          "requests_per_second": 107.41
+        },
+        {
+          "clients": 500,
+          "errors": 294,
+          "error_pct": 58.8,
+          "mean_ms": 12498.33,
+          "median_ms": 20526.22,
+          "p95_ms": 20550.32,
+          "requests_per_second": 24.22
+        }
+      ]
+    },
+    {
+      "reports": 10000,
+      "linked": 1000,
+      "bursts": [
+        {
+          "clients": 10,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 167.07,
+          "median_ms": 190.3,
+          "p95_ms": 219.68,
+          "requests_per_second": 45.17
+        },
+        {
+          "clients": 50,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 720.72,
+          "median_ms": 752.23,
+          "p95_ms": 1229.32,
+          "requests_per_second": 40.32
+        },
+        {
+          "clients": 100,
+          "errors": 0,
+          "error_pct": 0.0,
+          "mean_ms": 1316.61,
+          "median_ms": 1320.38,
+          "p95_ms": 2436.46,
+          "requests_per_second": 39.29
+        },
+        {
+          "clients": 500,
+          "errors": 294,
+          "error_pct": 58.8,
+          "mean_ms": 12339.87,
+          "median_ms": 19042.3,
+          "p95_ms": 19056.11,
+          "requests_per_second": 26.14
+        }
+      ]
+    }
+  ]
+}

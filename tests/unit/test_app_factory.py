@@ -13,6 +13,9 @@ def test_homepage_is_available(client):
 
     assert response.status_code == 200
     assert b"Disaster Relief Coordination Platform" in response.data
+    assert response.data.count(b'id="incident-map"') == 1
+    assert b'Send a voice-only report' in response.data
+    assert b'Relief team sign-in' in response.data
 
 
 def test_unknown_page_uses_custom_not_found_page(client):

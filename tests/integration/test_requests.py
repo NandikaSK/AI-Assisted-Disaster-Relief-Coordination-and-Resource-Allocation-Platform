@@ -87,6 +87,9 @@ def test_voice_only_intake_review_and_dispatch(client, app, sign_in):
     assert client.post(details + "/voice-needs", data={"categories": "unknown"}).status_code == 400
     assert client.post(details + "/voice-needs", data={"categories": "medical"}).status_code == 302
     assert client.post(details + "/voice-needs", data={"categories": "medical"}).status_code == 409
+    with app.app_context():
+        vid = db.session.scalar(db.select(Volunteer.id))
+    assert client.post(details.replace("/requests/", "/volunteers/matches/") + f"/{vid}/approve").status_code == 302
     client.post("/auth/logout")
     client.post("/auth/login", data={"email":"volunteer4@example.com", "password":"ExamplePassword123"})
     assert b"Voice-only emergency report" in client.get("/volunteers/assignments").data
@@ -316,6 +319,12 @@ def test_private_voice_dispatch_and_duplicate_removal(client, app, sign_in, tmp_
     for _ in range(2):
         receipt = client.post("/requests/new", data=payload(voice=voice_clip())).location
         newer = detail_from_receipt(client, receipt)
+    sign_in("authority", 8)
+    with app.app_context():
+        codes = db.session.scalars(db.select(EmergencyRequest.request_code)).all()
+        vid = db.session.scalar(db.select(Volunteer.id))
+    for code in codes:
+        assert client.post(f"/volunteers/matches/{code}/{vid}/approve", data={"qualification":"Training reference checked"}).status_code == 302
     def login(email):
         client.post("/auth/logout")
         assert client.post("/auth/login", data=dict(email=email,password="ExamplePassword123")).status_code == 302

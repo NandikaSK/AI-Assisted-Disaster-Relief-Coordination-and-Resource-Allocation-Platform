@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-28T13:03:40.451390+00:00",
+  "samples_per_operation": 20,
+  "eligible_volunteer_ranking": {
+    "median_elapsed_ms": 2.984499999996615,
+    "median_sql_ms": 0.6345000000180789,
+    "median_sql_statements": 1.0
+  },
+  "stock_recommendation": {
+    "median_elapsed_ms": 5.022150000002057,
+    "median_sql_ms": 1.7375999999842406,
+    "median_sql_statements": 3.0
+  },
+  "authority_dashboard_html": {
+    "median_elapsed_ms": 30.16785000002642,
+    "median_sql_ms": 8.583200000003899,
+    "median_sql_statements": 11.0
+  }
+}

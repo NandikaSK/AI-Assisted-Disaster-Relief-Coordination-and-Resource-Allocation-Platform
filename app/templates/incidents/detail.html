@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% block title %}{{ i.name }} | Kerala incident monitor{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static',filename='css/incidents.css') }}">{% endblock %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% block content %}<div class="incident-detail"><a href="{{ url_for('incidents.monitor') }}">← Kerala incident monitor</a>
+<header><h1>{{ i.name }}</h1><p>{{ i.disaster_type }} · {{ i.district }} · {{ i.location }}</p>
+<strong>{{ 'Verified incident' if i.verified else 'Awaiting verification' }}</strong> · {{ i.severity|title }} severity (authority assessment) · {{ i.status|title }} · Incident #{{ i.id }}</header>
+<section><h2>Situation</h2><p>{{ i.description }}</p><p>{{ i.situation }}</p><p>Access · {{ i.accessibility }}</p>
+<p>Reported {{ i.reported_at.strftime('%d %b %Y %H:%M UTC') }} · Source: {{ i.source }} · Updated {{ i.updated_at.strftime('%d %b %Y %H:%M UTC') }}</p>
+{% if admin %}<p>Responsible authority · {{ i.authority.full_name }}</p><a href="{{ url_for('incidents.edit',iid=i.id) }}">Update situation or resolve incident</a>
+{% if not i.verified %}<form method="post" action="{{ url_for('incidents.verify',iid=i.id) }}">{{ csrf() }}<button>Verify and publish</button></form>{% endif %}{% endif %}</section>
+<section><h2>Human impact</h2>{% set latest=assessments|first %}{% if latest %}<p>{{ latest.confidence|title }} assessment · {{ latest.source }} · {{ latest.created_at.strftime('%d %b %Y %H:%M UTC') }}</p>{% else %}<p>No authority assessment recorded.</p>{% endif %}
+<dl class="metrics">{% for key,label in impact_labels.items() %}<div><dt>{{ label }}</dt><dd>{{ latest.impact[key] if latest and latest.impact.get(key) is not none else 'Unknown' }}</dd></div>{% endfor %}</dl>
+{% if latest and latest.confidence=='reported' %}{% set verified=assessments|selectattr('confidence','equalto','verified')|first %}
+{% if verified %}<details><summary>Last verified assessment · {{ verified.created_at.strftime('%d %b %Y %H:%M UTC') }}</summary>
+<p>Source · {{ verified.source }}</p><dl class="metrics">{% for key,label in impact_labels.items() %}<div><dt>{{ label }}</dt><dd>{{ verified.impact[key] if verified.impact.get(key) is not none else 'Unknown' }}</dd></div>{% endfor %}</dl></details>{% endif %}{% endif %}
+{% if admin %}<a href="{{ url_for('incidents.impact',iid=i.id) }}">Record or correct assessment</a><details><summary>Assessment audit history</summary>
+{% for a in assessments %}<p>{{ a.created_at }} UTC · Authority #{{ a.actor_id }} · {{ a.confidence }} · {{ a.source }}</p>
+<dl>{% for k,label in impact_labels.items() %}<dt>{{ label }}</dt><dd>{{ a.impact[k] if a.impact[k] is not none else 'Unknown' }}</dd>{% endfor %}</dl>{% endfor %}</details>{% endif %}</section>
+<section><h2>Resource requirements</h2><p>Remaining is demand still to allocate. Fulfilment measures delivered quantities. Pending pledges reserve no stock.</p>
+{% if admin %}<a href="{{ url_for('incidents.needs',iid=i.id,kind='supply') }}">Manage additional incident demand</a>{% endif %}
+{% for row in s.supplies %}<article><h3 class="h5">{{ catalog[row.category][0] }} {{ row.specification }}</h3>
+<p>{{ 'Incident requirement' if row.need_id else 'Linked emergency request' }} · {{ row.urgency|title }} urgency · {{ catalog[row.category][1] }} · Updated {{ row.updated_at.strftime('%d %b %Y %H:%M UTC') }}</p>
+<p>Required {{ row.required }} · Pledged {{ row.pledged }} · Allocated {{ row.allocated }} · Delivered {{ row.delivered }} · Remaining {{ row.remaining }}</p>
+<progress max="100" value="{{ row.percent }}" aria-label="Resource fulfilment"></progress> {{ row.percent }}% delivered
+{% if role in ('donor','ngo') and row.remaining and i.status!='resolved' %}
+{% set lots=stock|selectattr('resource_type','equalto',row.category)|selectattr('specification','equalto',row.specification)|list %}
+{% if lots %}<form method="post" action="{{ (url_for('incidents.pledge',iid=i.id,code=row.request_code) if row.request_code else url_for('incidents.pledge',iid=i.id,nid=row.need_id)) }}">{{ csrf() }}<input type="hidden" name="key" value="{{ new_key() }}">
+<label>Stock lot<select name="stock">{% for lot in lots %}<option value="{{ lot.resource_code }}">{{ lot.storage_location }} · {{ lot.available_quantity }} {{ lot.unit }}</option>{% endfor %}</select></label>
+<label>Contribution quantity<input type="number" min="{{ '0.01' if row.category=='drinking_water' else 1 }}" step="{{ '0.01' if row.category=='drinking_water' else 1 }}" max="{{ row.remaining }}" name="quantity" required></label><button>Submit pledge</button></form>
+{% else %}<a href="{{ url_for('resources.register') }}">Register a matching stock lot to pledge</a>{% endif %}{% endif %}</article>
+{% else %}<p>No resource requirements recorded.</p>{% endfor %}
+{% if admin or role in ('donor','ngo') %}<h3 class="h5">{{ 'Contribution review' if admin else 'My contributions' }}</h3>
+{% for p in pledges %}<article>#{{ p.id }} · {{ catalog[p.need.category][0] }} · {{ p.quantity }} {{ p.stock.unit }} · {{ p.status|title }}
+{% if admin %}{% for action in (['approve','decline'] if p.status=='pledged' else ['deliver'] if p.status=='allocated' else []) %}
+<form method="post" action="{{ url_for('incidents.review_pledge',iid=i.id,pid=p.id,action=action) }}">{{ csrf() }}<button>{{ 'Confirm delivery of full allocated lot' if action=='deliver' and p.allocation_id else 'Confirm delivery' if action=='deliver' else action|title }}</button></form>{% endfor %}{% endif %}</article>
+{% else %}<p>No contributions recorded.</p>{% endfor %}{% endif %}</section>
+<section><h2>Volunteer requirements</h2><p>Wait for an approved assignment. Rescue operations require verified training and authorization.</p>
+{% if admin %}<a href="{{ url_for('incidents.needs',iid=i.id,kind='staff') }}">Manage volunteer requirements</a>{% endif %}
+{% for r in s.staff %}<article><h3 class="h5">{{ r.need.category }}</h3>Skill · {{ r.skill }}<p>Required {{ r.need.quantity|int }} · Assigned {{ r.assigned }} · Available with matching skill {{ r.available }} · Remaining {{ r.remaining }}</p>
+<progress value="{{ r.assigned }}" max="{{ r.need.quantity or 1 }}" aria-label="Volunteer coverage"></progress>
+{% for state,num in r.statuses.items() %}{{ state|replace('_',' ')|title }} {{ num }} {% endfor %}
+{% if role=='volunteer' and eligible and r.skill in worker.skills and r.need.id not in interest_ids and r.remaining and i.status!='resolved' %}
+<form method="post" action="{{ url_for('incidents.interest',iid=i.id,nid=r.need.id) }}">{{ csrf() }}<button>Express interest</button></form>{% endif %}</article>
+{% else %}<p>No staffing targets recorded.</p>{% endfor %}
+{% for d in duties %}<article><strong>{{ d.need.category }}</strong> · {{ d.status|replace('_',' ')|title }}
+{% if admin %}· {{ d.volunteer.user.full_name }}{% if d.id in ranks %} · Match score {{ ranks[d.id] }}{% endif %}{% endif %}
+{% set actions=(['approve','cancel'] if d.status=='interested' else ['cancel'] if d.status in active else []) if admin else {'approved':['accept','decline'],'accepted':['start'],'in_progress':['finish']}.get(d.status,[]) %}
+{% for action in actions %}<form method="post" action="{{ url_for('incidents.duty',iid=i.id,did=d.id,action=action) }}">{{ csrf() }}
+{% if action=='approve' and d.need.category in ('Trained rescue personnel','Medical professionals') %}<label>Verified qualification reference<input name="qualification" minlength="5" maxlength="180" required></label>{% endif %}<button>{{ action|title }}</button></form>{% endfor %}</article>{% endfor %}</section>
+<section><h2>Relief progress</h2><p>Requests received {{ s.stages.values()|sum }} · Verified or further {{ s.stages['verified']+s.stages['assigned']+s.stages['in_progress']+s.stages['completed'] }} · Pending {{ s.stages.submitted+s.stages.under_verification+s.stages.priority_assigned }} · Completed {{ s.stages.completed }}</p>
+<p>Ongoing request operations {{ s.stages.assigned+s.stages.in_progress }} · Distinct assigned volunteers {{ s.assigned_ids|length }}</p>
+{% if admin %}<h3 class="h5">Associated emergency requests</h3>
+<form method="post" action="{{ url_for('incidents.associate',iid=i.id) }}">{{ csrf() }}<label>Request ID<input name="code" maxlength="32" required></label><button name="action" value="link">Link request</button></form>
+{% for code,status in links %}<form method="post" action="{{ url_for('incidents.associate',iid=i.id) }}">{{ csrf() }}<a href="{{ url_for('requests.detail',code=code) }}">{{ code }} · {{ status }}</a><input type="hidden" name="code" value="{{ code }}"><button name="action" value="unlink">Unlink</button></form>{% endfor %}
+{% for flag in related %}<p>Potentially related requests · {{ flag.request.request_code }} / {{ flag.possible_duplicate.request_code }} · <a href="{{ url_for('duplicates.queue',flag_id=flag.id) }}">Review similarity evidence</a></p>{% endfor %}{% endif %}
+<h3 class="h5">Recent activity</h3><ul>{% for u in updates %}<li>{{ u.created_at.strftime('%d %b %Y %H:%M UTC') }} · {{ u.message }}</li>{% endfor %}</ul></section></div>{% endblock %}

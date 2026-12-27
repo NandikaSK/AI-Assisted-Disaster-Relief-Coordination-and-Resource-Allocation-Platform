@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static',filename='css/incidents.css') }}">{% endblock %}
+{% block content %}<div class="incident-detail"><a href="{{ url_for('incidents.monitor') }}">Incident monitor</a><h1>{{ title }}</h1>
+{% if previous is defined %}<p>Enter cumulative counts for distinct people across the incident. Blank means unknown. Record the source and verification state for this snapshot.</p>{% endif %}
+<p>Use public-safe information. Exclude personal contact details and residential addresses.</p>
+<form method="post" class="stack-form">{{ form.hidden_tag() }}{% if previous is defined %}<input type="hidden" name="previous" value="{{ previous }}">{% endif %}
+{% if revision %}<input type="hidden" name="revision" value="{{ revision }}">{% endif %}
+{% for f in form if f.type!='CSRFTokenField' %}<label>{{ f.label.text }}{{ f() }}</label>{% for e in f.errors %}<span role="alert">{{ e }}</span>{% endfor %}{% endfor %}
+<button>Save {{ title|lower }}</button></form></div>{% endblock %}

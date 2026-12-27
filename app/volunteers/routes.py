@@ -1,6 +1,6 @@
 """Role-scoped profile, dispatch and assignment pages."""
 
-from flask import Blueprint, abort, flash, redirect, render_template, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy.exc import IntegrityError
 
@@ -9,8 +9,8 @@ from app.models import EmergencyRequest, Role, Volunteer, VolunteerAssignment
 from app.requests.services import REVIEWERS
 from app.services.permissions import roles_required
 from .forms import ProfileForm, UpdateForm
-from .matching import ACTIVE, MATCHABLE, SKILLS, ranked_matches, supported_categories
-from .services import VOLUNTEER_ACTIONS, change_assignment, decide, dispatch_waiting, lock_dispatch
+from .matching import ACTIVE, MATCHABLE, PROFILE_SKILLS, SKILLS, ranked_matches, supported_categories
+from .services import VOLUNTEER_ACTIONS, change_assignment, decide, lock_dispatch
 
 bp = Blueprint("volunteers", __name__, url_prefix="/volunteers")
 
@@ -26,7 +26,7 @@ def private(response):
 @roles_required(Role.VOLUNTEER)
 def profile():
     volunteer = current_user.volunteer_profile
-    extras = [skill for skill in volunteer.skills if skill not in SKILLS.values()] if volunteer else []
+    extras = [skill for skill in volunteer.skills if skill not in PROFILE_SKILLS.values()] if volunteer else []
     form = ProfileForm(obj=volunteer, data={"full_name": current_user.full_name, "phone": current_user.phone,
                                            "other_skills": "\n".join(extras)})
     if form.validate_on_submit():
@@ -42,8 +42,6 @@ def profile():
                      "equipment", "assistance_categories"):
             setattr(volunteer, name, form[name].data)
         try:
-            if volunteer.is_available:
-                dispatch_waiting()
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
@@ -88,7 +86,7 @@ def matches(code):
 def decision(code, volunteer_id, decision):
     if decision not in ("approve", "dismiss"):
         abort(404)
-    decide(code, volunteer_id, decision, current_user)
+    decide(code, volunteer_id, decision, current_user, request.form.get("qualification", "").strip())
     return redirect(url_for("volunteers.matches", code=code))
 
 

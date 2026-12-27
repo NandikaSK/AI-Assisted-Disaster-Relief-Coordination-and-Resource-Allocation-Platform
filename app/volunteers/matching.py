@@ -17,6 +17,16 @@ GEAR = {"food": "Transport vehicle", "water": "Transport vehicle", "medical": "F
         "shelter": "Shelter kit", "rescue": "Rescue kit"}
 
 
+STAFF = {
+    "Trained rescue personnel": "Rescue support", "Medical professionals": "Medical professional",
+    "First-aid volunteers": "First aid", "Food distribution volunteers": "Supply distribution",
+    "Transportation volunteers": "Transportation", "Logistics volunteers": "Logistics",
+    "Relief camp volunteers": "Shelter support", "General support volunteers": "General support",
+}
+
+PROFILE_SKILLS = {**SKILLS, **{k: v for k, v in STAFF.items() if v not in SKILLS.values()}}
+
+
 @dataclass
 class Match:
     volunteer: Volunteer
@@ -27,7 +37,12 @@ class Match:
 
 def supported_categories(skills, categories):
     """Categories the volunteer both offers and has a compatible skill for."""
-    return {key for key in categories if SKILLS.get(key) in skills}
+    return {key for key in categories if PROFILE_SKILLS.get(key) in skills}
+
+
+def proximity_points(origin, volunteer):
+    distance = distance_km(origin, volunteer)
+    return distance, max(0, 1 - distance / 50) if distance is not None else 0
 
 
 def score(report, volunteer, active_count, weights):
@@ -35,10 +50,9 @@ def score(report, volunteer, active_count, weights):
         return None
     needs = {key for key in SKILLS if getattr(report, key + "_required")}
     compatible = needs & supported_categories(volunteer.skills, volunteer.assistance_categories)
-    if not compatible:
+    if not compatible or ("rescue" in needs and "rescue" not in compatible):
         return None
-    distance = distance_km(report, volunteer)
-    proximity = 0 if distance is None else max(0, 1 - distance / 50)
+    distance, proximity = proximity_points(report, volunteer)
     distance_note = "Coordinates unavailable" if distance is None else f"{distance:.1f} km straight-line distance"
     gear = set(volunteer.equipment)
     if volunteer.vehicle_information:
@@ -61,13 +75,21 @@ def score(report, volunteer, active_count, weights):
     return Match(volunteer, round(total, 3), reasons, distance)
 
 
+def active_workload():
+    from app.models.incident import IncidentDuty
+
+    def count(model):
+        return (db.select(db.func.count(model.id))
+                .where(model.volunteer_id == Volunteer.id, model.status.in_(ACTIVE))
+                .correlate(Volunteer).scalar_subquery())
+    return count(VolunteerAssignment) + count(IncidentDuty)
+
+
 def ranked_matches(report, volunteer_id=None):
     if report.status not in MATCHABLE or report.duplicate_of_id is not None:
         return []
     assignment = VolunteerAssignment
-    workload = (db.select(db.func.count(assignment.id))
-                .where(assignment.volunteer_id == Volunteer.id, assignment.status.in_(ACTIVE))
-                .correlate(Volunteer).scalar_subquery())
+    workload = active_workload()
     considered = db.select(assignment.id).where(assignment.request_id == report.id,
                                                  assignment.volunteer_id == Volunteer.id).exists()
     query = (db.select(Volunteer, workload).join(Volunteer.user).options(joinedload(Volunteer.user))

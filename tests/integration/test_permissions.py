@@ -38,6 +38,9 @@ def test_each_role_reaches_only_its_dashboard(client, app, role, suffix, route, 
     allowed = client.get(route)
     assert allowed.status_code == 200
     assert expected_title in allowed.data
+    opening = client.get("/", follow_redirects=True)
+    assert opening.request.path == route
+    assert opening.data.count(b'id="incident-map"') == 1
 
     forbidden = client.get("/dashboard/authority" if route != "/dashboard/authority" else "/dashboard/volunteer")
     assert forbidden.status_code == 403

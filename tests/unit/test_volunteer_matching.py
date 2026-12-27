@@ -27,6 +27,9 @@ def test_distance_weights_partial_coverage_and_capacity(app):
     assert score(report, volunteer, 0, weights).score == 45
     other_weights = dict(distance=0, skills=100, equipment=0, workload=0, availability=0)
     assert score(report, volunteer, 0, other_weights).score == 50
+    report.rescue_required = True
+    assert score(report, volunteer, 0, weights) is None
+    report.rescue_required = False
     volunteer.is_available = False
     assert score(report, volunteer, 0, weights) is None
     volunteer.is_available = True

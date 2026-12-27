@@ -106,3 +106,17 @@ def test_login_rejects_external_redirect(client):
         "email": "anjali@example.com", "password": "SafePassword123"
     })
     assert response.headers["Location"] == "/dashboard/"
+
+
+def test_sign_in_window_and_recovery(app, client, monkeypatch):
+    from app.auth.throttle import LoginWindows
+
+    monkeypatch.setattr("app.auth.throttle.monotonic", lambda: 10)
+    app.extensions["login_windows"] = LoginWindows(limit=1, seconds=60)
+    data = {"email":"qa@example.org", "password":"FictionalPassword123"}
+    assert client.post("/auth/login", data=data).status_code == 200
+    blocked = client.post("/auth/login", data=data)
+    assert blocked.status_code == 429 and blocked.headers["Retry-After"] == "60"
+    assert client.post("/auth/login", data=data | {"email":"other@example.org"}).status_code == 200
+    monkeypatch.setattr("app.auth.throttle.monotonic", lambda: 71)
+    assert client.post("/auth/login", data=data).status_code == 200

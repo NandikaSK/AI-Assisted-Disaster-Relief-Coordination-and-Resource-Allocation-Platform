@@ -33,6 +33,7 @@
 <h2 class="h5">Allocation records</h2>
 {% for row in report.resource_allocations %}<p>{{ catalog[row.resource.resource_type][0] }} {{ row.resource.specification }} · {{ row.resource.storage_location }} ·
  {{ row.allocated_quantity }} {{ row.resource.unit }} · {{ row.status|title }}</p>
+{% if row.status=='confirmed' %}<form method="post" action="{{ url_for('resources.deliver',code=report.request_code,aid=row.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Confirm delivery of allocated lot</button></form>{% endif %}
 {% else %}<p>No allocations recorded for this request.</p>{% endfor %}
 <a href="{{ url_for('resources.history') }}">Allocation history</a>
 {% endblock %}

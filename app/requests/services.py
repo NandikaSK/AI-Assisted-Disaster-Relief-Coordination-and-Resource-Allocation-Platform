@@ -12,7 +12,7 @@ from app.models.assignment import AssignmentEvent
 from app.resources.services import release_confirmed_stock
 from app.services.notifications import notify
 from app.volunteers.matching import ACTIVE
-from app.volunteers.services import assignment_notice, dispatch_waiting, lock_dispatch
+from app.volunteers.services import assignment_notice, lock_dispatch
 from .lifecycle import has_allocated_resources, set_request_state
 from .forms import NEEDS
 from .images import save_photo
@@ -67,7 +67,6 @@ def submit(form, user=None, *, voice_only=False, sync_receipt=None):
         notify("new_request", "A new emergency request needs review.", report=report, reviewers=True)
         if not voice_only:
             flag_new_submission(report)
-            dispatch_waiting(report)
         db.session.commit()
     except Exception:
         db.session.rollback()
@@ -114,7 +113,6 @@ def advance(report, target, note, actor):
                     note="Request rejected during verification."))
                 assignment_notice(assignment, "Your assignment was cancelled following request review.")
         release_confirmed_stock(report, actor.id)
-        dispatch_waiting()
     if target == "verified":
         assignments = {item.status for item in report.volunteer_assignments}
         if assignments.intersection((*ACTIVE, "completed")) or has_allocated_resources(report):

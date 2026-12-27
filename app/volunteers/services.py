@@ -39,14 +39,16 @@ def assignment_notice(assignment, message):
            recipients=[assignment.volunteer.user_id, assignment.request.submitted_by_id])
 
 
-def record_decision(report, match, approved, actor=None):
+def record_decision(report, match, approved, actor, evidence=""):
     assignment = VolunteerAssignment(request=report, volunteer=match.volunteer,
                     recommendation_score=match.score, recommendation_reasons=match.reasons,
                     status="approved" if approved else "cancelled",
                     approved_by_id=actor.id if approved and actor else None,
                     approved_at=datetime.now(timezone.utc) if approved else None)
     db.session.add(assignment)
-    note = "Automatic dispatch" if actor is None else ("Assignment approved" if approved else "Recommendation dismissed")
+    note = "Assignment approved" if approved else "Recommendation dismissed"
+    if evidence:
+        note += ". Qualification checked: " + evidence
     assignment.events.append(AssignmentEvent(actor_id=actor.id if actor else None, status=assignment.status, note=note))
     if approved:
         assignment_notice(assignment, "A volunteer assignment is ready for response.")
@@ -54,33 +56,17 @@ def record_decision(report, match, approved, actor=None):
         set_request_state(report, "assigned", actor, "Volunteer assignment approved")
 
 
-def dispatch_waiting(report=None):
-    """Offer each unattended request to one eligible volunteer, in the caller's transaction."""
-    handled = db.select(VolunteerAssignment.id).where(
-        VolunteerAssignment.request_id == EmergencyRequest.id,
-        VolunteerAssignment.status.in_((*ACTIVE, "completed"))).exists()
-    query = db.select(EmergencyRequest).where(EmergencyRequest.duplicate_of_id.is_(None),
-        EmergencyRequest.status.in_(MATCHABLE), ~handled)
-    if report is not None:
-        query = query.where(EmergencyRequest.id == report.id)
-    priority = db.func.coalesce(EmergencyRequest.final_priority, EmergencyRequest.recommended_priority)
-    query = query.order_by(db.case({"critical": 0, "high": 1, "medium": 2}, value=priority, else_=3),
-                           EmergencyRequest.submitted_at, EmergencyRequest.id)
-    for waiting in db.session.scalars(query).all():
-        matches = ranked_matches(waiting)
-        if matches:
-            record_decision(waiting, matches[0], True)
-            db.session.flush()
-
-
-def decide(code, volunteer_id, decision, actor):
+def decide(code, volunteer_id, decision, actor, evidence=""):
     lock_dispatch()
     lock_record(EmergencyRequest, request_code=code)
     report = db.session.scalar(db.select(EmergencyRequest).filter_by(request_code=code))
     matches = ranked_matches(report, volunteer_id)
     if not matches:
         abort(409, "This match is no longer available. Refresh the recommendations.")
-    record_decision(report, matches[0], decision == "approve", actor)
+    if decision == "approve" and report.rescue_required:
+        if "Rescue support" not in matches[0].volunteer.skills or not 5 <= len(evidence) <= 180:
+            abort(400, "Verify rescue training and record the qualification reference before approval.")
+    record_decision(report, matches[0], decision == "approve", actor, evidence[:180])
     db.session.commit()
 
 
@@ -97,15 +83,19 @@ def change_assignment(assignment_id, action, note, actor):
     if actor.role in ("authority", "admin") and action == "verify":
         if assignment.approved_by_id is not None or assignment.status not in (*ACTIVE, "completed"):
             abort(409, "This assignment cannot be verified.")
+        if assignment.request.rescue_required and ("Rescue support" not in assignment.volunteer.skills or len(note)<5):
+            abort(400,"Verify rescue training and enter a qualification reference.")
         assignment.approved_by_id = actor.id
         assignment.approved_at = datetime.now(timezone.utc)
         assignment.events.append(AssignmentEvent(actor_id=actor.id, status=assignment.status,
-                                                  note="Automatic assignment verified"))
+                                                  note="Legacy assignment verified" + (": " + note if note else "")))
         notify("volunteer_assignment", "An authority verified the volunteer assignment.", report=assignment.request,
                assignment=assignment, recipients=[assignment.volunteer.user_id])
         db.session.commit()
         return assignment.request.request_code
     if actor.role == "volunteer":
+        if action in ("accept","start") and assignment.approved_by_id is None:
+            abort(409,"An authority must first review this legacy offer.")
         target = VOLUNTEER_ACTIONS.get(assignment.status, {}).get(action)
     else:
         target = "cancelled" if action == "cancel" and assignment.status in ACTIVE else None
@@ -133,7 +123,5 @@ def change_assignment(assignment_id, action, note, actor):
             VolunteerAssignment.request_id == request_id, VolunteerAssignment.status.in_(ACTIVE)).limit(1))
         if remaining is None and not has_allocated_resources(report):
             set_request_state(report, "verified", actor, "No active volunteer assignments remain")
-    if target in ("declined", "cancelled", "completed"):
-        dispatch_waiting()
     db.session.commit()
     return report.request_code

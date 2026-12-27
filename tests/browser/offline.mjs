@@ -22,7 +22,7 @@ async function control(command) {
 async function until(check, label) {
   let last;
   for (let i = 0; i < 120; i++) {
-    try { const result = await check(); if (result) return result; } catch (error) { last = error; }
+    try { const result = await check(); if (result) { console.log("Verified " + label); return result; } } catch (error) { last = error; }
     await delay(150);
   }
   throw new Error("Timed out waiting for " + label, {cause: last});
@@ -35,7 +35,8 @@ try {
     "--user-data-dir=" + profile, "about:blank"], {stdio: "ignore"});
   const port = await until(async () => (await readFile(path.join(profile, "DevToolsActivePort"), "utf8")).split("\n")[0], "Chrome");
   const targets = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
-  socket = new WebSocket(targets.find(target => target.type === "page").webSocketDebuggerUrl);
+  const originalPage = targets.find(target => target.type === "page");
+  socket = new WebSocket(originalPage.webSocketDebuggerUrl);
   await once(socket, "open");
   let sequence = 0;
   const pending = new Map();
@@ -61,6 +62,32 @@ try {
     return response.result.value;
   }
   await cdp("Network.enable");
+  await cdp("Network.emulateNetworkConditions",{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:100000});
+  await cdp("Page.navigate", {url: origin + "/"});
+  await until(() => evaluate("document.querySelectorAll('#incident-map .leaflet-overlay-pane svg path').length===14"), "district map on the opening page");
+  await cdp("Network.emulateNetworkConditions",{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+  assert.ok(await evaluate(`(() => {
+    function luminance(css) {
+      const linear = css.match(/[0-9.]+/g).slice(0,3).map(x=>Number(x)/255)
+        .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+      return linear[0]*0.2126 + linear[1]*0.7152 + linear[2]*0.0722;
+    }
+    return [...document.querySelectorAll('.ib-legend .ib-pin')].every(el=>{
+      const style=getComputedStyle(el);
+      const [a,b]=[luminance(style.color),luminance(style.backgroundColor)].sort((x,y)=>x-y);
+      return (b+0.05)/(a+0.05)>=4.5;
+    });
+  })()`));
+  for (const width of [1280, 768, 390]) {
+    await cdp("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:width<600});
+    assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"));
+    assert.ok(await evaluate("[...document.querySelectorAll('#incident-filters input,#incident-filters select')].every(e=>e.labels.length)"));
+  }
+  await evaluate("document.querySelector('[name=search]').focus()");
+  await cdp("Input.dispatchKeyEvent",{type:"keyDown",key:"Tab",windowsVirtualKeyCode:9});
+  await cdp("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",windowsVirtualKeyCode:9});
+  assert.equal(await evaluate("document.activeElement.name"),"district");
+  console.log("Verified guest dashboard widths and keyboard filter navigation");
   await cdp("Page.navigate", {url: origin + "/offline/"});
   await until(() => evaluate("!!navigator.serviceWorker?.controller"), "installed service worker");
   await control("offline");
@@ -72,13 +99,29 @@ try {
     const transfer = new DataTransfer();
     transfer.items.add(encodeVoice(new Float32Array(1600), 16000));
     document.querySelector("#voice").files = transfer.files;
+    window.qaOriginalAdd = IDBObjectStore.prototype.add;
+    IDBObjectStore.prototype.add = () => { throw new DOMException("Test quota", "QuotaExceededError"); };
     document.querySelector("[data-report-form]").requestSubmit();
   })()`);
+  await until(() => evaluate("document.body.innerText.includes('Could not store this report')"), "storage failure reported");
+  assert.equal(await evaluate("(async()=> (await ReliefQueue.list('guest')).length)()"),0);
+  assert.equal(await evaluate("document.querySelector('#voice').files.length"),1);
+  await evaluate("IDBObjectStore.prototype.add=window.qaOriginalAdd; document.querySelector('[data-report-form]').requestSubmit()");
   await until(() => evaluate("document.querySelector('#queue-list')?.textContent.includes('Saved locally')"), "local save");
   const saved = await evaluate("(async () => {const [r] = await ReliefQueue.list('guest'); return [r.id, r.fields.find(([k]) => k === 'voice')[1].size]})()");
   assert.ok(saved[1] > 44);
-  await cdp("Page.reload");
-  await until(() => evaluate("document.querySelector('#queue-list')?.textContent.includes(" + JSON.stringify(saved[0]) + ")"), "IndexedDB persistence after offline reload");
+  const freshTab = await cdp("Target.createTarget",{url:"about:blank"});
+  const freshTargets = await (await fetch("http://127.0.0.1:" + port + "/json/list")).json();
+  const handler = socket.onmessage;
+  socket.close();
+  socket = new WebSocket(freshTargets.find(tab => tab.id === freshTab.targetId).webSocketDebuggerUrl);
+  await once(socket, "open");
+  socket.onmessage = handler;
+  await cdp("Target.closeTarget",{targetId:originalPage.id});
+  await cdp("Network.enable");
+  await network(true);
+  await cdp("Page.navigate",{url:origin+"/offline/"});
+  await until(() => evaluate("document.querySelector('#queue-list')?.textContent.includes(" + JSON.stringify(saved[0]) + ")"), "IndexedDB persistence after closing and reopening the offline app");
   await control("online");
   assert.equal(await control("count"), "0:0");
   await network(false);
@@ -128,10 +171,35 @@ try {
   })()`);
   await until(() => evaluate("!!window.Chart?.getChart('chart-district')"), "live district chart");
   assert.equal(await evaluate("Chart.getChart('chart-priority').data.datasets[0].data.reduce((sum,x) => sum+x,0)"), 2);
-  await until(() => evaluate("!!document.querySelector('.leaflet-marker-icon')"), "synchronized request marker");
-  await evaluate("document.querySelector('.leaflet-marker-icon').click()");
-  assert.ok(await evaluate("document.querySelector('.leaflet-popup-content a').pathname.startsWith('/requests/')"));
+  await until(() => evaluate("!!document.querySelector('#coordination-map .leaflet-marker-icon')"), "synchronized request marker");
+  await evaluate("document.querySelector('#coordination-map .leaflet-marker-icon').click()");
+  assert.ok(await evaluate("document.querySelector('#coordination-map .leaflet-popup-content a').pathname.startsWith('/requests/')"));
   console.log("Chrome rendered the authority priority and district charts and opened the synchronized request's map popup.");
+  await cdp("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await cdp("Page.navigate",{url:origin+"/incidents/"});
+  await until(()=>evaluate("document.querySelectorAll('#incident-map .leaflet-overlay-pane svg path').length===14"),"14 Kerala district boundaries");
+  await until(()=>evaluate("!!document.querySelector('#incident-map .ib-cluster')"),"incident cluster");
+  assert.equal(await evaluate("document.getElementById('ib-count').textContent"),"3");
+  assert.ok(await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"));
+  await evaluate("document.querySelector('#incident-map .ib-cluster').click()");
+  assert.equal(await evaluate("document.querySelectorAll('#incident-map .leaflet-popup-content a').length"),2);
+  await evaluate("const field=document.querySelector('[name=search]');field.value='North';field.dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.equal(await evaluate("document.getElementById('ib-count').textContent"),"1");
+  await evaluate("document.querySelector('#incident-map .leaflet-marker-icon').click()");
+  await until(()=>evaluate("document.querySelector('#incident-map .leaflet-popup-content a')?.textContent==='Browser flood North'"),"selected incident popup");
+  await evaluate("document.querySelector('#incident-map .leaflet-popup-content a').click()");
+  await until(()=>evaluate("document.querySelector('h1')?.textContent==='Browser flood North'"),"incident details");
+  await cdp("Network.setBlockedURLs",{urls:["*kerala-districts.geojson","*incidents.js"]});
+  await cdp("Page.navigate",{url:origin+"/incidents/"});
+  await until(()=>evaluate("document.querySelectorAll('#ib-results article').length===3"),"server rendered incident list");
+  await cdp("Network.setBlockedURLs",{urls:["*kerala-districts.geojson"]});
+  await cdp("Page.reload",{ignoreCache:true});
+  await until(()=>evaluate("document.getElementById('incident-map-status')?.textContent.includes('could not load') || document.getElementById('incident-map-status')?.textContent.includes('tiles unavailable')"),"unavailable map assets");
+  assert.equal(await evaluate("document.querySelectorAll('#ib-results article').length"),3);
+  console.log("Chrome passed district geometry, clustering, marker selection, search, mobile layout and list fallback with blocked map assets.");
+} catch (error) {
+  console.error(error);
+  throw error;
 } finally {
   socket?.close();
   if (browser && browser.exitCode === null) {

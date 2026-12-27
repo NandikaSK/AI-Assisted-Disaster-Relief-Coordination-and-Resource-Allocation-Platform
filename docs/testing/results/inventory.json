@@ -1,0 +1,156 @@
+{
+  "utc": "2026-12-29T02:36:26.162147+00:00",
+  "python_files": 106,
+  "templates": 39,
+  "endpoints": 59,
+  "static_template_endpoints": 51,
+  "tables": {
+    "allocation_events": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 2
+    },
+    "assignment_events": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 0
+    },
+    "disaster_incidents": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 3
+    },
+    "donors": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 1,
+      "check_constraints": 1
+    },
+    "duplicate_flags": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 3,
+      "check_constraints": 3
+    },
+    "emergency_requests": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 5,
+      "check_constraints": 11
+    },
+    "incident_duties": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 3,
+      "check_constraints": 1
+    },
+    "incident_needs": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 1,
+      "check_constraints": 1
+    },
+    "incident_pledges": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 4,
+      "check_constraints": 2
+    },
+    "incident_updates": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 0
+    },
+    "ngos": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 1,
+      "check_constraints": 2
+    },
+    "notifications": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 4,
+      "check_constraints": 0
+    },
+    "priority_reviews": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 1
+    },
+    "request_status_history": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 2
+    },
+    "resource_allocations": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 3,
+      "check_constraints": 4
+    },
+    "resource_needs": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 2
+    },
+    "resources": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 2,
+      "check_constraints": 8
+    },
+    "sync_receipts": {
+      "primary_key": [
+        "client_id"
+      ],
+      "foreign_keys": 1,
+      "check_constraints": 0
+    },
+    "users": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 0,
+      "check_constraints": 1
+    },
+    "volunteer_assignments": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 3,
+      "check_constraints": 2
+    },
+    "volunteers": {
+      "primary_key": [
+        "id"
+      ],
+      "foreign_keys": 1,
+      "check_constraints": 4
+    }
+  }
+}

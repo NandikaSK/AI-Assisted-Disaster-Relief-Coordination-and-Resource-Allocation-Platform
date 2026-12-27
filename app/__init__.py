@@ -7,6 +7,7 @@ from pathlib import Path
 from flask import Flask, request
 
 from app.config import config_by_name
+from app.auth.throttle import LoginWindows
 from app.extensions import csrf, db, login_manager, migrate
 from app.utils.logging_config import configure_logging
 
@@ -21,6 +22,7 @@ def create_app(config_name: str | None = None) -> Flask:
     if selected_config == "production":
         configuration.validate()
     app.config.from_object(configuration)
+    app.extensions["login_windows"] = LoginWindows()
 
     if Path(app.config["UPLOAD_FOLDER"]).resolve().is_relative_to(Path(app.static_folder).resolve()):
         raise ValueError("Choose a private UPLOAD_FOLDER outside the public static directory.")
@@ -71,6 +73,7 @@ def _register_blueprints(app: Flask) -> None:
     from app.location.routes import bp as location_bp
     from app.routes.notifications import bp as notifications_bp
     from app.routes.offline import bp as offline_bp
+    from app.incidents.detail import bp as incidents_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
@@ -82,6 +85,7 @@ def _register_blueprints(app: Flask) -> None:
     app.register_blueprint(location_bp)
     app.register_blueprint(notifications_bp)
     app.register_blueprint(offline_bp)
+    app.register_blueprint(incidents_bp)
 
     from app.cli import register_commands
 

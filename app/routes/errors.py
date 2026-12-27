@@ -1,6 +1,6 @@
 """Application-wide error handlers."""
 
-from flask import Flask, render_template
+from flask import Flask, render_template, url_for
 from sqlalchemy.exc import OperationalError
 from werkzeug.exceptions import HTTPException
 
@@ -32,5 +32,5 @@ def register_error_handlers(app: Flask) -> None:
         # Keep the error response independent of session-backed template context.
         db.session.rollback()
         app.logger.error("Database operation failed (%s).", type(error.orig).__name__)
-        return "The database is temporarily unavailable. Please try again shortly.", 503, {
+        return render_template("errors/database.html", offline_url=url_for("offline.shell")), 503, {
             "Cache-Control": "no-store", "Retry-After": "30"}

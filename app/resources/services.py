@@ -141,9 +141,17 @@ def validate_unit(kind, quantity):
         abort(400, f"Enter a whole number of {CATALOG[kind][1]}.")
 
 
-def confirm(report, stock, form, actor):
+def commit_stock(stock, quantity):
+    """Debit a confirmed commitment under the shared allocation transaction lock."""
+    if stock.availability_status not in OPEN_STOCK or not 0 < quantity <= stock.available_quantity:
+        abort(409, "Insufficient available stock.")
+    stock.available_quantity -= quantity
+    stock.availability_status = stock_status(stock, True)
+    stock.version += 1
+
+
+def confirm(report, stock, actor, *, quantity, operation_key, expected_version, expected_remaining):
     """Recheck both demand and stock under the same transaction lock used by duplicate removal."""
-    quantity, operation_key = form.quantity.data, form.operation_key.data
     validate_unit(stock.resource_type, quantity)
     previous = db.session.scalar(db.select(AllocationEvent).filter_by(operation_key=operation_key))
     if previous:
@@ -156,7 +164,7 @@ def confirm(report, stock, form, actor):
     key = (stock.resource_type, stock.specification)
     total = requirements(report).get(key, 0)
     remaining = total - committed_quantities(report).get(key, 0)
-    if stock.version != form.expected_version.data or remaining != form.expected_remaining.data:
+    if stock.version != expected_version or remaining != expected_remaining:
         abort(409, "The recommendation has changed. Reload before confirming.")
     if quantity <= 0 or quantity > min(remaining, stock.available_quantity):
         abort(409, "Stock or outstanding need has changed. Reload the recommendations.")
@@ -172,9 +180,7 @@ def confirm(report, stock, form, actor):
     allocation.status = "confirmed"
     allocation.confirmed_by_id = actor.id
     allocation.confirmed_at = datetime.now(timezone.utc)
-    stock.available_quantity -= quantity
-    stock.availability_status = stock_status(stock, True)
-    stock.version += 1
+    commit_stock(stock, quantity)
     db.session.add(AllocationEvent(resource=stock, request_code=report.request_code, actor_id=actor.id,
         action="confirmed", quantity=quantity, balance_after=stock.available_quantity, operation_key=operation_key))
     notify("resource_allocation", f"Allocation confirmed for {quantity} {stock.unit}.",
@@ -183,7 +189,23 @@ def confirm(report, stock, form, actor):
         set_request_state(report, "assigned", actor, "Resource allocation confirmed.")
 
 
+def deliver_allocation(allocation, actor):
+    """Confirm receipt of the entire stock lot allocated to one request."""
+    from app.models.incident import IncidentPledge
+    if allocation.status != "confirmed":
+        abort(409, "Only a confirmed allocation can be delivered.")
+    allocation.status = "fulfilled"
+    db.session.execute(db.update(IncidentPledge).where(IncidentPledge.allocation_id==allocation.id,
+        IncidentPledge.status=="allocated").values(status="delivered"))
+    notify("resource_allocation", "The coordinator confirmed delivery of the allocated stock lot.",
+           report=allocation.request, allocation=allocation, reviewers=True, recipients=[allocation.resource.contributor_id])
+
+
 def release_confirmed_stock(report, reviewer_id):
+    from app.models.incident import IncidentNeed, IncidentPledge
+    related = db.select(IncidentNeed.id).where(IncidentNeed.request_code==report.request_code)
+    db.session.execute(db.update(IncidentPledge).where(IncidentPledge.need_id.in_(related),
+        IncidentPledge.status.in_(("pledged","allocated"))).values(status="declined"))
     for allocation in report.resource_allocations:
         if allocation.status != "confirmed":
             continue

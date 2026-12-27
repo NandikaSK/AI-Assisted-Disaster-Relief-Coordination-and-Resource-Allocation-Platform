@@ -1,0 +1,27 @@
+{
+  "packages": 45,
+  "package_findings": [
+    {
+      "package": "pillow",
+      "version": "13.0.0",
+      "advisory": "CVE-2026-137940",
+      "alias": [
+        "GHSA-rr9w-vmjp-9cg9"
+      ],
+      "fix_versions": []
+    }
+  ],
+  "static_findings": [
+    {
+      "filename": "ml_training\\train_priority.py",
+      "line_number": 25,
+      "test_id": "B311",
+      "issue_severity": "LOW",
+      "issue_confidence": "HIGH"
+    }
+  ],
+  "bandit_scanned_lines": 3981,
+  "audit_version": "2.10.1",
+  "bandit_version": "1.9.4",
+  "static_scan_time": "2026-12-28T13:20:44Z"
+}

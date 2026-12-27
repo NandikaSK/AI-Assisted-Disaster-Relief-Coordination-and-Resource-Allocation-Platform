@@ -12,7 +12,7 @@ from app.models.emergency_request import PriorityReview
 from app.services.permissions import roles_required
 from app.services.notifications import notify
 from app.volunteers.matching import MATCHABLE
-from app.volunteers.services import dispatch_waiting, lock_dispatch
+from app.volunteers.services import lock_dispatch
 from .forms import NEEDS, PriorityForm, RequestForm, ReviewForm, VoiceNeedsForm, VoiceReportForm
 from .images import InvalidPhoto
 from .voice import InvalidVoice
@@ -115,9 +115,8 @@ def voice_needs(code):
         setattr(report, key + "_required", True)
     report.status_history.append(RequestStatusHistory(previous_status=report.status, new_status=report.status,
         changed_by_id=current_user.id, note="Assistance identified from recording: " + ", ".join(categories)))
-    dispatch_waiting(report)
     db.session.commit()
-    flash("Assistance recorded. Matching has checked for available volunteers.", "success")
+    flash("Assistance recorded. Review the volunteer recommendations to approve an assignment.", "success")
     return redirect(url_for("requests.detail", code=code))
 
 

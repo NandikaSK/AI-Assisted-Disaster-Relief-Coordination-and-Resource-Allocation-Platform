@@ -66,14 +66,18 @@ def test_rejection_releases_preverification_commitments(app, client):
     sessions = users(app)
     worker, admin = sessions["volunteer"], sessions["admin"]
     assert worker.post("/volunteers/profile", data=profile_fields()).status_code == 302
-    receipt = client.post("/requests/new", data=payload(medical=1)).location
+    receipt = client.post("/requests/new", data=payload(medical=1,rescue=0)).location
     url = detail_from_receipt(client, receipt)
+    with app.app_context():
+        from app.models import Volunteer
+        vid = db.session.scalar(db.select(Volunteer.id))
+    assert admin.post(url.replace("/requests/","/volunteers/matches/") + f"/{vid}/approve").status_code == 302
     with app.app_context():
         path = f"/volunteers/assignments/{db.session.scalar(db.select(VolunteerAssignment.id))}/"
     assert b"ready for response" in worker.get("/notifications/").data
     assert worker.post(path + "accept").status_code == 302
     assert b"Volunteer assignment accepted" in admin.get("/notifications/").data
-    assert admin.post(path + "verify").status_code == 302
+    assert admin.post(path + "verify").status_code == 409
     assert worker.post(path + "start").status_code == 302
     assert worker.post(path + "update", data={"note": "Checking road access"}).status_code == 302
     assert admin.post(url + "/priority", data={"final_priority": "high"}).status_code == 302

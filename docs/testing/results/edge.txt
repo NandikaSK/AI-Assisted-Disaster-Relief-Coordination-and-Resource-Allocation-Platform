@@ -1,0 +1,25 @@
+Verified Chrome
+Verified district map on the opening page
+Verified guest dashboard widths and keyboard filter navigation
+Verified installed service worker
+Verified cached voice form
+Verified storage failure reported
+Verified local save
+Verified IndexedDB persistence after closing and reopening the offline app
+Verified automatic delivery on reconnection
+Verified cached written form
+Verified written report saved offline
+Verified lost response retained locally
+Verified manual retry acknowledgement
+Chrome passed offline written and voice intake, offline reload, automatic reconnect, lost acknowledgement, manual retry and duplicate prevention.
+Verified reviewer login form
+Verified live district chart
+Verified synchronized request marker
+Chrome rendered the authority priority and district charts and opened the synchronized request's map popup.
+Verified 14 Kerala district boundaries
+Verified incident cluster
+Verified selected incident popup
+Verified incident details
+Verified server rendered incident list
+Verified unavailable map assets
+Chrome passed district geometry, clustering, marker selection, search, mobile layout and list fallback with blocked map assets.

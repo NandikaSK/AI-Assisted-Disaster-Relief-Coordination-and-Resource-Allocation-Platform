@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="{{ url_for('static',filename='vendor/leaflet/leaflet.css') }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/incidents.css') }}">
+<section class="incident-board" aria-label="Kerala incident monitor">
+<header class="incident-heading"><div><h1>Kerala incident monitor</h1><p>Academic decision-support prototype. For official emergency dispatch, use established emergency channels.</p></div>
+{% if reviewer %}<a class="ib-action" href="{{ url_for('incidents.edit') }}">Create incident</a>{% endif %}</header>
+<div class="ib-layout"><aside class="ib-side"><nav aria-label="Relief workspace">
+<a href="#incident-map">Incident map</a><a href="#incident-list">Incident list</a>
+{% if current_user.is_authenticated %}<a href="{{ url_for('notifications.inbox') }}">Notifications ({{ unread }} unread)</a>
+{% if reviewer %}<a href="{{ url_for('requests.index') }}">Request review</a><a href="{{ url_for('resources.queue') }}">Allocate resources</a>
+{% else %}<a href="{{ url_for('incidents.my_work') }}">{{ 'Incident duties' if current_user.role=='volunteer' else 'Contribution history' }}</a>{% endif %}
+{% else %}<a href="{{ url_for('requests.new') }}">Register an emergency</a>{% endif %}</nav>
+<form id="incident-filters" aria-label="Incident filters">
+<label>Location or incident<input type="search" name="search" placeholder="Search by area or name"></label>
+{% for key,label,choices in [('district','District',districts),('type','Disaster type',['Flood','Landslide','Storm','Fire','Other']),('severity','Severity',['critical','high','medium','low']),('status','Operational status',['active','monitoring','resolved'])] %}
+<label>{{ label }}<select name="{{ key }}"><option value="">All</option>{% for value in choices %}<option value="{{ value }}">{{ value|title }}</option>{% endfor %}</select></label>{% endfor %}
+<label><input type="checkbox" name="shortage"> Outstanding supplies</label><label><input type="checkbox" name="staffing"> Volunteers needed</label>
+<button type="reset">Clear filters</button></form></aside>
+<div class="ib-main"><div class="ib-stats" aria-live="polite">
+{% for key,label in [('count','Incidents'),('open','Ongoing'),('shortage','Need supplies'),('staffing','Need volunteers')] %}
+<div><strong id="ib-{{ key }}">{{ records|length if key=='count' else (records|rejectattr('status','equalto','resolved')|list|length if key=='open' else records|selectattr(key)|list|length) }}</strong><span>{{ label }}</span></div>{% endfor %}</div>
+<div id="incident-map" aria-label="Kerala districts and incident locations" tabindex="0"></div>
+<div class="ib-legend">{% for key,symbol in [('critical','!'),('high','H'),('medium','M'),('low','L'),('resolved','✓')] %}<span><b class="ib-pin {{ key }}">{{ symbol }}</b>{{ key|title }}</span>{% endfor %}</div>
+<p id="incident-map-status" role="status">Loading district map. The incident list is available below.</p>
+<small>Boundaries © OpenStreetMap contributors, via <a href="https://opendatakerala.org/datasets/kl-district/">OpenDataKerala</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. General views show approximate incident coordinates.</small>
+<section id="incident-list"><h2>Incident list</h2><p id="ib-refresh">Updates checked every 60 seconds while this page is open.</p>
+<div id="ib-results">{% for r in records %}<article><a href="{{ r.href }}">{{ r.name }}</a><p>{{ r.district }} · {{ r.severity|title }} · {{ r.status|title }} · {{ 'Verified' if r.verified else 'Under review' }}</p><small>{{ r.source }} · Updated {{ r.updated }} UTC</small></article>{% else %}<p>No incidents available for this view.</p>{% endfor %}</div></section>
+<section aria-label="Recent incident updates"><h2>Recent incident updates</h2>
+{% for iid,name,message,stamp in incident_updates %}<article><a href="{{ url_for('incidents.detail',iid=iid) }}">{{ name }}</a> · {{ message }} <small>{{ stamp.strftime('%d %b %H:%M UTC') }}</small></article>
+{% else %}<p>No updates recorded.</p>{% endfor %}</section>
+</div></div></section>
+<script type="application/json" id="incident-records">{{ records|tojson }}</script>
+<script src="{{ url_for('static',filename='vendor/leaflet/leaflet.js') }}"></script>
+<script defer src="{{ url_for('static',filename='js/incidents.js') }}" data-feed="{{ url_for('incidents.feed') }}" data-boundaries="{{ url_for('static',filename='data/kerala-districts.geojson') }}"></script>

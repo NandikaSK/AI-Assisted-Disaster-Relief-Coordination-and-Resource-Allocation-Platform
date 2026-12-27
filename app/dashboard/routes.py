@@ -10,6 +10,7 @@ from app.models.emergency_request import PRIORITY_LEVELS, REQUEST_STATUSES
 from app.requests.forms import DISTRICTS
 from app.services.permissions import roles_required
 from .overview import overview
+from app.incidents.routes import monitor_context
 
 
 dashboard_bp = Blueprint("dashboard", __name__, url_prefix="/dashboard")
@@ -25,7 +26,7 @@ ROLE_DASHBOARDS = {
 
 
 def _render_dashboard(title: str, description: str):
-    return render_template("dashboard/role_dashboard.html", title=title, description=description)
+    return render_template("dashboard/role_dashboard.html", title=title, description=description, **monitor_context())
 
 
 @dashboard_bp.get("/")
@@ -67,4 +68,4 @@ def authority():
         if value and value not in options[name]:
             abort(400, f"Invalid {name} filter.")
     return render_template("dashboard/authority.html", options=options, filters=filters,
-                           **overview(**filters)), {"Cache-Control": "private, no-store", "Referrer-Policy": "strict-origin"}
+                           **monitor_context(), **overview(**filters)), {"Cache-Control": "private, no-store", "Referrer-Policy": "strict-origin"}

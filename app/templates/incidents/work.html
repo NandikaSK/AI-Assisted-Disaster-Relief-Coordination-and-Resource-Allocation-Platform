@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<a href="{{ url_for('incidents.monitor') }}">Incident monitor</a>
+<h1>{{ 'My incident duties' if current_user.role=='volunteer' else 'Contribution history' }}</h1>
+{% for i,category,state,stamp in rows %}<article class="card p-3 mb-2"><a href="{{ url_for('incidents.detail',iid=i.id) }}">{{ i.name }}</a>{{ catalog[category][0] if category in catalog else category }} · {{ state|replace('_',' ')|title }} · {{ stamp.strftime('%Y-%m-%d %H:%M UTC') }}</article>{% else %}<p>No incident activity recorded yet.</p>{% endfor %}{% endblock %}
