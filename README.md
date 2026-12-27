@@ -4,11 +4,11 @@ A final-year engineering project for coordinating emergency reporting, relief op
 
 ## Current implementation status
 
-The platform supports account registration, emergency reporting and tracking, priority and duplicate review, volunteer dispatch, contributor inventory, coordinator-approved resource allocation and role-scoped coordination maps. Local verification uses SQLite. Live PostgreSQL verification is outstanding.
+The platform supports public written and voice-only reporting, private tracking, priority and duplicate review, volunteer dispatch, contributor inventory, coordinator-approved allocation, role-scoped maps, the authority dashboard, notifications and offline synchronization. Phase 12 covers integration testing and deployment preparation. See the [verification report](docs/verification.md) for measured results and remaining limitations.
 
 ## Prerequisites
 
-- Python 3.11 or newer
+- Python 3.11 or newer. The reviewed environment uses Python 3.14.4. On Python 3.11 train the optional model locally with the compatible scikit-learn version.
 - Git
 - PostgreSQL 15 or newer when moving beyond local SQLite development
 
@@ -27,13 +27,13 @@ python -m pip install -r requirements.txt
 
 If PowerShell blocks activation, run the application using `.\.venv\Scripts\python.exe` instead of activating the environment.
 
-Copy the example environment file and set a unique local secret:
+For a new installation, copy the environment template once. On an existing checkout, keep your current configuration.
 
 ```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Replace `SECRET_KEY` in `.env` with a long, random value. Never commit `.env`.
+Generate a private value for `SECRET_KEY` with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and save it in `.env`. Never commit `.env`.
 
 ## Running locally
 
@@ -167,9 +167,14 @@ python -m compileall app run.py wsgi.py
 python -m pytest
 ```
 
-## Planned phases
+## Project documentation
 
-- Phase 2: verify the migration and authentication against PostgreSQL when a server is available.
-- Phase 12 covers final integration and deployment verification.
-
-See `docs/project-status.md` and `docs/decision-log.md` for the maintained implementation record.
+| Document | Contents |
+| --- | --- |
+| [System architecture](docs/architecture.md) | Stack, roles, modules, algorithms, data flow and HTTP route inventory |
+| [Project tree](docs/project-tree.md) | Complete repository layout and runtime storage |
+| [Database schema](docs/schema.md) | Tables, relationships, columns, indexes and constraints |
+| [Priority model card](ml_training/README.md) | Training, synthetic dataset, metrics, confusion matrix and limitations |
+| [Verification report](docs/verification.md) | Workflow coverage, results, reproduction commands and known issues |
+| [Deployment and recovery](docs/deployment.md) | Production environment, Waitress, PostgreSQL, migrations and backups |
+| [Project status](docs/project-status.md) and [decision log](docs/decision-log.md) | Phase history and implementation decisions |

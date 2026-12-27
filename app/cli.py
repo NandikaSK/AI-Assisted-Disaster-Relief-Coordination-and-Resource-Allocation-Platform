@@ -5,6 +5,7 @@ from __future__ import annotations
 import click
 from flask import Flask
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
 from app.auth.services import normalize_email, normalize_phone
 from app.auth.forms import RegistrationForm
@@ -45,5 +46,9 @@ def register_commands(app: Flask) -> None:
         )
         user.set_password(password)
         db.session.add(user)
-        db.session.commit()
+        try:
+            db.session.commit()
+        except IntegrityError as error:
+            db.session.rollback()
+            raise click.ClickException("Could not create the account. Check the email and phone for conflicts.") from error
         click.echo(f"Created {user.role} account for {user.email}.")

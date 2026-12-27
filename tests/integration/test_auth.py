@@ -41,6 +41,13 @@ def test_registration_rejects_duplicate_email(client):
     assert b"account with that email address already exists" in response.data
 
 
+def test_registration_validates_trimmed_name_and_contact(client, app):
+    for fields in ({"full_name": " A "}, {"phone": "()-()-()"}):
+        assert client.post("/auth/register", data=_registration_data(**fields)).status_code == 200
+    with app.app_context():
+        assert db.session.scalar(db.select(User)) is None
+
+
 def test_login_logout_and_protected_dashboard(client, app):
     client.post("/auth/register", data=_registration_data(role=Role.VOLUNTEER.value))
 

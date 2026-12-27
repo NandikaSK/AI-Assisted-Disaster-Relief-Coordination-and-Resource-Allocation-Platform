@@ -1,7 +1,10 @@
 """Application-wide error handlers."""
 
 from flask import Flask, render_template
+from sqlalchemy.exc import OperationalError
 from werkzeug.exceptions import HTTPException
+
+from app.extensions import db
 
 
 def register_error_handlers(app: Flask) -> None:
@@ -21,5 +24,13 @@ def register_error_handlers(app: Flask) -> None:
 
     @app.errorhandler(500)
     def internal_error(error: HTTPException):
-        app.logger.exception("Unhandled server error.")
+        db.session.rollback()
         return render_template("errors/500.html"), 500
+
+    @app.errorhandler(OperationalError)
+    def database_unavailable(error):
+        # Keep the error response independent of session-backed template context.
+        db.session.rollback()
+        app.logger.error("Database operation failed (%s).", type(error.orig).__name__)
+        return "The database is temporarily unavailable. Please try again shortly.", 503, {
+            "Cache-Control": "no-store", "Retry-After": "30"}

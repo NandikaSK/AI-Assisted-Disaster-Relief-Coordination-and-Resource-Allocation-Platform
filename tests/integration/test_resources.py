@@ -8,8 +8,6 @@ import re
 import pytest
 from sqlalchemy import event
 
-from app import create_app
-from app.config import TestingConfig
 from app.extensions import db
 from app.models import DuplicateFlag, EmergencyRequest, Resource, ResourceAllocation, User
 from app.models.allocation import AllocationEvent
@@ -185,38 +183,28 @@ def test_confirmed_duplicate_releases_stock_and_preserves_history(app):
 
 
 @pytest.mark.parametrize("shared_lot", [True, False], ids=["last-stock","last-requested-units"])
-def test_competing_confirmations(tmp_path, monkeypatch, shared_lot):
-    uri = "sqlite:///" + (tmp_path/"concurrent.sqlite").as_posix()
-    monkeypatch.setattr(TestingConfig, "SQLALCHEMY_DATABASE_URI", uri)
-    app = create_app("testing")
+def test_competing_confirmations(app, shared_lot):
+    sessions = users(app)
+    first = request_emergency(app.test_client())
+    codes = [first, request_emergency(app.test_client()) if shared_lot else first]
+    sessions["ngo"].post("/resources/new",data=stock_fields(quantity=9))
+    if not shared_lot:
+        sessions["donor"].post("/resources/new",data=stock_fields(quantity=9))
     with app.app_context():
-        db.create_all()
-    try:
-        sessions = users(app)
-        first = request_emergency(app.test_client())
-        codes = [first, request_emergency(app.test_client()) if shared_lot else first]
-        sessions["ngo"].post("/resources/new",data=stock_fields(quantity=9))
-        if not shared_lot:
-            sessions["donor"].post("/resources/new",data=stock_fields(quantity=9))
-        with app.app_context():
-            lots = db.session.scalars(db.select(Resource.resource_code).order_by(Resource.id)).all()
-        if shared_lot:
-            lots.append(lots[0])
-        gate = Barrier(2)
-        def approve(args):
-            role, code, lot = args
-            client = sessions[role]
-            path, data = confirmation(client.get("/resources/requests/"+code), lot)
-            gate.wait(timeout=10)
-            return client.post(path,data=data).status_code
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            outcomes = list(pool.map(approve, zip(("authority","admin"), codes, lots)))
-        assert sorted(outcomes) == [302,409]
-        with app.app_context():
-            assert db.session.scalar(db.select(db.func.sum(Resource.available_quantity))) == (0 if shared_lot else 9)
-            assert db.session.scalar(db.select(db.func.sum(ResourceAllocation.allocated_quantity))) == 9
-            assert len(db.session.scalars(db.select(AllocationEvent)).all()) == 1
-    finally:
-        with app.app_context():
-            db.session.remove()
-            db.engine.dispose()
+        lots = db.session.scalars(db.select(Resource.resource_code).order_by(Resource.id)).all()
+    if shared_lot:
+        lots.append(lots[0])
+    gate = Barrier(2)
+    def approve(args):
+        role, code, lot = args
+        client = sessions[role]
+        path, data = confirmation(client.get("/resources/requests/"+code), lot)
+        gate.wait(timeout=10)
+        return client.post(path,data=data).status_code
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(approve, zip(("authority","admin"), codes, lots)))
+    assert sorted(outcomes) == [302,409]
+    with app.app_context():
+        assert db.session.scalar(db.select(db.func.sum(Resource.available_quantity))) == (0 if shared_lot else 9)
+        assert db.session.scalar(db.select(db.func.sum(ResourceAllocation.allocated_quantity))) == 9
+        assert len(db.session.scalars(db.select(AllocationEvent)).all()) == 1

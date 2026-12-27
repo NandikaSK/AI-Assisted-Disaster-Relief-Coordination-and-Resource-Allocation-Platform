@@ -80,3 +80,10 @@
 - Store files and fields transactionally before clearing a form. A local identifier stays with the record through delivery attempts. The browser retains unconfirmed payloads and compacts them to receipts only after a matching server acknowledgement.
 - Bind the idempotency check to the submitting principal, form mode, validated fields and attachment contents. Store the acknowledgement and report in the same transaction as dispatch and notifications. Keep the key after report removal so a late retry cannot recreate a confirmed duplicate.
 - Foreground retries work when the app is open or reopened. Browsers with Background Sync may also deliver while the page is closed. Actual delivery always requires a reachable server.
+
+## Phase 12
+
+- Enforce the production configuration in the WSGI entry point and serve it with Waitress behind an HTTPS reverse proxy. Keep a persistent secret, explicit database URL and private upload path. Exclude dynamic private responses from HTTP caches.
+- Use dialect-aware Boolean defaults in the initial migration to support first-time PostgreSQL installation. Existing databases at the head keep the same schema version. Test the historical upgrade with populated SQLite rows.
+- Use a temporary SQLite file or a randomly named PostgreSQL schema per database fixture. Run the same route and concurrency checks against both. Exercise the actual WSGI entry point in its own process.
+- Keep pytest and coverage tooling outside runtime requirements. Pin the reviewed training version on Python 3.12+ and preserve the Python 3.11 local training path. Treat serialized models as trusted operator-supplied artifacts.

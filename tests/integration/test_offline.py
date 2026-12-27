@@ -4,8 +4,6 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
 from uuid import uuid4
 
-from app import create_app
-from app.config import TestingConfig
 from app.extensions import db
 from app.models import EmergencyRequest, RequestStatusHistory, SyncReceipt, User
 from tests.integration.test_requests import payload, voice_clip
@@ -70,23 +68,14 @@ def test_voice_retry_session_changes_csrf_and_private_shell(client, app, tmp_pat
     assert post(token()).status_code == 403
 
 
-def test_simultaneous_retries_create_one_report(tmp_path, monkeypatch):
-    monkeypatch.setattr(TestingConfig, "SQLALCHEMY_DATABASE_URI", "sqlite:///" + (tmp_path/"sync.db").as_posix())
-    app = create_app("testing")
-    with app.app_context():
-        db.create_all()
+def test_simultaneous_retries_create_one_report(app):
     data, gate = payload(**envelope()), Barrier(2)
     def submit(_):
         with app.test_client() as client:
             gate.wait(timeout=10)
             response = client.post("/offline/submissions", data=data)
             return response.status_code, response.json["request_code"]
-    try:
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(submit, range(2)))
-        assert sorted(status for status, code in results) == [200, 201]
-        assert len({code for status, code in results}) == 1
-    finally:
-        with app.app_context():
-            db.session.remove()
-            db.engine.dispose()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(submit, range(2)))
+    assert sorted(status for status, code in results) == [200, 201]
+    assert len({code for status, code in results}) == 1

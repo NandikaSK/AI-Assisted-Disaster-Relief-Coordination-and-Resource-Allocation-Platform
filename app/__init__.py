@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from flask import Flask
+from flask import Flask, request
 
 from app.config import config_by_name
 from app.extensions import csrf, db, login_manager, migrate
@@ -22,6 +22,8 @@ def create_app(config_name: str | None = None) -> Flask:
         configuration.validate()
     app.config.from_object(configuration)
 
+    if Path(app.config["UPLOAD_FOLDER"]).resolve().is_relative_to(Path(app.static_folder).resolve()):
+        raise ValueError("Choose a private UPLOAD_FOLDER outside the public static directory.")
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     Path(app.config["UPLOAD_FOLDER"]).mkdir(parents=True, exist_ok=True)
 
@@ -29,6 +31,18 @@ def create_app(config_name: str | None = None) -> Flask:
     _initialize_extensions(app)
     _register_blueprints(app)
     _register_error_handlers(app)
+
+    @app.after_request
+    def response_headers(response):
+        if request.endpoint not in {"static", "offline.shell", "offline.worker"}:
+            response.cache_control.private = True
+            response.cache_control.no_store = True
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if selected_config == "production":
+            response.headers["Strict-Transport-Security"] = "max-age=31536000"
+        return response
 
     app.logger.info("Application initialized with %s configuration.", selected_config)
     return app

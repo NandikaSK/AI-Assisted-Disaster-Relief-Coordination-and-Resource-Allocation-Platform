@@ -33,11 +33,10 @@ Phase 11 adds installable PWA metadata, a cached public intake shell, an Indexed
 
 All 76 tests passed on SQLite, with one existing Flask-Login deprecation warning. Chrome saved written and voice reports while the test server was stopped, preserved the recording through an offline reload and synchronized after reconnection. Dropping a successful response left the written report pending; manual retry retrieved its original acknowledgement without adding another database row. The isolated browser test used rule-based priority prediction.
 
-## Pending
+## Phase 12
 
-- Phase 2 verification: PostgreSQL integration remains to be checked with an available PostgreSQL server.
-- Phase 12 (integration, security and deployment verification) awaits instruction. Real-world priority evaluation and duplicate threshold calibration require labelled request data.
+The integration review exercised all 16 requested workflows. PostgreSQL accepted the full migration chain and Alembic's schema comparison. The historical SQLite upgrade check retained a legacy reporter, request and status event. Waitress served the production entry point over loopback. Chrome submitted offline reports and displayed the received data in the authority charts and map. The [verification report](verification.md) records the tested environment and suite results.
 
-## Known issues
+## Pending and known issues
 
-- PostgreSQL server availability has not been established; migration and integration tests have run against SQLite.
+Public HTTPS deployment, a backup restoration drill on the selected host, target-device checks and peak-load testing remain open. Priority evaluation on independently labelled emergencies and duplicate threshold calibration need real data. The [verification report](verification.md) also identifies the remaining dependency advisory and deprecation warning. The [deployment guide](deployment.md) covers host configuration, migration and recovery.

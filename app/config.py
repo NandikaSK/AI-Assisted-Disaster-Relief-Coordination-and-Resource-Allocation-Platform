@@ -21,10 +21,12 @@ def _default_database_url() -> str:
 
 
 def _database_url() -> str:
-    """Resolve local SQLite paths while leaving PostgreSQL URLs unchanged."""
+    """Resolve local SQLite paths and select psycopg for standard PostgreSQL URLs."""
     configured_url = os.getenv("DATABASE_URL")
     if not configured_url:
         return _default_database_url()
+    if configured_url.startswith(("postgres://", "postgresql://")):
+        return "postgresql+psycopg://" + configured_url.split("://", 1)[1]
     if configured_url.startswith("sqlite:///"):
         database_location = configured_url.removeprefix("sqlite:///")
         if database_location and database_location != ":memory:":
@@ -49,6 +51,7 @@ class BaseConfig:
     SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_urlsafe(48)
     SQLALCHEMY_DATABASE_URI = _database_url()
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+    SQLALCHEMY_ENGINE_OPTIONS = {"hide_parameters": True, "pool_pre_ping": True}
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", 5 * 1024 * 1024))
     UPLOAD_FOLDER = _resolve_path(os.getenv("UPLOAD_FOLDER", "instance/uploads"))
     MODEL_PATH = _resolve_path(os.getenv("MODEL_PATH", "models_artifacts/priority_model.joblib"))
@@ -84,12 +87,20 @@ class ProductionConfig(BaseConfig):
 
     DEBUG = False
     SESSION_COOKIE_SECURE = True
+    REMEMBER_COOKIE_SECURE = True
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SAMESITE = "Lax"
+    TRUSTED_HOSTS = [item.strip() for item in os.getenv("TRUSTED_HOSTS", "").split(",") if item.strip()] or None
+    PREFERRED_URL_SCHEME = "https"
 
     @classmethod
     def validate(cls) -> None:
         """Reject unsafe production startup without an explicit secret."""
-        if not os.getenv("SECRET_KEY"):
-            raise RuntimeError("SECRET_KEY must be set for production.")
+        key = os.getenv("SECRET_KEY", "").strip()
+        if len(key) < 32 or key == "replace-this-with-a-long-random-secret":
+            raise RuntimeError("Set a private, randomly generated SECRET_KEY of at least 32 characters.")
+        if not os.getenv("DATABASE_URL", "").strip():
+            raise RuntimeError("Set DATABASE_URL explicitly for production.")
 
 
 config_by_name = {

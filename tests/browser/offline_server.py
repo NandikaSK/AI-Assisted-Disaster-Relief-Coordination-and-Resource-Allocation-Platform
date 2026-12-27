@@ -1,6 +1,7 @@
 """Loopback-only temporary test server controlled by the Chrome acceptance check."""
 
 import sys
+import secrets
 from pathlib import Path
 from threading import Thread
 
@@ -9,7 +10,7 @@ from werkzeug.serving import make_server
 from app import create_app
 from app.config import TestingConfig
 from app.extensions import db
-from app.models import EmergencyRequest, SyncReceipt
+from app.models import EmergencyRequest, SyncReceipt, User
 
 
 def main(directory):
@@ -37,6 +38,15 @@ def main(directory):
             elif command == "count":
                 with app.app_context():
                     print(f"{db.session.query(EmergencyRequest).count()}:{db.session.query(SyncReceipt).count()}", flush=True)
+            elif command == "create-reviewer":
+                with app.app_context():
+                    password = secrets.token_urlsafe(32)
+                    reviewer = User(full_name="Browser reviewer", email="browser@example.org",
+                                    phone="9123400000", role="authority")
+                    reviewer.set_password(password)
+                    db.session.add(reviewer)
+                    db.session.commit()
+                    print(password, flush=True)
     finally:
         if server:
             server.shutdown()

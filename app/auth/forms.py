@@ -22,7 +22,8 @@ PUBLIC_ROLE_CHOICES = (
 class RegistrationForm(FlaskForm):
     """Register public roles without allowing self-assigned authority access."""
 
-    full_name = StringField("Full name", validators=[DataRequired(), Length(min=2, max=120)])
+    full_name = StringField("Full name", filters=[lambda value: (value or "").strip()],
+                            validators=[DataRequired(), Length(min=2, max=120)])
     email = StringField("Email address", validators=[DataRequired(), Email(), Length(max=255)])
     phone = StringField(
         "Contact number",
@@ -43,6 +44,11 @@ class RegistrationForm(FlaskForm):
         value = field.data or ""
         if not re.search(r"[A-Z]", value) or not re.search(r"[a-z]", value) or not re.search(r"\d", value):
             raise ValidationError("Use uppercase, lowercase, and at least one number.")
+
+    def validate_phone(self, field: StringField) -> None:
+        digits = re.sub(r"[\s()-]", "", field.data or "")
+        if not re.fullmatch(r"\+?[0-9]{7,15}", digits):
+            raise ValidationError("Enter 7–15 digits with an optional leading +.")
 
 
 class LoginForm(FlaskForm):

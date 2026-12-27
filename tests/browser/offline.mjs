@@ -96,7 +96,7 @@ try {
     const form = document.querySelector("[data-report-form]");
     const values = {affected_person_name:"Browser test",contact_number:"9123456789", district:"Wayanad",
       location_description:"Test shelter",disaster_type:"Flood",reported_severity:"High",description:"Flood report",
-      required_assistance:"Water requested",water:2};
+      required_assistance:"Water requested",water:2,latitude:11.6,longitude:76.1};
     for (const [name, value] of Object.entries(values)) form.elements.namedItem(name).value = value;
     if (!form.reportValidity()) throw Error("Fixture is invalid");
     const original = window.fetch.bind(window);
@@ -117,6 +117,21 @@ try {
   await until(() => evaluate("(async () => (await ReliefQueue.list('guest')).filter(r => r.state === 'received').length === 2)()"), "manual retry acknowledgement");
   assert.equal(await control("count"), "2:2");
   console.log("Chrome passed offline written and voice intake, offline reload, automatic reconnect, lost acknowledgement, manual retry and duplicate prevention.");
+  const password = await control("create-reviewer");
+  await cdp("Page.navigate", {url: origin + "/auth/login"});
+  await until(() => evaluate("!!document.querySelector('#password')"), "reviewer login form");
+  await evaluate(`(() => {
+    document.querySelector("#email").value = "browser@example.org";
+    const input = document.querySelector("#password");
+    input.value = ${JSON.stringify(password)};
+    input.form.requestSubmit();
+  })()`);
+  await until(() => evaluate("!!window.Chart?.getChart('chart-district')"), "live district chart");
+  assert.equal(await evaluate("Chart.getChart('chart-priority').data.datasets[0].data.reduce((sum,x) => sum+x,0)"), 2);
+  await until(() => evaluate("!!document.querySelector('.leaflet-marker-icon')"), "synchronized request marker");
+  await evaluate("document.querySelector('.leaflet-marker-icon').click()");
+  assert.ok(await evaluate("document.querySelector('.leaflet-popup-content a').pathname.startsWith('/requests/')"));
+  console.log("Chrome rendered the authority priority and district charts and opened the synchronized request's map popup.");
 } finally {
   socket?.close();
   if (browser && browser.exitCode === null) {
